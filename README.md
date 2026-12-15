@@ -153,6 +153,9 @@ Version 1.0.0 publishes the whole-manuscript v4 build as data: where every glyph
 writing that no transliteration covers, the word boxes, the source list and the remaining gaps. It contains
 no images; ink maps, stroke graphs and intermediate tables are left out because the code recreates them.
 
+- Data and code archive (DOI): https://doi.org/10.5281/zenodo.25249089
+- Data on Hugging Face: https://huggingface.co/datasets/juanrubiop/voynich-glyphs
+
 ```bash
 python -m voynich_glyphs.release --config configs/manuscript_v4.yaml   # verified private package (all layers)
 python -m voynich_glyphs.release.public --config configs/public.yaml   # the public subset, data/release/public/
@@ -164,7 +167,7 @@ a checksum manifest. Coverage figures in the card are proxies for extraction com
 
 To rebuild the manuscript from scratch, fetch the inputs with `configs/manuscript.yaml` (every file is checked
 against `manifest/sources.lock.json`), then run `scripts/rebuild_manuscript_clean.sh`. With
-`ANSWERS_BUNDLE` pointing at the published answers bundle it replays the saved model answers and makes no
+`ANSWERS_BUNDLE` pointing at the answers bundle from the Zenodo record it replays the saved model answers and makes no
 model calls; that rebuild reproduced all 263 tables and the v4 package byte for byte from the pinned inputs.
 
 ## Repository hygiene

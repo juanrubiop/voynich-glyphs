@@ -94,6 +94,14 @@ def _stats(out: Path, pub: dict, package: Path) -> dict:
     }
 
 
+def link_urls(pub: dict) -> dict[str, str]:
+    """Release locations that are known: code repository, DOI and Hugging Face dataset, as URLs."""
+    links = pub.get("links") or {}
+    urls = {"code": links.get("code"), "doi": links.get("doi") and f"https://doi.org/{links['doi']}",
+            "huggingface": links.get("huggingface") and f"https://huggingface.co/datasets/{links['huggingface']}"}
+    return {key: url for key, url in urls.items() if url}
+
+
 def _card(pub: dict, stats: dict) -> str:
     names = list(pub["files"])
     configs = [{"config_name": Path(name).stem, "data_files": name, **({"default": True} if i == 0 else {})}
@@ -108,7 +116,10 @@ def _card(pub: dict, stats: dict) -> str:
         f"{100 * float(row['coverage']):.2f}% |" for row in stats["coverage"])
     methods = ", ".join(f"`{name}` {count:,}" for name, count in sorted(stats["methods"].items()))
     template = resources.files("voynich_glyphs.release").joinpath("public_card.md").read_text(encoding="utf-8")
+    labels = {"code": "Code", "doi": "DOI", "huggingface": "Hugging Face"}
+    links = " · ".join(f"{labels[key]}: {url}" for key, url in link_urls(pub).items())
     body = template.format(**pub, creators_text="; ".join(pub["creators"]), files_table=files, coverage=coverage,
+                           links_text=links,
                            methods=methods, **{k: f"{v:,}" for k, v in stats.items() if isinstance(v, int)})
     return "---\n" + yaml.safe_dump(front, sort_keys=False, allow_unicode=True) + "---\n\n" + body
 
@@ -122,6 +133,13 @@ def _citation(pub: dict) -> str:
            "type": "dataset", "title": pub["title"], "version": pub["version"],
            "date-released": pub["release_date"], "license": pub["licence"], "authors": authors,
            "keywords": pub["keywords"], "abstract": pub["description"]}
+    urls = link_urls(pub)
+    if "code" in urls:
+        cff["repository-code"] = urls["code"]
+    if "doi" in urls:
+        cff["doi"] = pub["links"]["doi"]
+    if "huggingface" in urls:
+        cff["url"] = urls["huggingface"]
     return yaml.safe_dump(cff, sort_keys=False, allow_unicode=True)
 
 

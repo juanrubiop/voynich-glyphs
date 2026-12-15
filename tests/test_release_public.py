@@ -94,3 +94,16 @@ def test_refuses_unpinned_or_changed_source(tmp_path):
     (pkg / "qa/gaps.csv").write_text("reader,reason\nZL,changed\n")
     with pytest.raises(public.SourceMismatch, match="differs from the source manifest"):
         public.build(_config(tmp_path, pkg, sha256_file(pkg / "MANIFEST.tsv")))
+
+
+def test_links_reach_card_and_citation(tmp_path):
+    pkg = _package(tmp_path)
+    cfg = _config(tmp_path, pkg, sha256_file(pkg / "MANIFEST.tsv"))
+    cfg.data["public"]["links"] = {"code": "https://example.org/code", "doi": "10.5281/zenodo.1", "huggingface": None}
+    out = public.build(cfg)
+    card = (out / "README.md").read_text()
+    assert "Code: https://example.org/code · DOI: https://doi.org/10.5281/zenodo.1\n" in card
+    assert "Hugging Face" not in card
+    citation = yaml.safe_load((out / "CITATION.cff").read_text())
+    assert citation["doi"] == "10.5281/zenodo.1" and citation["repository-code"] == "https://example.org/code"
+    assert "url" not in citation

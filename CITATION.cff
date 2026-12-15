@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: If you use this software or its data, please cite the archived release.
+type: software
+title: "voynich-glyphs: glyph positions and labels for Beinecke MS 408"
+version: 1.0.0
+date-released: "2026-12-15"
+license: MIT
+doi: 10.5281/zenodo.25249089
+repository-code: https://github.com/juanrubiop/voynich-glyphs
+authors:
+  - family-names: Rubio
+    given-names: Juan Pablo

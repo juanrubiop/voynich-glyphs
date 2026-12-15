@@ -23,6 +23,12 @@ public:
   creators: ["Rubio, Juan Pablo"]
   licence: CC-BY-4.0
   keywords: [Voynich Manuscript, Beinecke MS 408, palaeography, glyph segmentation, manuscript images]
+  # Where the release lives. The DOI is reserved by `scripts/publish_public.py zenodo-draft` before any upload,
+  # then written here so the card and CITATION.cff carry it; null entries are left out of both.
+  links:
+    code: https://github.com/juanrubiop/voynich-glyphs
+    doi: 10.5281/zenodo.25249089
+    huggingface: juanrubiop/voynich-glyphs  # <owner>/<name> on huggingface.co/datasets
   source_manifest_sha256: 6a6bc3f27ef8e64702ee272b87e73744699b39e00fc412fe454589762ee300a3  # pragma: allowlist secret
   # Public file name -> source path in the package and description. Order is the order in the dataset card.
   files:

@@ -2,6 +2,8 @@
 
 Version {version} ({release_date}). Creators: {creators_text}. Licence: {licence}.
 
+{links_text}
+
 {description}
 
 The package records where each glyph lies on the 2014 Yale digitisation of the Voynich Manuscript (Beinecke
