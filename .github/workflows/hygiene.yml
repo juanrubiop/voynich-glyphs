@@ -1,0 +1,37 @@
+# Server-side backstop for the local pre-commit hooks (catches --no-verify).
+name: hygiene
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Commit e-mails are no-reply addresses
+        run: |
+          bad=$(git log --format='%ae%n%ce' | sort -u \
+            | grep -vE '@users\.noreply\.github\.com$|^noreply@github\.com$' || true)
+          if [ -n "$bad" ]; then
+            echo "History contains $(echo "$bad" | wc -l) non-no-reply e-mail address(es)."
+            exit 1
+          fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dev tools
+        run: pip install "pre-commit==4.7.0" "pytest==9.2.0"
+      - name: Run hygiene hooks on all files
+        env:
+          # The author check reads local git config, which CI does not have.
+          SKIP: hygiene-author
+        run: pre-commit run --all-files --show-diff-on-failure
+      - name: Test the hygiene guard
+        run: pytest tests/test_check_hygiene.py

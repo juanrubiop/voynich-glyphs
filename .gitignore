@@ -1,0 +1,58 @@
+# --- Private working files (never published) --------------------------------
+# Agent instructions and the working spec stay local.
+/CLAUDE.md
+/SPEC.md
+/.claude/
+# Scratch space: experiments, notes, info dumps, temporary outputs.
+/scratch/
+
+# --- Data (images, transcriptions, boxes, layer outputs) --------------------
+/data/
+# Lock used while writing the checksum pins.
+/manifest/*.lock
+# Locally compiled third-party tools (IVTT, bitrans).
+/tools/
+# Generated QA reports; only the written notes are versioned.
+/qa/*
+!/qa/notes/
+
+# --- Secrets and local configuration ----------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+id_rsa*
+id_ed25519*
+credentials*.json
+client_secret*.json
+token*.json
+service-account*.json
+.netrc
+.pypirc
+
+# --- Python ------------------------------------------------------------------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# --- Editors and OS ----------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db

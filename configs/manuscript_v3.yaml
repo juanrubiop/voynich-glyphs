@@ -1,0 +1,36 @@
+# Assemble the v2 and supplemental boxes before fitting the glyph model and retrying faint words.
+extends: manuscript_v2_fill.yaml
+include: [faint_words.yaml, manuscript_v2_faint_review.yaml]
+
+paths:
+  processed: data/processed/manuscript_v3
+  interim: data/processed/manuscript_v3/interim
+  registration: data/processed/manuscript_v3/l1
+  words: data/processed/manuscript_v3/l2
+  ink: data/processed/manuscript_v3/l3
+  strokes: data/processed/manuscript_v3/l4
+  glyphs: data/processed/manuscript_v3/l5
+  agreement: data/processed/manuscript_v3/l6
+  release: data/processed/manuscript_v3/release
+  qa: qa/manuscript_v3
+
+build:
+  # Recover the writing previously identified on these same S1 scans. Keep the L9 provenance.
+  l9_snapshot:
+    directory: data/processed/manuscript_v2/l9
+    sha256:
+      run.json: 9fe1693d10554fdd6d820bd311c33e38ec422abddd5e3b582b5b0ee6c830c945  # pragma: allowlist secret
+      candidates.parquet: 0193a8c702c83754eb5e2c1d00c1e39495fa47788cc1b8f3817dfb5a8368ce63  # pragma: allowlist secret
+  labels:
+    backend: codex_exec
+    max_workers: 2
+
+release:
+  # Moved here from manuscript_v2.yaml so the v2 and v2-fill configs keep the hashes recorded in their outputs.
+  # Owner's decision 2026-12-13: derived data under CC BY 4.0. Inputs cleared 2026-12-10 (SPEC change log).
+  # Code: MIT (2026-12-13). The build stays private until the owner asks for a release.
+  licences:
+    code: "MIT (LICENSE; owner's decision 2026-12-13)"
+    data: "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); word boxes derived from the voynichese box files keep their Apache-2.0 notice"
+    transcription_labels: "ZL, GC, RF and IT transliterations: public domain / CC0 (voynich.nu, transcr.html#links)"
+    image_derived: "from S1 scans, Beinecke Rare Book & Manuscript Library, Yale University, MS 408 (Yale open access); S2 not included"

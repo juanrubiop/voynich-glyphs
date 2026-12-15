@@ -1,0 +1,43 @@
+# Install once per clone:
+#   pre-commit install --hook-type pre-commit --hook-type commit-msg
+default_install_hook_types: [pre-commit, commit-msg]
+default_stages: [pre-commit]
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files
+        args: [--maxkb=500, --enforce-all]
+      - id: detect-private-key
+      - id: check-merge-conflict
+      - id: check-case-conflict
+      - id: check-yaml
+      - id: check-toml
+
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: v1.5.0
+    hooks:
+      - id: detect-secrets
+        args: [--baseline, .secrets.baseline]
+        # The checksum pin file holds only SHA-256 digests, sizes and URLs written
+        # by the fetchers; its digests read as high-entropy strings.
+        exclude: ^manifest/sources\.lock\.json$
+
+  - repo: local
+    hooks:
+      - id: hygiene-files
+        name: hygiene (private paths, data, PII, transcriptions)
+        entry: python scripts/check_hygiene.py
+        language: python
+      - id: hygiene-author
+        name: hygiene (no-reply author e-mail)
+        entry: python scripts/check_hygiene.py --author
+        language: python
+        pass_filenames: false
+        always_run: true
+      - id: hygiene-message
+        name: hygiene (commit message PII)
+        entry: python scripts/check_hygiene.py --message
+        language: python
+        stages: [commit-msg]

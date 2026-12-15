@@ -1,0 +1,4 @@
+# L9 policy that produced the pinned v2 writing candidates reused by v3 (commit be55b22).
+extends: coverage.yaml
+budget:
+  max_usd: 249.0

@@ -1,0 +1,484 @@
+# Pilot configuration (SPEC.md sections 3 and 4).
+# Every threshold and parameter used by the code lives here; the hash of this
+# file's parsed content is written to every output row as `config_hash`.
+
+project:
+  layer_versions:
+    l0: "0.1.0"
+    transcriptions: "0.1.0"
+    l1: "0.2.0"
+    l2: "0.2.0"
+    l3: "0.1.0"
+    l4: "0.2.0"
+    l5: "0.2.0"
+    l6: "0.2.0"
+  random_seed: 20261209
+
+paths:
+  data_root: data
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed
+  # Generated L0 table (Parquet, never committed).
+  l0_manifest: data/processed/l0/sources.parquet
+  # M1 output: unified line and word tables of the readers (Parquet, never committed).
+  transcriptions: data/processed/transcriptions
+  # M2 outputs.
+  registration: data/processed/l1
+  words: data/processed/l2
+  # M3 outputs.
+  ink: data/processed/l3
+  strokes: data/processed/l4
+  # M4 outputs.
+  glyphs: data/processed/l5
+  agreement: data/processed/l6
+  # M5 output: release packages (never committed).
+  release: data/release
+  # Committed checksum pins: the reference every download is verified against.
+  pins: manifest/sources.lock.json
+  schemas: schemas
+  # Locally compiled reference tools (gitignored).
+  tools: tools
+  # Generated QA reports (gitignored; findings go to qa/notes/).
+  qa: qa
+
+compute:
+  # "auto" uses CUDA when torch with a working GPU is installed, else CPU.
+  # The pilot layers are classical image processing and do not need a GPU.
+  device: auto
+  # Fraction of GPU memory a process may claim (shared desktop GPU).
+  gpu_memory_fraction: 0.8
+
+fetch:
+  # Generic client name; never put personal contact details here.
+  user_agent: "voynich-glyphs/0.1 (research dataset builder; polite fetcher)"
+  # Minimum seconds between consecutive requests to the same host.
+  min_interval_s:
+    collections.library.yale.edu: 2.0
+    drive.google.com: 1.0
+    drive.usercontent.google.com: 1.0
+    voynich.nu: 2.0
+    www.voynichese.com: 2.0
+    default: 2.0
+  max_retries: 6
+  backoff_base_s: 4.0
+  backoff_max_s: 300.0
+  connect_timeout_s: 30
+  read_timeout_s: 120
+  chunk_bytes: 1048576
+  # HTTP status codes that trigger a retry.
+  retry_status: [429, 500, 502, 503, 504]
+
+# Pilot pages. `s1_image_id` is the Yale child OID of the canvas holding the
+# folio; foldout parts were matched visually (see qa/notes/l0-2026-12-09.md).
+pilot:
+  - {folio: f1r,    s1_label: "1r",         s1_image_id: "1006076", s2: true}
+  - {folio: f8r,    s1_label: "8r",         s1_image_id: "1006090", s2: true}
+  - {folio: f17r,   s1_label: "17r",        s1_image_id: "1006106", s2: true}
+  - {folio: f26r,   s1_label: "26r",        s1_image_id: "1006124", s2: true}
+  - {folio: f47r,   s1_label: "47r",        s1_image_id: "1006166", s2: true}
+  - {folio: f70v1,  s1_label: "70v (part)", s1_image_id: "1006201", s2: true}
+  - {folio: f71r,   s1_label: "71r",        s1_image_id: "1006202", s2: true}
+  - {folio: f93r,   s1_label: "93r",        s1_image_id: "1006238", s2: true}
+  - {folio: f102v1, s1_label: "102v (part)", s1_image_id: "1006253", s2: true}
+  - {folio: f116v,  s1_label: "116v",       s1_image_id: "1006277", s2: true}
+  - {folio: f66r,   s1_label: "66r",        s1_image_id: "1006192", s2: false}
+  - {folio: f75r,   s1_label: "75r",        s1_image_id: "1006208", s2: false}
+  - {folio: f103r,  s1_label: "103r",       s1_image_id: "1006254", s2: false}
+  - {folio: f58r,   s1_label: "58r",        s1_image_id: "1006188", s2: false}
+  # The 67r canvas shows the whole foldout panel (f67r1 left, f67r2 right).
+  - {folio: f67r2,  s1_label: "67r",        s1_image_id: "1006194", s2: false}
+
+sources:
+  s1:
+    catalog_url: https://collections.library.yale.edu/catalog/2002046
+    manifest_url: https://collections.library.yale.edu/manifests/2002046
+    iiif_image_base: https://collections.library.yale.edu/iiif/2
+    # "Full size original" rendering listed on every canvas: uncompressed TIFF.
+    original_tiff_url: https://collections.library.yale.edu/download/tiff/{image_id}
+    # Order of preference among IIIF formats when no original is offered.
+    iiif_format_preference: [tif, png, jpg]
+
+  s2:
+    root_folder_id: 1mNQGKQDSCR4M_c2M2JrsU5soghvYwMig
+    listing_url: https://drive.google.com/embeddedfolderview?id={folder_id}
+    download_url: https://drive.usercontent.google.com/download?id={file_id}&export=download&confirm=t
+    # Stop the run after this many quota refusals in a row (Drive rate-limits
+    # the whole folder for hours; further requests only add load).
+    quota_abort_after: 5
+    # "scripted" downloads; "verify" only checks hand-placed files.
+    mode: scripted
+    # Top-level folders (names as on Drive) and their local subdirectory.
+    folders:
+      "Raw TIFFs (not readable by most image viewers)": raw_tiffs
+      Lab_true_color_TIFF: lab_true_color_tiff
+      RGB_true_color_JPEG: rgb_true_color_jpeg
+      Processed_Images: processed_images
+    root_files: ["READ ME.pdf"]
+    credit: >-
+      The Lazarus Project and The Chester F. Carlson Center for Imaging Science
+      at Rochester Institute of Technology
+
+  transcriptions:
+    base_url: https://voynich.nu/
+    index_url: https://voynich.nu/transcr.html
+    files:
+      - {id: ZL, path: data/ZL3b-n.txt, version: "3b", alphabet: EVA}
+      - {id: GC, path: data/GC2a-n.txt, version: "2a", alphabet: v101}
+      - {id: RF, path: data/sta/RF1b.txt, version: "1b", alphabet: STA1}
+      - {id: RF-EVA, path: data/RF1b-e.txt, version: "1b", alphabet: EVA}
+      - {id: IT, path: data/IT2a-n.txt, version: "2a", alphabet: EVA}
+    docs:
+      - {id: IVTFF-format, path: software/ivtt/IVTFF_format.pdf}
+      - {id: STA1-def, path: data/sta/STA1_def.pdf}
+      - {id: STA1-families, path: data/sta/STA1-families.pdf}
+
+  reftools:
+    # Test oracles for M1: IVTT (IVTFF parser) and bitrans (alphabet conversion), C sources by R. Zandbergen.
+    base_url: https://voynich.nu/software/
+    index_url: https://voynich.nu/software/
+    files:
+      - {id: ivtt, path: ivtt/ivtt.c, role: tool_source}
+      - {id: ivtt-manual, path: ivtt/IVTT_manual.pdf, role: documentation}
+      - {id: bitrans, path: bitrans/bitrans.c, role: tool_source}
+      - {id: bitrans-manual, path: bitrans/Bitrans_manual.pdf, role: documentation}
+      - {id: bitrans-rules, path: bitrans/bitfiles.zip, role: tool_rules}
+
+  boxes:
+    primary_url: https://www.voynichese.com/1/data/folio/voynichese_data.zip
+    licence: Apache-2.0
+    # Member name pattern inside the zip; {folio} is the ZL folio id.
+    member: "data/{folio}.xml"
+
+# M1 test oracles: IVTT and bitrans compiled from the pinned C sources (L0 keys) into paths.tools/bin.
+reference_tools:
+  sources:
+    ivtt: reftools/ivtt.c
+    bitrans: reftools/bitrans.c
+  cc: gcc
+  cflags: ["-O2"]
+
+# M1: unified transcription tables (SPEC.md sections 3.2 and 10).
+transcription_tables:
+  # bitrans rule files are read straight from the pinned archive (L0 key).
+  rules_archive: reftools/bitfiles.zip
+  readers:
+    - {id: ZL, key: transcriptions/ZL3b-n.txt}
+    - {id: GC, key: transcriptions/GC2a-n.txt}
+    - {id: RF, key: transcriptions/RF1b.txt}
+    - {id: IT, key: transcriptions/IT2a-n.txt}
+  # Output alphabets and their IVTFF codes.
+  targets:
+    eva: Eva-
+    sta: STA1
+  # Conversion chains: reader -> target -> ordered [rules file, bitrans direction].
+  # Each step's input alphabet must match the rules file header (checked).
+  chains:
+    ZL:
+      eva: []
+      sta: [[STA-Eva_def.bit, 2]]
+    GC:
+      eva: [[STA-v101_def.bit, 2], [STA-Eva_def.bit, 1]]
+      sta: [[STA-v101_def.bit, 2]]
+    RF:
+      eva: [[STA-Eva_def.bit, 1]]
+      sta: []
+    IT:
+      eva: [[EvaT.bit, 1]]
+      sta: [[STA-EvaT_def.bit, 2]]
+  # Independent check: a reader file published in another alphabet that the chain must reproduce.
+  cross_checks:
+    - {reader: RF, target: eva, key: transcriptions/RF1b-e.txt}
+  # STA glyph code (family letter + member) and the unreadable-character marker kept as a glyph.
+  sta_glyph_regex: "[A-Z][0-9a-z]"
+  unreadable: "?"
+  # STA family used for unreadable characters (STA family definition: Z).
+  unreadable_sta_family: Z
+  # Residue = text not representable in the target alphabet. STA words are checked against the code
+  # pattern above. Eva words are checked character by character (after removing @nnn; codes) against the
+  # characters of the Eva tokens in this rules file (the input side for this direction).
+  eva_check: [STA-Eva_def.bit, 2]
+  # IVTFF markup characters, never counted as residue.
+  markup_chars: "[]:{}?"
+
+# M2 / L1: registration into the S1 pixel frame (SPEC.md sections 5, 6, 7).
+registration:
+  # Working resolutions as integer downsampling factors of S1.
+  work_downsample: 4      # global search
+  refine_downsample: 2    # line and word refinement, coverage proxy
+  # Registration ink proxy (not the L3 ink layer): green channel, black-hat transform.
+  ink_proxy:
+    channel: 1                # RGB index; brown ink is dark in green, green paint is not
+    blackhat_kernel_px: 28    # S1 pixels; wider than pen strokes, narrower than painted areas
+  boxes:
+    member_dir: boxes/voynichese
+    bridge_reader: IT         # the reading the voynichese boxes are keyed to
+    global:
+      # Scale is searched around S1 height / box-frame height: the boxes' frame is the full height of
+      # the older image set, so this ratio is close to the true scale.
+      # Whole manuscript, first build (qa/notes/l1-manuscript-2026-12-11.md): with [0.88, 1.12], no position
+      # limits and the best NCC kept, about 20 pages locked onto dense drawing ink. Correct fits had scale /
+      # (S1 height / frame height) in 0.97-1.04, the frame's vertical centre at 0.48-0.53 of the S1 height
+      # and, on single-page images, its horizontal centre at 0.50-0.61 (recto) or 0.36-0.53 (verso).
+      scale_range: [0.94, 1.06]
+      centre_window: 0.05     # frame centre y within this x S1 height of the image centre
+      centre_x_window: {r: [0.47, 0.64], v: [0.33, 0.56]}   # single-leaf images (taller than wide); fractions of width
+      scale_steps: 49
+      peaks_per_scale: 5      # NCC candidates kept per scale, at least peak_separation_px apart
+      peak_separation_px: 160 # S1 px
+      min_ncc_share: 0.4      # candidates within this share of the best NCC are ranked by box coverage
+      fine_span: 0.012        # +- log-scale span of the second, finer search
+      fine_steps: 13
+      fine_radius_px: 40      # S1 px: the finer search stays this close to the kept candidate
+      blur_px: 8              # S1 pixels, Gaussian sigma applied to template and ink
+    line:                     # per-line translation after the global fit
+      search_px: 60
+      pad_px: 24
+      blur_px: 4
+      min_score: 0.0
+      # Offsets are picked under a Gaussian-like prior centred on a smooth displacement field (polynomial
+      # over the page), refitted robustly to the picked offsets: neighbouring text lines are about one
+      # box height apart, so unconstrained searches can jump to them.
+      field_degree: 2
+      iterations: 4
+      prior_sigma_px: 15
+      prior_weight: 0.1       # NCC units per (distance / sigma)^2
+      huber_px: 10
+      huber_iters: 5
+    word:                     # per-word translation after the line shift
+      search_px: 20
+      pad_px: 16
+      blur_px: 3
+      min_score: 0.0
+      prior_sigma_px: 8
+      prior_weight: 0.1
+    link:                     # box readings to IT words
+      gap: 1.0
+      group_penalty: 0.3
+      max_group: 2
+      band: 60
+      drop_chars: "?{}"       # removed before comparing (box readings omit unreadable marks)
+    coverage_ring_px: 12      # ring width for the inside/outside ink proxy
+  s2:
+    # Reference band per page (registered to S1 directly); the lowest capture number is used.
+    reference_band: MB535GN   # 535 nm reflectance, closest to the S1 green channel
+    stretch_percentiles: [1, 99.5]   # 16-bit and 8-bit images scaled to [0, 1] between these
+    sift:
+      factor_s2: 5            # downsampling for feature detection (S2 is about 1.9x S1 linearly)
+      factor_s1: 2
+      nfeatures: 20000
+      ratio: 0.75             # Lowe ratio test
+      clahe_clip: 2.0
+      clahe_tiles: 8
+      ransac_px: 6.0          # full-resolution reprojection threshold
+      ransac_iters: 20000
+      ransac_confidence: 0.9999
+      min_inliers: 30
+      min_inliers_confident: 200
+    residual:                 # tile phase correlation after the homography, S1 pixels
+      tile_px: 256
+      tile_step: 0.5          # fraction of the tile size between tile origins
+      min_ink: 0.01           # mean ink proxy required in both tiles
+      min_response: 0.1
+      smoothing: 10.0         # thin-plate spline smoothing (cross-validation showed little sensitivity)
+      outlier_px: 3.0         # tiles whose cross-validated error exceeds this are dropped
+      outlier_iters: 3
+      cv_folds: 5
+    band_ecc:                 # other raw bands to the reference band
+      factor: 4
+      blur_px: 1.0
+      iterations: 200
+      eps: 1.0e-6
+      gauss_size: 5
+      min_cc: 0.5             # lower correlation is kept but flagged as low confidence
+    derived:                  # processed and true-colour images to the reference band
+      factor: 8               # orientation search at 1/8 of the reference resolution
+      ecc_factors: [8, 2]     # ECC refinement, coarse to fine
+      blur_px: 1.0
+      max_aspect_mismatch: 0.02
+      iterations: 200
+      eps: 1.0e-6
+      gauss_size: 5
+      min_cc: 0.5
+      # The orientation+ECC estimate and a SIFT affine are both scored by gradient correlation over the
+      # overlap with the reference band (at 1/validate_factor); the better one is kept.
+      validate_factor: 4
+      min_overlap: 0.3
+      min_validation: 0.4     # below this the image is flagged low confidence
+  qa:
+    overlay_scale: 0.35
+    jpeg_quality: 90
+    remap_step: 16
+    arrow_gain: 10
+    line_palette_bgr: [[0, 0, 230], [0, 160, 0], [200, 0, 200], [0, 140, 255], [160, 120, 0], [0, 200, 200]]
+
+# M2 / L2: word boxes snapped to ink, with the readers aligned (SPEC.md sections 5 and 7).
+words:
+  readers: [ZL, GC, RF]       # aligned to each box through the IT bridge reading
+  metadata_reader: ZL         # source of locus type and page variables (IT where ZL lacks the locus)
+  align:                      # IT words to another reader's words in the same locus (Eva, first readings)
+    gap: 0.7                  # leaving a word unmatched; a 1:1 pair costs the normalised edit distance
+    group_penalty: 0.15       # per extra word in a merge or split
+    max_group: 3
+    band: null
+  snap:
+    ink_proxy:
+      channel: 1
+      blackhat_kernel_px: 28
+    margin_px: 16             # search margin around the registered box, S1 px
+    min_component_px: 20      # smaller ink components are ignored
+    min_inside_fraction: 0.5  # share of a component's area that must lie inside the registered box
+    attach_margin_px: 24      # second pass: unassigned components mostly inside a box grown by this join it
+    attach_min_fraction: 0.8  # share of the component's area that must lie inside the grown box
+  qa:
+    overlay_scale: 0.35
+    jpeg_quality: 90
+    colour_reader: ZL
+    overlap_fraction: 0.5     # snapped boxes overlapping by this share of the smaller one are counted
+    alignment_colours_bgr:
+      "1:1": [0, 170, 0]
+      merge: [255, 0, 0]
+      split: [0, 140, 255]
+      unmatched: [0, 0, 255]
+
+# M3 / L3: ink maps (SPEC.md sections 5, 6, 7). Continuous maps cover the whole page; masks cover word
+# regions.
+ink:
+  blackhat_kernel_px: 28      # S1 px; darkness feature: wider than strokes, narrower than painted areas
+  feature_smooth_px: 1.5      # S1 px Gaussian on the input (S1 and resampled S2 alike): removes parchment
+                              # pore speckle (1-3 px) while keeping strokes (6-10 px wide)
+  page:                       # parchment mask (excludes the dark background around the leaf)
+    min_lightness: 0.25       # Lab L / 255
+    open_px: 15
+  samples:                    # class samples from L2 geometry
+    ink_quantile: 0.75        # darkest quarter of pixels inside snapped word polygons
+    parchment_quantile: 0.4   # lightest 40% inside registered word boxes
+    away_px: 30               # 'other': page pixels at least this far from any word box
+    samples_per_class: 20000
+    min_samples: 500
+    cov_reg: 1.0e-5
+    gate_k: 3.0               # colour gate width: Mahalanobis distance from the parchment-ink colour segment
+  region_margin_px: 12        # word region: snapped box grown by this margin
+  thresholds: [0.3, 0.5, 0.7] # binarised masks stored per word region (ink score >= threshold)
+  s2:
+    bands: [MB365UV, MB450RB, MB470LB, MB505CN, MB535GN, MB570AM, MB625RD, MB700IR, MB735IR, MB780IR,
+            MB870IR, MB940IR]  # first capture of each reflectance band
+    kinds: [rgb_true_color_jpeg]
+    colour_kinds: [rgb_true_color_jpeg, lab_true_color_tiff]
+    require_confident: true
+    antialias_sigma_px: 0.8   # S2 px; S2 is about 1.9x S1 linearly
+    remap_step: 16
+  qa:
+    thumb_scale: 0.33
+    jpeg_quality: 90
+    strip_crop_px: [700, 260]  # width, height of the text crop shown across sources
+    strip_columns: 4
+    compare_threshold: 0.5
+    min_coverage: 0.99         # word regions compared only where the S2 source covers them
+
+# M3 / L4: stroke graphs per word (SPEC.md sections 5 and 7).
+strokes:
+  s1_sources: [S1]                 # sources in the S1 frame that get graphs at every stored threshold
+  s1_thresholds: [0.3, 0.5, 0.7]
+  s2_sources: [MB365UV, MB535GN, rgb_true_color_jpeg]  # S2 sources compared with S1
+  s2_thresholds: [0.5]
+  smooth_px: 2.0              # Gaussian sigma (in path samples) for the sub-pixel centreline
+  tangent_px: 6               # edge-end tangent from this many centreline samples
+  min_continuity: 0.7         # cos of the largest bend accepted through a junction (about 45 degrees)
+  word_polygon_grow_px: 4     # graphs use L3 mask pixels within the word's L2 polygon grown by this
+  band:                       # text band of paragraph lines (see wordink.py)
+    types: [P]                # locus generic types with line bands
+    threshold: 0.5            # S1 mask threshold used to estimate the bands
+    min_words: 3              # lines with fewer measurable words get no band
+    min_ink_px: 30
+    fit_iters: 3
+    huber_k: 2.0
+    band_factor: 2.0          # components farther than this x body height from the centre line are dropped
+    guard_factor: 1.0         # words whose ink median is farther than this x body height get no band
+    core_factor: 0.5          # components whose extent crosses centre +- this x body height are always kept
+    open_gap_factor: 4.0      # no band line above within this x body height: keep all ink above the centre
+  prune:
+    spur_px: 8                # end-to-junction edges shorter than this are removed in the pruned graph
+    min_isolated_px: 6        # skeleton components smaller than this are removed in the pruned graph
+  persistence:
+    sweep: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
+    tol_px: 2.0               # an edge survives at a threshold if enough of it lies this close to the skeleton
+    min_fraction: 0.8
+  workers: 8
+  qa:
+    compare_threshold: 0.5
+    short_px: 10
+    match_tol_px: 2.0
+    match_fraction: 0.5
+    examples: 6
+    example_scale: 3
+    jpeg_quality: 90
+
+# M4 / L5: glyph hypotheses (SPEC.md sections 5 and 7).
+glyphs:
+  readers: [ZL, GC, RF]
+  units: sta                  # glyph units: each reader's STA codes (EVA ch, iin, cth are single codes);
+                              # "eva" would use Eva characters instead
+  source: S1
+  threshold: 0.5              # L3/L4 graph used for segmentation (pruned)
+  aligned_kinds: ["1:1", split]  # L2 alignments whose reader words are segmented box by box
+  segment_merges: true        # boxes sharing one reader word (L2 merge) are segmented together
+  axis:                       # reading coordinate (see glyphs/axis.py)
+    min_elongation: 1.3       # major/minor spread ratio below which a principal axis falls back to x
+    max_paragraph_angle_deg: 25  # paragraph words whose ink runs more steeply are read along their axis
+    min_ring_words: 6         # circular loci with fewer words get no ring fit (principal axis instead)
+  # Relative glyph widths by STA family (first letter) or full code; starting values, re-estimated from
+  # confident alignments (in units of the page's median word height).
+  width_prior: {A: 1.0, B: 1.0, C: 0.9, D: 0.9, E: 0.5, F: 1.0, G: 1.4, H: 1.8, J: 0.6, K: 1.3, L: 1.4,
+                M: 1.8, N: 2.2, P: 1.3, Q: 1.2, R: 1.6, S: 1.8, T: 1.8, U: 1.8, V: 2.0, W: 2.2, X: 1.0,
+                Y: 1.0, Z: 1.0}
+  width_sigma: 0.5            # relative tolerance of a glyph's width around its expected share
+  cut_weight: 2.0             # cost per unit of relative column ink crossed by a cut
+  link_weight: 2.0            # cost per unit of relative graph connections separated by a cut
+  shape_weight: 1.0           # weight of the prototype distance once prototypes exist
+  iterations: 3               # 1: priors; 2: re-estimated widths; 3: widths and shape prototypes
+  shape_from_iteration: 3
+  estimate:
+    confident_quantile: 0.5   # words whose mean glyph cost is in the best half feed the estimates
+    min_count: 20             # labels with fewer confident units keep the family or prior width
+  align:
+    max_span_factor: 3.0      # a glyph may not be wider than this times its expected width ...
+    max_span_slack_px: 20     # ... plus this
+    alternative_delta: 1.0    # cut positions within this extra cost are listed as alternatives
+  baseline:
+    min_component_px: 20
+    projection:
+      smooth_px: 2.0
+      valley_ratio: 0.35      # projection minimum at most this share of the smaller neighbouring maximum
+      min_width_px: 8
+  qa:
+    iou_threshold: 0.5        # x-span IoU for two units to coincide (L6)
+    baseline_method: cc_projection
+    sheet_method: RF          # primary label (SPEC 3.2)
+    per_label: 24             # units shown per label row
+    tile_px: 64
+    crop_pad_px: 4
+    map_scale: 0.35
+    min_label_count: 20
+    outliers: 3
+    min_hand_count: 15
+
+# M5 / L8: release package (SPEC.md section 9).
+release:
+  name: voynich-glyphs-pilot
+  version: "0.1.0"
+  # Private build: may contain transcription text, per-glyph labels from ZL/GC/RF and QA pictures cut from the
+  # scans, none of which is cleared for publication (SPEC section 9). Licensing postponed by the owner on
+  # 2026-12-10 while the build is for the owner only.
+  private: true
+  include_maps: true
+  include_qa: true
+  qa_exclude: ["*.log"]
+  licences:
+    code: "not chosen (MIT proposed in SPEC section 9); postponed"
+    data: "not chosen (CC BY 4.0 proposed); postponed"
+    transcription_labels: "not cleared; permission from R. Zandbergen (ZL, RF) and the status of GC open"
+    image_derived: "not cleared; Yale item-level rights and S2 terms not yet checked"
+  not_included: ["S1, S2 and S3 images", "transcription files", "compiled reference tools"]
+  verify:
+    float_tolerance: 1.0e-9   # absolute; documented tolerance for the clean-rebuild comparison

@@ -1,0 +1,19 @@
+{
+  "name": "l1_s2_images",
+  "version": "1",
+  "description": "S2 registration, one row per S2 image: affine to the page's reference band. S2 px -> S1 px is H(A(p)) + field(H(A(p))).",
+  "columns": [
+    {"name": "folio", "type": "string", "nullable": false, "description": "page"},
+    {"name": "key", "type": "string", "nullable": false, "description": "L0 key"},
+    {"name": "kind", "type": "string", "nullable": false, "description": "raw_band, processed_image, lab_true_color_tiff, rgb_true_color_jpeg"},
+    {"name": "band", "type": "string", "nullable": true, "description": "band identifier from the file name (raw bands), verbatim"},
+    {"name": "capture_seq", "type": "int64", "nullable": true, "description": "capture number from the file name"},
+    {"name": "to_ref", "type": "list<float64>", "nullable": false, "description": "3x3 row-major affine, image px -> reference px"},
+    {"name": "method", "type": "string", "nullable": false, "description": "reference, ecc_affine, sift_affine, or *_failed"},
+    {"name": "score", "type": "float64", "nullable": true, "description": "ECC correlation (raw bands) or SIFT inliers"},
+    {"name": "confident", "type": "bool", "nullable": false, "description": "score above the configured minimum"},
+    {"name": "extra_json", "type": "string", "nullable": false, "description": "method details, JSON"},
+    {"name": "layer_version", "type": "string", "nullable": false, "description": "L1 layer version"},
+    {"name": "config_hash", "type": "string", "nullable": false, "description": "hash of the config used"}
+  ]
+}

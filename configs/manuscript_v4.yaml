@@ -1,0 +1,33 @@
+# Compose the accepted post-processing of the v3 snapshot. The input file digests
+# include both frozen geometry and the saved evidence for free and attached ink.
+extends: manuscript_v3_quality.yaml
+include: [manuscript_v4_inputs.yaml]
+
+paths:
+  processed: data/processed/manuscript_v4
+  interim: data/processed/manuscript_v4/interim
+  registration: data/processed/manuscript_v4/l1
+  words: data/processed/manuscript_v4/l2
+  ink: data/processed/manuscript_v4/l3
+  strokes: data/processed/manuscript_v4/l4
+  glyphs: data/processed/manuscript_v4/l5
+  agreement: data/processed/manuscript_v4/l6
+  qa: data/processed/manuscript_v4/qa
+  release: data/processed/manuscript_v4/release
+
+build:
+  labels: {backend: codex_exec, max_workers: 2}
+
+composition:
+  sources:
+    v3: configs/manuscript_v3.yaml
+    last: configs/manuscript_v3_last.yaml
+    quality: configs/manuscript_v3_quality.yaml
+  config_hashes:
+    v3: daba06a840008e11  # pragma: allowlist secret
+    last: 66ca72f70d24c8dd  # pragma: allowlist secret
+    quality: 00231438c29f4da0  # pragma: allowlist secret
+  inherited_layers: [l3, l4]
+  evidence:
+    last: [qa/new_cuts]
+    quality: [qa/ring-cuts-l5.png, qa/ring-cuts-l10_reviewed.png, qa/free-cuts, qa/ring-cuts-l10_reviewed.json, qa/ring-cuts-l5.json, qa/cut-quality.json]

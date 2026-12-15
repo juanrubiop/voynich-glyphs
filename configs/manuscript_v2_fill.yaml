@@ -1,0 +1,71 @@
+# Whole-manuscript v2 with supplemental geometry in the native S1 frame.
+extends: manuscript_v2.yaml
+include: [manuscript_fill_identity.yaml, model_fill_reviewed_conflicts.yaml]
+
+project:
+  layer_versions:
+    l1: "0.6.0"
+
+paths:
+  processed: data/processed/manuscript_v2_fill
+  interim: data/processed/manuscript_v2_fill/interim
+  registration: data/processed/manuscript_v2_fill/l1
+  words: data/processed/manuscript_v2_fill/l2
+  ink: data/processed/manuscript_v2_fill/l3
+  strokes: data/processed/manuscript_v2_fill/l4
+  glyphs: data/processed/manuscript_v2_fill/l5
+  agreement: data/processed/manuscript_v2_fill/l6
+  release: data/processed/manuscript_v2_fill/release
+  qa: data/processed/manuscript_v2_fill/qa
+
+build:
+  min_available_gib: 18
+  memory_poll_seconds: 60
+  heavy_lock: scratch/heavy.lock  # relative to the main checkout
+strokes:
+  workers: 4
+
+registration:
+  assembly:
+    additional_box_sources: [model_fill]
+    sources:
+      model_fill:
+        config: configs/model_fill_source.yaml
+        sha256:
+          box_pages: 160778927ba0b034983fc29595469d68389d6525f1146c0f668391d05cfa5290  # pragma: allowlist secret
+          box_lines: f8cbc66f3e07f35cf729bab5ba905dde73f7907f07cf91c1a6605c06f60b1f68  # pragma: allowlist secret
+          boxes: 990668808577259450d149d1ec675c9fa2d452001353aa61f9736a63fd47f801  # pragma: allowlist secret
+    relink_fitted:
+      reviewed_model_links:
+        - frame: fRos
+          s1_image_id: "1006231"
+          box_source: vision_model
+          source_config_hash: 36e7de1ab9e7e32b  # pragma: allowlist secret
+          box_index: 393
+          reader: ZL
+          original: {locus_id: fRos.107, word_index: 0, text: otedy}
+          reviewed: {locus_id: fRos.104, word_index: 0, text: okedy}
+      sources: [fitted, writing_refit]
+      reference: data/processed/manuscript_v2/l1/boxes.parquet
+      reference_sha256: 25778c85103772737a0d3d4f2a5fca306c27b94ba72857fd3fefd1903874f7cd  # pragma: allowlist secret
+      circular_types: [Cc, Ca]
+      ordered_labels: {f49v: [L0], f66r: [L0], f72r2: [Lz], f75v: [L0], f76r: [L0]}
+      folios: [f1r, f38v, f49v, f57v, f66r, f67r2, f67v1, f67v2, f68r1, f68r2, f68r3,
+               f68v1, f68v2, f68v3, f69r, f69v, f70r1, f70r2, f70v1, f70v2, f71v, f72r1,
+               f72r2, f72r3, f72v1, f72v3, f73r, f73v, f75v, f76r, f77r, f77v, f78r,
+               f82r, f82v, f85r2, f86v3, f99v, f102r1, f102r2, f102v2, f116r]
+
+words:
+  align:
+    repair_gaps: {gap: 1.0, group_penalty: 0.15, max_group: 4}
+
+release:
+  # Licence text as recorded when the v2 fill build ran (keeps its recorded config hash).
+  # The licences that apply to the released data are set in manuscript_v3.yaml.
+  # Owner's decision 2026-12-13: derived data under CC BY 4.0. Inputs cleared 2026-12-10 (SPEC change log).
+  # The build stays private until the code licence is chosen and the owner asks for a release.
+  licences:
+    code: "not chosen (MIT or Apache-2.0 proposed)"
+    data: "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); word boxes derived from the voynichese box files keep their Apache-2.0 notice"
+    transcription_labels: "ZL, GC, RF and IT transliterations: public domain / CC0 (voynich.nu, transcr.html#links)"
+    image_derived: "from S1 scans, Beinecke Rare Book & Manuscript Library, Yale University, MS 408 (Yale open access); S2 not included"

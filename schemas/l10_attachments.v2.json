@@ -1,0 +1,67 @@
+{
+  "name": "l10_attachments",
+  "version": "2",
+  "description": "L10 attachment proposals with any explicitly rejected recipient parts recorded for audit.",
+  "columns": [
+    {
+      "name": "cand_id",
+      "type": "string",
+      "nullable": false,
+      "description": "L9 candidate id"
+    },
+    {
+      "name": "folio",
+      "type": "string",
+      "nullable": false,
+      "description": "page"
+    },
+    {
+      "name": "n_px",
+      "type": "int64",
+      "nullable": false,
+      "description": "ink pixels of the piece"
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "nullable": false,
+      "description": "Original L10 proposal: attached | split | unattached"
+    },
+    {
+      "name": "word_ids",
+      "type": "list<string>",
+      "nullable": false,
+      "description": "Proposed L2 recipient words, before the optional L11 check"
+    },
+    {
+      "name": "rejected_word_ids",
+      "type": "list<string>",
+      "nullable": false,
+      "description": "Proposed recipients excluded by an L11 rejection of their exact part mask"
+    },
+    {
+      "name": "rejected_px",
+      "type": "int64",
+      "nullable": false,
+      "description": "Total proposed pixels excluded by that check across this piece's recipients"
+    },
+    {
+      "name": "layer_version",
+      "type": "string",
+      "nullable": false,
+      "description": "L10 version"
+    },
+    {
+      "name": "config_hash",
+      "type": "string",
+      "nullable": false,
+      "description": "pipeline config hash"
+    },
+    {
+      "name": "recover_config_hash",
+      "type": "string",
+      "nullable": false,
+      "description": "hash of the parsed configs/recover.yaml"
+    }
+  ]
+}

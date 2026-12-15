@@ -1,0 +1,23 @@
+# Side build from the same L9 pieces and L10 proposals as the unreviewed output.
+extends: recover.yaml
+layer_version: "0.2.0"
+output_dir: l10_reviewed
+comparison_dir: l10
+
+attachment_review:
+  enabled: true
+  # Counts refer to votes for one reason on the exact candidate/recipient mask.
+  # Mixed reasons are never added. Below threshold the proposed assignment stays.
+  min_votes:
+    word_ink: 2
+    drawing: 3
+    folio_number: 3
+    other: 3
+    unsure: 3
+  reassign:
+    # Bound mean S1 ink-to-box distance in median registered word heights.
+    # Require the best box to be this much closer than the runner-up.
+    max_distance_body: 0.75
+    min_lead_body: 0.2
+    # Foreground pixels inside the other line's fitted L4 core, independent of the rejected box.
+    min_cross_line_core_share: 0.65

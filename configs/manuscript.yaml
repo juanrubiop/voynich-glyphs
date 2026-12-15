@@ -1,0 +1,56 @@
+# Whole-manuscript run: the pilot config (every method and parameter) with every page and separate output
+# folders, so the pilot outputs stay as they are.
+#
+#   python -m voynich_glyphs.sources.pages --config configs/pilot.yaml --matching configs/manuscript.yaml \
+#       --out configs/manuscript_pages.yaml          # page list (generated, committed)
+#   python -m voynich_glyphs.<layer> --config configs/manuscript.yaml
+#
+# The key "pilot" (the page list) keeps its name so every layer reads it unchanged.
+
+extends: pilot.yaml
+include: [manuscript_pages.yaml]
+
+paths:
+  interim: data/interim/manuscript
+  processed: data/processed/manuscript
+  l0_manifest: data/processed/manuscript/l0/sources.parquet
+  transcriptions: data/processed/manuscript/transcriptions
+  registration: data/processed/manuscript/l1
+  words: data/processed/manuscript/l2
+  ink: data/processed/manuscript/l3
+  strokes: data/processed/manuscript/l4
+  glyphs: data/processed/manuscript/l5
+  agreement: data/processed/manuscript/l6
+  release: data/release/manuscript
+  qa: qa/manuscript
+
+registration:
+  boxes:
+    # Box fits that failed visual review of the L1 overlays (qa/notes/l1-manuscript-2026-12-11.md). Their boxes
+    # are not registered, so no transcription-linked words or glyphs are made for them; L9 coverage looks for
+    # their writing as on pages without boxes.
+    exclude_pages:
+      f9r: "boxes 1-2 lines low and shifted right of the text block"
+      f71v: "box rings about half the size of the drawn rings, centred on the gutter"
+      f76v: "boxes shifted right of the text and short of the last lines"
+      f86v4: "a ring of boxes over plain text blocks: canvas or layout mismatch"
+      f89r2: "boxes shrunk into the right panel across plant drawings"
+      f90v2: "boxes over the roots of a herbal leaf; its own text block untouched: wrong canvas"
+      f101v: "boxes across the bottom of two pages: canvas mismatch"
+
+# Read by voynich_glyphs.sources.pages only.
+page_matching:
+  # Foldout panels: the voynichese box frame maps to S1 at a nearly constant scale (pilot: 2.43 to 2.52 S1 px
+  # per frame px). The typical scale is the median global-fit scale of this many label-matched pages; a
+  # candidate canvas is accepted only if its fit scale is within this log tolerance of it.
+  typical_sample: 20
+  scale_tolerance: 0.05
+  # Box coverage below this (about 1: as much ink around the boxes as inside) does not decide between
+  # candidates; the scale nearest the typical one does.
+  coverage_informative: 1.05
+  # Transcription folios whose canvas label does not follow the folio name.
+  special:
+    fRos: "85v and 86r (foldout)"
+  # Canvases with no transcription folio that may still carry writing: processed for coverage only (no
+  # boxes, no transcription), named canvas_<image id>. Book edges and spine are left out.
+  coverage_only_exclude: ["[Head]", "[Tail]", "[Fore-edge]", "[Spine]"]

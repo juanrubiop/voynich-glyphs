@@ -1,0 +1,162 @@
+# Frozen copy of configs/coverage.yaml as used for the v2 L9 pass (be55b22); keeps the hash recorded in
+# data/processed/manuscript_v2/l9. Later changes to coverage.yaml (budget cap) do not apply to that pass.
+# Coverage layer (L9): find writing that no glyph unit covers, with a vision model as the judge.
+#
+#   python -m voynich_glyphs.coverage --config configs/pilot.yaml --coverage configs/coverage.yaml
+#
+# Kept apart from pilot.yaml so the layers below keep their config hash; every L9 row carries both the
+# pipeline hash (config_hash) and this file's hash (coverage_config_hash). Model verdicts are proxies, not
+# ground truth.
+
+layer_version: "0.1.0"
+seed: 20261210
+
+paths:
+  # Tables go to <pipeline paths.processed>/l9 and reports to <pipeline paths.qa>/coverage, so the pilot and
+  # the whole-manuscript runs keep separate outputs; the call cache is shared (keyed by request).
+  cache: data/interim/llm_cache    # one JSON per model call, keyed by the request hash (gitignored)
+
+# Units whose (grown) masks count as covered.
+covered:
+  methods: [RF, ZL, GC, cc]
+  threshold: 0.5                   # L5 units are cut at this L3 threshold
+  grow_px: 3
+
+candidates:
+  ink_threshold: 0.35              # L3 score for candidate ink: fainter than the units' 0.5, to catch faint strokes
+  min_component_px: 30             # smaller components are specks
+  min_area_body2: 0.015            # and candidates smaller than this x body height squared
+  near_text_body: 3.0              # outlined in round 1 only within this x body of extracted writing or a word
+                                   # box; farther ink is left to the model's pointing (round 2)
+  min_uncovered_fraction: 0.6      # share of a component's pixels outside the covered mask
+  group_gap_px: 10                 # components closer than this form one candidate
+  max_extent_body: 6.0             # candidates taller or wider than this x page body height are drawing lines
+  # Page body height: median of min(width, height) of the L2 word boxes on the page (scales sizes and crops).
+
+tiles:
+  size_body: 8.0                   # tile core side, x page body height
+  overlap_body: 1.5                # context added around the core on each side
+  min_ink_px: 400                  # tiles with less ink (at the candidate threshold) are not sent
+  max_outlines: 20                 # tiles with more outlines are split into quarters (down to min_split_body)
+  min_split_body: 2.0
+  upscale_to_px: 1280              # long side of the image sent (Lanczos upscale; S1 glyphs are ~30 px)
+  covered_tint_rgb: [0, 160, 0]    # glyph units already extracted, tinted
+  covered_tint_alpha: 0.45
+  outline_rgb: [230, 0, 200]       # candidate outlines and their numbers
+  outline_pad_px: 3
+  label_scale: 0.6
+  jpeg_quality: 90
+
+# Second round: points where the model saw untinted writing that no candidate covered are searched again
+# at a lower threshold; what is found is outlined and judged again.
+pointed:
+  search_radius_body: 1.5
+  ink_threshold: 0.2
+
+# Calibration (planted cases, mixed into round one): real glyph units shown untinted and outlined (should be
+# judged writing), and real glyph units shown untinted without an outline (the model should point to them).
+calibration:
+  planted_outlined_per_tile: 1
+  planted_unmarked_per_tile: 1
+  tile_share: 0.5                  # share of sent tiles that receive planted cases
+
+model:
+  name: gpt-6.2-sol                # tiles and pointed writing (rounds 1 and 2)
+  confirm_name: gpt-6.2-sol        # confirmation (close crops)
+  repeats: 3                       # independent calls per image; verdicts by majority
+  max_output_tokens: 4000
+  reasoning_effort: low            # passed through when set
+  detail: high
+  max_workers: 4                   # parallel calls; codex_exec drew HTTP 429 throttling at 24 (after ~3 h) and 8
+  max_retries: 6
+  timeout_s: 180
+  # api: OpenAI Responses API, billed to the API account. codex_exec: the Codex CLI signed in with the
+  # owner's ChatGPT plan (2026-12-12, after the API credits ran out), billed to the plan's usage limits.
+  # 2026-12-12 14:40: API (owner's remaining ~60 USD credit) after codex_exec drew HTTP 429 throttling;
+  # 16:30: back to codex_exec when the API run reached budget.max_usd (v2 build, 4,536 calls left).
+  backend: codex_exec
+  reuse_codex_cache: true          # api backend: answers already cached from codex_exec are used first
+  codex:
+    binary: codex
+    reuse_api_cache: true          # answers already cached from the API for the same request are used first
+    instructions: "You judge images for a manuscript study. Reply only with JSON matching the given schema."
+    # Codex's tools, plugins and MCP servers are switched off: only the prompt, image and schema reach the
+    # model (about 6,000 tokens of fixed overhead remain per call).
+    disable: [apps, plugins, browser_use, browser_use_external, computer_use, multi_agent, image_generation,
+              goals, shell_tool, unified_exec, hooks, in_app_browser, view_image, tool_suggest, sleep_tool,
+              memories, model_catalog_in_context, pets]
+    config: ['mcp_servers.node_repl.enabled=false', 'mcp_servers.cloudflare.enabled=false',
+             'include_permissions_instructions=false', 'include_environment_context=false',
+             'include_apps_instructions=false', 'project_doc_max_bytes=0', 'approval_policy="never"']
+    limit_markers: ["usage limit", "rate limit", "limit reached", "429"]
+
+budget:
+  max_usd: 249.0                   # total over the cache (all runs); the run stops before going past it.
+                                   # 2026-12-11: 33.96 USD already in the cache + 175 USD account balance,
+                                   # less 10 USD margin (199). 2026-12-12: owner reports ~60 USD still on the
+                                   # account; +50 (10 USD margin). Raise by the new credits after 2026-12-25.
+  # USD per million tokens [input, output]; the spend of cached calls is recomputed from these
+  prices:
+    gpt-6.2-sol: [2.0, 10.0]       # openai.com, Dec 2026
+    gpt-6-luna: [0.10, 0.50]       # third-party price trackers, Dec 2026 (not confirmed on openai.com)
+  est_input_tokens: 2500           # held against the cap while a call runs
+
+# Round 1 and 2 verdicts: writing when at least this share of the votes say so.
+accept_share: 0.66
+
+# Confirmation: every candidate with at least min_writing_votes writing votes (and every planted outlined unit)
+# is shown alone, in a close crop, and judged again (classes as above plus "mixed": writing touching a drawing).
+# The final verdict is the confirmation's: writing when at least accept_share of its repeats say so.
+confirm:
+  min_writing_votes: 1
+  context_body: 2.5                # margin around the candidate, x page body height
+  upscale_to_px: 1024
+  repeats: 3
+
+prompts:
+  tile: |-
+    This image is an enlarged crop of a page of the Voynich manuscript, a 15th-century book written in an
+    unknown script. The writing is made of small pen glyphs arranged in words and lines, plus short labels next
+    to drawings. Drawings (plants, figures, stars, circles, pipes), paint, stains, smudges, show-through from
+    the other side of the page and flaws in the parchment are not writing.
+
+    Writing that has already been extracted is tinted green. Ink we have not extracted is outlined in magenta
+    and numbered.
+
+    1. For every numbered outline, classify the outlined ink:
+       - "writing": all or part of a glyph of the script, including gallows heads, flourishes and tails that
+         belong to writing, and isolated glyphs or labels;
+       - "drawing": part of a drawing or its painted colour;
+       - "stain": a stain, smudge, show-through, parchment flaw or other mark that is not pen writing;
+       - "unsure".
+    2. List any writing in the image that is neither tinted green nor inside a magenta outline. Give the
+       approximate centre of each piece as fractions of the image width (x) and height (y), from 0 to 1, from
+       the top-left corner. Only untinted pen glyphs of the script; leave the list empty if there are none.
+       Ignore anything cut off at the very edge of the image.
+  single: |-
+    This image is an enlarged crop of a page of the Voynich manuscript, a 15th-century book written in an
+    unknown script. The writing is made of small pen glyphs arranged in words and lines, plus short labels next
+    to drawings. Drawings (plants, figures, stars, circles, pipes), paint, stains, smudges, show-through from
+    the other side of the page and flaws in the parchment are not writing.
+
+    Writing that has already been extracted is tinted green. Ink we have not extracted is outlined in magenta
+    and numbered. For every numbered outline, classify the outlined ink:
+    - "writing": all or part of a glyph of the script, including gallows heads, flourishes and tails that
+      belong to writing, and isolated glyphs or labels;
+    - "drawing": part of a drawing or its painted colour;
+    - "stain": a stain, smudge, show-through, parchment flaw or other mark that is not pen writing;
+    - "unsure".
+  confirm: |-
+    This image is an enlarged crop of a page of the Voynich manuscript, a 15th-century book written in an
+    unknown script. The writing is made of small pen glyphs arranged in words and lines, plus short labels next
+    to drawings. Drawings (plants, roots, flowers, figures, stars, circles, pipes), paint, stains, smudges,
+    show-through from the other side of the page and flaws in the parchment are not writing.
+
+    Writing that has already been extracted is tinted green. One piece of ink is outlined in magenta (number 1).
+    Classify only the ink inside that outline:
+    - "writing": it is pen writing (glyphs of the script, or other handwriting), possibly several glyphs or
+      words, with no part of a drawing inside the outline;
+    - "mixed": writing and part of a drawing are both inside the outline (for example a word touching a stem);
+    - "drawing": it is part of a drawing or its paint, with no writing;
+    - "stain": a stain, smudge, show-through, parchment flaw or other mark that is not pen writing;
+    - "unsure".

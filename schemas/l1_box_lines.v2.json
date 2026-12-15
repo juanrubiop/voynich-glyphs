@@ -1,0 +1,22 @@
+{
+  "name": "l1_box_lines",
+  "version": "2",
+  "description": "Assembled L1 box lines. Geometry stays in the source S1 frame.",
+  "columns": [
+    {"name": "folio", "type": "string", "nullable": false, "description": "page"},
+    {"name": "line_id", "type": "string", "nullable": true, "description": "IT locus id of the group"},
+    {"name": "n_boxes", "type": "int64", "nullable": false, "description": "boxes in the group"},
+    {"name": "dx", "type": "float64", "nullable": false, "description": "chosen x shift, S1 px"},
+    {"name": "dy", "type": "float64", "nullable": false, "description": "chosen y shift, S1 px"},
+    {"name": "field_dx", "type": "float64", "nullable": false, "description": "smooth displacement field at the group centre (prior), S1 px"},
+    {"name": "field_dy", "type": "float64", "nullable": false, "description": "same, y"},
+    {"name": "score", "type": "float64", "nullable": true, "description": "NCC at the chosen shift"},
+    {"name": "accepted", "type": "bool", "nullable": false, "description": "False: no contrast or below min_score; prior used"},
+    {"name": "layer_version", "type": "string", "nullable": false, "description": "L1 layer version"},
+    {"name": "config_hash", "type": "string", "nullable": false, "description": "hash of the config used"},
+    {"name": "box_source", "type": "string", "nullable": false, "description": "Source of this line transform. A locus can receive boxes from multiple sources."},
+    {"name": "transcription_folio", "type": "string", "nullable": false, "description": "Folio key in the transcription tables."},
+    {"name": "s1_image_id", "type": "string", "nullable": false, "description": "S1 reference photograph for this physical page."},
+    {"name": "source_config_hash", "type": "string", "nullable": false, "description": "Config hash carried by this row in the pinned source table."}
+  ]
+}

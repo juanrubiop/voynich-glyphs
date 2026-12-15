@@ -1,0 +1,30 @@
+# Only complete native S1 components matching the reviewed fingerprints are eligible.
+last_word_located:
+  search_margin_heights: 3
+  min_component_px: 25
+  sheet_width: 510
+  sheet_height: 260
+  words:
+    # Fourth line initial. The third glyph is the oval between the capped bench and the terminal.
+    - word_id: "841a3ab71b6d2f18"
+      position: 2
+      threshold: 0.5
+      components:
+        - cd6fbaaba8675158f04f2a791dfeb5f9c9f1eb5cb6ddd4339013e240fa39cc49  # pragma: allowlist secret
+      reviewed_fingerprint: c43059b0fa558e8a87d5af15aef5eed13973323fa22d002794507018921e1f8d  # pragma: allowlist secret
+    # Fifth line initial. The faint gallows has two stems and a loop beside the following oval and terminal.
+    - word_id: "f22c6685810b7a6a"
+      position: 0
+      threshold: 0.22
+      components:
+        - 2eb9556e2e62d91ec89047f8b5b07f3096f076396160d3ee2d2efde462d3e6db  # pragma: allowlist secret
+        - 53ff87f22fde0a8c6f1e29898e1e502c31a11848b43da90476ec80d2bb7be2ab  # pragma: allowlist secret
+        - b906020a3e09b8aa13b5a92011f6a4b58aa09d405dbae061270cc59866f8d17b  # pragma: allowlist secret
+      reviewed_fingerprint: 6742fdbe264c5965b4f1a5ac371e865fec73f7f89de1576399f10e9eda1484b9  # pragma: allowlist secret
+    # Between the fourth and sixth words of line 43, only the terminal body separates from the curve below.
+    - word_id: "05503e6c2097327d"
+      position: 3
+      threshold: 0.6
+      components:
+        - c1e066200f10bf60a8d570753bd119e8be21191c4a97993e30b9fc6013ea9dd9  # pragma: allowlist secret
+      reviewed_fingerprint: c1e066200f10bf60a8d570753bd119e8be21191c4a97993e30b9fc6013ea9dd9  # pragma: allowlist secret

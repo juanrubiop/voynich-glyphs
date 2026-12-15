@@ -1,0 +1,55 @@
+{
+  "name": "l10_attachments",
+  "version": "1",
+  "description": "One row per L9 writing piece: the words it was attached to.",
+  "columns": [
+    {
+      "name": "cand_id",
+      "type": "string",
+      "nullable": false,
+      "description": "L9 candidate id"
+    },
+    {
+      "name": "folio",
+      "type": "string",
+      "nullable": false,
+      "description": "page"
+    },
+    {
+      "name": "n_px",
+      "type": "int64",
+      "nullable": false,
+      "description": "ink pixels of the piece"
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "nullable": false,
+      "description": "attached | split | unattached"
+    },
+    {
+      "name": "word_ids",
+      "type": "list<string>",
+      "nullable": false,
+      "description": "L2 words given parts of the piece"
+    },
+    {
+      "name": "layer_version",
+      "type": "string",
+      "nullable": false,
+      "description": "L10 version"
+    },
+    {
+      "name": "config_hash",
+      "type": "string",
+      "nullable": false,
+      "description": "pipeline config hash"
+    },
+    {
+      "name": "recover_config_hash",
+      "type": "string",
+      "nullable": false,
+      "description": "hash of the parsed configs/recover.yaml"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "l1_box_pages",
+  "version": "2",
+  "description": "Assembled L1 box pages. Geometry stays in the source S1 frame.",
+  "columns": [
+    {"name": "folio", "type": "string", "nullable": false, "description": "page"},
+    {"name": "box_key", "type": "string", "nullable": true, "description": "L0 box XML key for fitted boxes."},
+    {"name": "frame_w", "type": "int64", "nullable": false, "description": "Source frame width, in pixels. Model consensus uses S1 dimensions."},
+    {"name": "frame_h", "type": "int64", "nullable": false, "description": "box frame height"},
+    {"name": "s1_width", "type": "int64", "nullable": false, "description": "S1 image width"},
+    {"name": "s1_height", "type": "int64", "nullable": false, "description": "S1 image height"},
+    {"name": "n_boxes", "type": "int64", "nullable": false, "description": "boxes on the page"},
+    {"name": "n_linked", "type": "int64", "nullable": false, "description": "boxes linked to an IT word"},
+    {"name": "n_lines", "type": "int64", "nullable": false, "description": "line groups used for refinement"},
+    {"name": "scale", "type": "float64", "nullable": false, "description": "S1 pixels per box-frame pixel"},
+    {"name": "tx", "type": "float64", "nullable": false, "description": "S1 x of the frame origin"},
+    {"name": "ty", "type": "float64", "nullable": false, "description": "S1 y of the frame origin"},
+    {"name": "global_score", "type": "float64", "nullable": true, "description": "NCC at the global optimum for fitted boxes."},
+    {"name": "coverage_global_median", "type": "float64", "nullable": true, "description": "median inside/ring ink ratio after the global fit (proxy)"},
+    {"name": "coverage_line_median", "type": "float64", "nullable": true, "description": "same after line refinement"},
+    {"name": "coverage_word_median", "type": "float64", "nullable": true, "description": "same after word refinement"},
+    {"name": "layer_version", "type": "string", "nullable": false, "description": "L1 layer version"},
+    {"name": "config_hash", "type": "string", "nullable": false, "description": "hash of the config used"},
+    {"name": "model", "type": "string", "nullable": true, "description": "backend and model label"},
+    {"name": "n_targets", "type": "int64", "nullable": true, "description": "number of requested transcription tokens, including missed words"},
+    {"name": "box_source", "type": "string", "nullable": false, "description": "Source of this registration. Mixed-source frames have one row per source."},
+    {"name": "transcription_folio", "type": "string", "nullable": false, "description": "Folio key in the transcription tables."},
+    {"name": "s1_image_id", "type": "string", "nullable": false, "description": "S1 reference photograph for this physical page."},
+    {"name": "source_config_hash", "type": "string", "nullable": false, "description": "Config hash carried by this row in the pinned source table."}
+  ]
+}

@@ -1,0 +1,41 @@
+# Incremental extraction against a saved v2 L5 and unreviewed L10 snapshot.
+# L1–L4 and transcriptions are inputs. All generated tables and sheets go to the side build.
+extends: manuscript_v2.yaml
+include: [faint_words.yaml, manuscript_v2_faint_review.yaml]
+
+paths:
+  processed: data/processed/manuscript_v2_faint
+  interim: data/processed/manuscript_v2_faint/interim
+  glyphs: data/processed/manuscript_v2_faint/l5
+  agreement: data/processed/manuscript_v2_faint/l6
+  qa: data/processed/manuscript_v2_faint/qa
+  release: data/processed/manuscript_v2_faint/release
+
+build:
+  min_available_gib: 18
+  memory_poll_seconds: 60
+
+model:
+  max_workers: 2
+
+faint:
+  source_config: configs/manuscript_v2.yaml
+  source_hash: b9dc3de497fd1297  # pragma: allowlist secret
+  source_sha256:
+    comparison/missing_words.csv: 8549aa1692b1f403a9637ddc1312759450af523dd3cc6df1487ec5586d129db4  # pragma: allowlist secret
+    l9/candidates.parquet: 0193a8c702c83754eb5e2c1d00c1e39495fa47788cc1b8f3817dfb5a8368ce63  # pragma: allowlist secret
+    l5/run.json: 55b8994ccff5b015ab2cb2ed8114e41cffab9db8948f68eac3e089c6de7992ab  # pragma: allowlist secret
+    l10/run.json: b2c4f24878f2f7f12866013307c2b3b9b5be021ba7252c757b805e4755943bd4  # pragma: allowlist secret
+  recover_config: configs/recover.yaml
+  inventory_build: v2
+
+# Preserve the historical side build's hash after the code licence was set on main.
+release:
+  # Licence text as recorded when this side build ran (keeps its recorded config hash).
+  # Owner's decision 2026-12-13: derived data under CC BY 4.0. Inputs cleared 2026-12-10 (SPEC change log).
+  # The build stays private until the code licence is chosen and the owner asks for a release.
+  licences:
+    code: "not chosen (MIT or Apache-2.0 proposed)"
+    data: "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); word boxes derived from the voynichese box files keep their Apache-2.0 notice"
+    transcription_labels: "ZL, GC, RF and IT transliterations: public domain / CC0 (voynich.nu, transcr.html#links)"
+    image_derived: "from S1 scans, Beinecke Rare Book & Manuscript Library, Yale University, MS 408 (Yale open access); S2 not included"

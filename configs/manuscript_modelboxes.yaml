@@ -1,0 +1,188 @@
+# Alternate source of S1 word geometry. L0, all reader tables and the S2 transforms are read-only inputs.
+extends: manuscript.yaml
+include: [manuscript_modelboxes_loci.yaml]
+
+# One native S1 frame per folio in this build. The f101v companion uses the other half.
+pilot:
+  - {folio: f9r, s1_label: "9r", s1_image_id: "1006092", s2: false}
+  - {folio: f71v, s1_label: "71v and 72r", s1_image_id: "1006203", s2: false}
+  - {folio: f76v, s1_label: "76v", s1_image_id: "1006211", s2: false}
+  - {folio: fRos, s1_label: "85v and 86r (foldout)", s1_image_id: "1006231", s2: false}
+  - {folio: f86v4, s1_label: "85r (part) 86v (part) (part of 85-86 foldout)", s1_image_id: "1006229", s2: false}
+  - {folio: f89r2, s1_label: "88v and 89r", s1_image_id: "1006233", s2: false}
+  - {folio: f90v2, s1_label: "90r", s1_image_id: "1006236", s2: false}  # catalog label on the four-plus-four-line leaf
+  - {folio: f101v, s1_label: "101v (part) and 102r", s1_image_id: "1006251", s2: false, box_folio: f101v2}
+  - {folio: f116v, s1_label: "116v", s1_image_id: "1006277", s2: true}
+
+project:
+  layer_versions:
+    l1: "0.4.0"
+
+paths:
+  processed: data/processed/manuscript_modelboxes
+  registration: data/processed/manuscript_modelboxes/l1
+  s2_registration: data/processed/manuscript/l1
+  words: data/processed/manuscript_modelboxes/l2
+  ink: data/processed/manuscript_modelboxes/l3
+  strokes: data/processed/manuscript_modelboxes/l4
+  glyphs: data/processed/manuscript_modelboxes/l5
+  agreement: data/processed/manuscript_modelboxes/l6
+  release: data/processed/manuscript_modelboxes/release
+  qa: qa/manuscript_modelboxes
+
+ink:
+  registered_pages_only: true
+
+strokes:
+  workers: 2
+  band:
+    circular: true
+
+glyphs:
+  reading_frame_model: true
+  axis:
+    min_ring_words: 5
+    inward_labels:
+      fRos:
+      - ring_locus: 47
+        label_loci: [48, 55]
+      - ring_locus: 20
+        label_loci: [21, 30]
+      - ring_locus: 122
+        label_loci: [123, 130]
+      - ring_locus: 62
+        label_loci: [63, 69]
+      - ring_locus: 62
+        label_loci: [75, 86]
+    upright_blocks:
+      fRos:
+      - loci: [32, 32]
+        rotate_clockwise_deg: 215
+      - loci: [33, 33]
+        rotate_clockwise_deg: 215
+      - loci: [37, 37]
+        rotate_clockwise_deg: 180
+      - loci: [38, 38]
+        rotate_clockwise_deg: 90
+      - loci: [39, 40]
+        rotate_clockwise_deg: 205
+      - loci: [44, 46]
+        rotate_clockwise_deg: 180
+      - loci: [88, 91]
+        rotate_clockwise_deg: 90
+      - loci: [92, 93]
+        rotate_clockwise_deg: 180
+      - loci: [131, 132]
+        rotate_clockwise_deg: 90
+      - loci: [134, 134]
+        rotate_clockwise_deg: 180
+      - loci: [136, 136]
+        rotate_clockwise_deg: 180
+      - loci: [137, 138]
+        rotate_clockwise_deg: 114
+      - loci: [139, 141]
+        rotate_clockwise_deg: 99
+      - loci: [142, 145]
+        rotate_clockwise_deg: 151
+      - loci: [146, 160]
+        rotate_clockwise_deg: 114
+      - loci: [70, 74]
+        rotate_clockwise_deg: 90
+      - loci: [100, 106]
+        rotate_clockwise_deg: 90
+
+model_boxes:
+  reader_priority: [IT, ZL, RF, GC]
+  clock_hint_types:
+    fRos: [Cc, Ca]
+  tile_width: 1200
+  tile_height: 900
+  overlap_x: 280
+  overlap_y: 200
+  page_regions:   # fractional S1 rectangles from visual inspection of the unboxed pages
+    f71v: [0.0, 0.0, 0.262, 1.0]  # first leaf on a shared canvas
+    f9r: [0.10, 0.10, 0.91, 0.40]  # herbal paragraph above the plant
+    f76v: [0.13, 0.025, 0.975, 0.87]  # the text column and the drawings interrupting it
+    fRos: [0.09, 0.02, 0.99, 0.97]
+    f86v4: [0.387, 0.145, 0.69, 0.815]
+    f116v: [0.224, 0.136, 0.337, 0.171]
+    f89r2: [0.578, 0.045, 0.98, 0.94]
+    f90v2: [0.151, 0.585, 0.878, 0.8]
+    f101v: [0.054, 0.045, 0.35, 0.818]
+  rotated_prompt: The large crop is rotated for reading. Return coordinates local to the rotated image.
+  ring_layout:
+    parts: 4
+    overlap_px: 115
+    gap_px: 20
+    prompt: >-
+      The large image unwraps a single clockwise inscription into {parts} horizontal strips in reading
+      order, top to bottom. Adjacent strips repeat {overlap} pixels on each side of their seam.
+      The transcribed start is near x={overlap} in the first strip. The locator shows the original
+      diagram. Return each word once, tightly bounded in ONE strip, using x and y measured from
+      the top left of the entire large image. Omit incomplete, ambiguous or missing words.
+  overview_width: 320
+  grid_px: 100
+  ruler_font_px: 16
+  map_outline_px: 2
+  jpeg_quality: 98
+  min_iou: 0.30
+  min_repeats: 2
+  duplicate_iou: 0.8
+  call_attempts: 3
+  paragraphs:
+    # Search for line bodies in a vertical strip of text. Fractions refer to the full S1 canvas.
+    # These peaks identify candidate loci for each overlapping strip. The model supplies all word boxes.
+    default_focus: [0.35, 0.05, 0.65, 0.95]
+    focus:
+      f9r: [0.19, 0.124, 0.55, 0.377]
+      f76v: [0.36, 0.052, 0.60, 0.85]  # strip through all 41 lines, above the blank lower margin
+      f90v2: [0.33, 0.619, 0.48, 0.796]
+    min_separation_px: 42
+    smoothing_sigma_px: 5.0
+    min_peak_prominence: 0.007
+    line_group: 2
+    context_px: 100
+    max_width_px: 2850
+    overlap_x: 350
+  validation:
+    folios: [f9r, f71v]
+    reference_boxes: data/processed/manuscript_refit/l1/boxes.parquet
+    reference_sha256: 14c1edeab957cd62c8a2568c805784ebc5a94fa625026315e4c3eef6d8be0dd8  # pragma: allowlist secret
+    iou_threshold: 0.5
+  prompt: |-
+    Locate complete visible words of the supplied transcription in the large crop at the left. Bound the ink
+    tightly, including upper strokes and tails. Return the supplied numeric ID and [x0,y0,x1,y1] in crop
+    pixels for each identified word. Omit absent, partial, ambiguous or unidentified words. The small panel
+    at right is only a locator map with the crop outlined. Use it to count lines or follow figure labels
+    and clockwise rings in transcription order. The rulers give crop pixels from the top left. P loci are
+    paragraph lines, C circles, R radii and L labels. A drawing can interrupt a single line of text.
+    Exclude artwork, diagram lines, stains and marks in the locator map.
+  judge:
+    paths:
+      cache: data/interim/llm_cache
+    model:
+      name: gpt-6.2-sol
+      backend: codex_exec
+      repeats: 3
+      max_workers: 8
+      max_output_tokens: 5000
+      reasoning_effort: low
+      detail: high
+      max_retries: 3
+      timeout_s: 180
+      codex:
+        binary: codex
+        reuse_api_cache: false
+        instructions: "You localize words for a manuscript study. Reply only with JSON matching the given schema."
+        disable: [apps, plugins, browser_use, browser_use_external, computer_use, multi_agent, image_generation,
+                  goals, shell_tool, unified_exec, hooks, in_app_browser, view_image, tool_suggest, sleep_tool,
+                  memories, model_catalog_in_context, pets]
+        config: ['mcp_servers.node_repl.enabled=false', 'mcp_servers.cloudflare.enabled=false',
+                 'include_permissions_instructions=false', 'include_environment_context=false',
+                 'include_apps_instructions=false', 'project_doc_max_bytes=0', 'approval_policy="never"']
+        limit_markers: ["usage limit", "rate limit", "limit reached", "429"]
+    budget:
+      # Judge assigns zero API cost to the plan backend. No API credentials are used.
+      max_usd: 0
+      est_input_tokens: 3000
+      prices: {}

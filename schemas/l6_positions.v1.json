@@ -1,0 +1,21 @@
+{
+  "name": "l6_positions",
+  "version": "1",
+  "description": "L6 per glyph position: each unit of method A against the best-overlapping unit (x-span IoU) of method B.",
+  "columns": [
+    {"name": "word_id", "type": "string", "nullable": false, "description": "L2 word id"},
+    {"name": "folio", "type": "string", "nullable": false, "description": "page"},
+    {"name": "method_a", "type": "string", "nullable": false, "description": "reader"},
+    {"name": "position_a", "type": "int64", "nullable": false, "description": "unit position in A"},
+    {"name": "label_a", "type": "string", "nullable": true, "description": "A's label"},
+    {"name": "method_b", "type": "string", "nullable": false, "description": "other reader or baseline"},
+    {"name": "position_b", "type": "int64", "nullable": false, "description": "best-overlapping unit in B"},
+    {"name": "label_b", "type": "string", "nullable": true, "description": "B's label"},
+    {"name": "iou", "type": "float64", "nullable": false, "description": "x-span intersection over union"},
+    {"name": "geometry_agree", "type": "bool", "nullable": false, "description": "iou at least the configured threshold"},
+    {"name": "same_family", "type": "bool", "nullable": true, "description": "geometry agrees and labels share the STA family (null against baselines)"},
+    {"name": "same_member", "type": "bool", "nullable": true, "description": "same family and same member"},
+    {"name": "layer_version", "type": "string", "nullable": false, "description": "L6 layer version"},
+    {"name": "config_hash", "type": "string", "nullable": false, "description": "hash of the config used"}
+  ]
+}

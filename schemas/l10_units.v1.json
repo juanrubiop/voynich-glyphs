@@ -1,0 +1,205 @@
+{
+  "name": "l10_units",
+  "version": "1",
+  "description": "L5 units rebuilt with recovered ink (L10); same columns as l5_units plus recovered_px and recover_config_hash.",
+  "columns": [
+    {
+      "name": "word_id",
+      "type": "string",
+      "nullable": false,
+      "description": "L2 word id"
+    },
+    {
+      "name": "folio",
+      "type": "string",
+      "nullable": false,
+      "description": "page"
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "nullable": false,
+      "description": "L3/L4 source segmented (S1)"
+    },
+    {
+      "name": "threshold",
+      "type": "float64",
+      "nullable": false,
+      "description": "L3 mask threshold of the graph"
+    },
+    {
+      "name": "unit_id",
+      "type": "string",
+      "nullable": false,
+      "description": "deterministic id"
+    },
+    {
+      "name": "method",
+      "type": "string",
+      "nullable": false,
+      "description": "ZL, GC, RF (reader alignment), cc or cc_projection (baselines), or retained_word_ink (original word pixels outside all hypotheses after a reviewed refit)"
+    },
+    {
+      "name": "position",
+      "type": "int64",
+      "nullable": false,
+      "description": "0-based order in the word"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "nullable": true,
+      "description": "reader's glyph label (STA code by default); null for baselines"
+    },
+    {
+      "name": "family",
+      "type": "string",
+      "nullable": true,
+      "description": "STA family (first letter)"
+    },
+    {
+      "name": "member",
+      "type": "string",
+      "nullable": true,
+      "description": "STA member (second character)"
+    },
+    {
+      "name": "reader_word_index",
+      "type": "int64",
+      "nullable": true,
+      "description": "index of the reader word the glyph comes from (several for an L2 split)"
+    },
+    {
+      "name": "edge_ids",
+      "type": "list<string>",
+      "nullable": false,
+      "description": "L4 edges (pruned graph) in the unit"
+    },
+    {
+      "name": "x_min",
+      "type": "float64",
+      "nullable": true,
+      "description": "unit ink bounding box, S1 px"
+    },
+    {
+      "name": "x_max",
+      "type": "float64",
+      "nullable": true,
+      "description": ""
+    },
+    {
+      "name": "y_min",
+      "type": "float64",
+      "nullable": true,
+      "description": ""
+    },
+    {
+      "name": "y_max",
+      "type": "float64",
+      "nullable": true,
+      "description": ""
+    },
+    {
+      "name": "axis_dx",
+      "type": "float64",
+      "nullable": false,
+      "description": "reading direction used for the segmentation (unit vector, x)"
+    },
+    {
+      "name": "axis_dy",
+      "type": "float64",
+      "nullable": false,
+      "description": "same, y"
+    },
+    {
+      "name": "reading_mode",
+      "type": "string",
+      "nullable": false,
+      "description": "reading coordinate: x, line, axis, axis_reversed, circle_cw, circle_ccw, radial_out or radial_in (see glyphs/axis.py)"
+    },
+    {
+      "name": "axis_min",
+      "type": "float64",
+      "nullable": true,
+      "description": "unit extent along the reading coordinate (region px; arc length for circular text)"
+    },
+    {
+      "name": "axis_max",
+      "type": "float64",
+      "nullable": true,
+      "description": "same, end"
+    },
+    {
+      "name": "area",
+      "type": "int64",
+      "nullable": false,
+      "description": "ink pixels"
+    },
+    {
+      "name": "rle",
+      "type": "list<int64>",
+      "nullable": false,
+      "description": "unit mask over the word region, COCO-style RLE (column-major)"
+    },
+    {
+      "name": "region_x0",
+      "type": "int64",
+      "nullable": false,
+      "description": "word region left (L3), S1 px"
+    },
+    {
+      "name": "region_y0",
+      "type": "int64",
+      "nullable": false,
+      "description": "region top"
+    },
+    {
+      "name": "region_w",
+      "type": "int64",
+      "nullable": false,
+      "description": "region width"
+    },
+    {
+      "name": "region_h",
+      "type": "int64",
+      "nullable": false,
+      "description": "region height"
+    },
+    {
+      "name": "cost",
+      "type": "float64",
+      "nullable": true,
+      "description": "alignment cost of the unit (width, cut and shape terms); null for baselines"
+    },
+    {
+      "name": "alt_cut_after",
+      "type": "list<float64>",
+      "nullable": false,
+      "description": "alternative positions (reading-axis coordinate, region px) considered for the cut after this unit, within the configured cost margin"
+    },
+    {
+      "name": "layer_version",
+      "type": "string",
+      "nullable": false,
+      "description": "L5 layer version"
+    },
+    {
+      "name": "config_hash",
+      "type": "string",
+      "nullable": false,
+      "description": "hash of the config used"
+    },
+    {
+      "name": "recovered_px",
+      "type": "int64",
+      "nullable": false,
+      "description": "pixels of the unit that come from L9 writing attached by L10 (0: none)"
+    },
+    {
+      "name": "recover_config_hash",
+      "type": "string",
+      "nullable": false,
+      "description": "hash of the parsed configs/recover.yaml"
+    }
+  ]
+}

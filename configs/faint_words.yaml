@@ -1,0 +1,59 @@
+# Retry word graphs and reopened S1 regions only for eligible reader-word gaps.
+faint:
+  missing_reasons: [too_few_edges, too_few_edges_merged, no usable L5 graph]
+  variants:
+    - {threshold: 0.5, pruned: true}
+    - {threshold: 0.3, pruned: true}
+    - {threshold: 0.7, pruned: true}
+    - {threshold: 0.5, pruned: false}
+    - {threshold: 0.3, pruned: false}
+    - {threshold: 0.7, pruned: false}
+  # Screen each proposed cut in its reading frame, including the perpendicular span.
+  min_unit_area_px: 60
+  min_largest_component_fraction: 0.65
+  min_unit_span_px: 5
+  min_unit_height_px: 8
+  min_ink_to_box_span: 0.55
+  max_mean_cost: 3.0
+  max_adjacent_overlap: 0.65
+  max_ink_normal_offset: 0.32
+  max_unit_normal_offset: 0.32
+  max_unit_gap_to_box_height: 0.40
+  min_end_reach: 0.23          # minimum reach to either side of the placed box centre / box reading span
+  max_ink_height_to_page: 1.65
+  # A second region on fitted paragraph lines. Re-threshold the page map within the
+  # original rectangle and margin, respecting competing placements and the text band.
+  registered_box:
+    thresholds: [0.5, 0.3]
+    max_snap_width_ratio: 1.15  # snapped width / registered width, before reopening
+    min_width_gain: 1.10        # proposed ink span / previous snapped width
+    max_line_angle_deg: 25
+    max_box_center_offset: 0.52
+    max_core_offset: 2.0        # median ink distance to fitted line in core half-widths
+    context_pad_px: 24
+    min_component_px: 20
+    min_inside_fraction: 0.55
+    margin_height_fraction: 0.22
+    band_width_factor: 1.0
+    rule_band_fraction: 0.85    # reject a narrow component spanning this fraction of the full band
+    rule_aspect: 7.0
+  # A line-initial word displaced past its first signs can be located from the next words.
+  line_initial_anchor:
+    thresholds: [0.5]
+    anchor_count: 3
+    min_signs: 2
+    height_percentiles: [10, 90]
+    max_slope_deg: 15
+    max_line_residual: 0.35
+    search_margin_heights: 2.2
+    max_component_offset: 0.52
+    min_unclaimed_fraction: 0.44
+    component_gap_heights: 0.42
+    max_word_gap_heights: 1.30
+    width_ratio: [0.70, 1.35]
+    old_box_fraction: [0.10, 0.80]
+    min_same_box_support: 0.60
+  qa:
+    sample_words: 36
+    context_pad_px: 24
+    words_per_sheet: 6

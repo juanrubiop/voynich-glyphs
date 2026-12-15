@@ -1,0 +1,61 @@
+# Public data release (SPEC section 9), built by `python -m voynich_glyphs.release.public`.
+# Owner's decisions of 2026-12-15: publish manuscript v4 as version 1.0.0; release the glyph positions and
+# their labels only (no scans, ink maps, stroke graphs or QA pictures: the code rebuilds them from the
+# Yale scans); host on GitHub, Zenodo and Hugging Face; keep credits minimal; publish the code without its
+# git history.
+#
+# The files are copied byte for byte from the verified private v4 package, whose MANIFEST.tsv is pinned
+# below; every copied file is checked against that manifest. Table rows keep the v4 config hashes.
+paths:
+  source_package: data/processed/manuscript_v4/release/voynich-glyphs-manuscript-v4
+  release: data/release/public
+
+public:
+  name: voynich-glyphs
+  version: "1.0.0"
+  release_date: "2026-12-15"
+  title: "Voynich glyphs: glyph positions and labels for Beinecke MS 408"
+  description: >-
+    Pixel-level positions of the glyphs of the Voynich Manuscript (Beinecke MS 408) on the 2014 Yale
+    digitisation, with the reading each transliteration (ZL, GC, RF) gives them, plus suggested labels for
+    writing that no transliteration covers. Images are not included: the scans are public at Yale, and the
+    code repository rebuilds the package from them.
+  creators: ["Rubio, Juan Pablo"]
+  licence: CC-BY-4.0
+  keywords: [Voynich Manuscript, Beinecke MS 408, palaeography, glyph segmentation, manuscript images]
+  source_manifest_sha256: 6a6bc3f27ef8e64702ee272b87e73744699b39e00fc412fe454589762ee300a3  # pragma: allowlist secret
+  # Public file name -> source path in the package and description. Order is the order in the dataset card.
+  files:
+    data/glyphs.parquet:
+      source: tables/l10_reviewed/units.parquet
+      description: "Glyph units in transcribed words: pixel mask, bounding box, reading direction and the reader's label"
+    data/free_glyphs.parquet:
+      source: tables/l10_reviewed/free_units.parquet
+      description: "Glyph units in writing that no transliteration covers (marginalia, labels, folio numbers)"
+    data/free_glyph_labels.parquet:
+      source: tables/l11_reviewed/suggestions.parquet
+      description: "Model-suggested labels and votes for the free glyph units, plus held-out controls"
+    data/words.parquet:
+      source: tables/l2/words.parquet
+      description: "Word boxes and polygons with the ZL, GC and RF readings aligned to each box"
+    data/word_status.parquet:
+      source: tables/l10_reviewed/words.parquet
+      description: "Per word and method: whether the segmentation succeeded, and why not"
+    data/sources.parquet:
+      source: tables/l0/sources.parquet
+      description: "Source scans and other inputs: URL, size, format and SHA-256"
+    data/gaps.csv:
+      source: qa/comparison_l10/reviewed_gap_reasons.csv
+      description: "Transcribed reader words that have no glyph units, each with the reason"
+  coverage_table: qa/comparison_l10/coverage.csv
+  coverage_build: l10_reviewed
+  free_method: cc_projection
+  licence_files: [licences/Apache-2.0.txt, licences/voynichese-NOTICE.txt]
+  # Code: a fresh repository with one commit holding the tracked tree of a chosen commit (no history), and a
+  # tarball of it for Zenodo. Built by scripts/public_snapshot.py into paths.release/.
+  code:
+    repository: voynich-glyphs              # GitHub repository name for the public code
+    exclude: [qa/notes]                     # tracked paths left out of the snapshot (owner, 2026-12-15: no dev notes)
+    message: "voynich-glyphs 1.0.0"
+  # Extra files uploaded to Zenodo next to the data, if present (paths relative to the repository root).
+  zenodo_extras: [data/release/answers-bundle-v4.tar.gz]

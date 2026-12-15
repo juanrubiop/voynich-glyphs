@@ -1,0 +1,7 @@
+# Sample physical boxes without counting parallel readers or duplicate boxes of a merge twice.
+per_section: 9
+seed: 20261213
+panel_width: 216
+panel_height: 106
+context_heights: 0.8
+rows_per_sheet: 8

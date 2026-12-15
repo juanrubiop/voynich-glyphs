@@ -1,0 +1,20 @@
+{
+  "name": "l3_maps",
+  "version": "1",
+  "description": "L3 continuous ink maps: one row per page and source. Maps are 16-bit PNG files (value / 65535 = ink score in [0, 1]: density x colour gate, see ink/model.py) covering the whole page in the S1 pixel frame at S1 resolution.",
+  "columns": [
+    {"name": "folio", "type": "string", "nullable": false, "description": "page"},
+    {"name": "source", "type": "string", "nullable": false, "description": "S1, an S2 band id (first capture) or an S2 product kind"},
+    {"name": "kind", "type": "string", "nullable": false, "description": "s1, s1_pooled_model (page without words), raw_band, rgb_true_color_jpeg, ..."},
+    {"name": "band", "type": "string", "nullable": true, "description": "S2 band id for raw bands"},
+    {"name": "image_key", "type": "string", "nullable": true, "description": "L0 key of the S2 image"},
+    {"name": "path", "type": "string", "nullable": false, "description": "PNG path relative to paths.ink"},
+    {"name": "sha256", "type": "string", "nullable": false, "description": "SHA-256 of the PNG"},
+    {"name": "width", "type": "int64", "nullable": false, "description": "S1 width"},
+    {"name": "height", "type": "int64", "nullable": false, "description": "S1 height"},
+    {"name": "valid_fraction", "type": "float64", "nullable": false, "description": "share of the frame on the parchment (and inside the S2 image)"},
+    {"name": "model_json", "type": "string", "nullable": false, "description": "fitted density scale, colour-gate parameters and sample counts"},
+    {"name": "layer_version", "type": "string", "nullable": false, "description": "L3 layer version"},
+    {"name": "config_hash", "type": "string", "nullable": false, "description": "hash of the config used"}
+  ]
+}

@@ -1,0 +1,347 @@
+# Candidate loci per view. Regions use full-canvas fractions, ring radii use native S1 pixels.
+model_boxes:
+  locus_regions:
+    fRos:
+    - region: [0.1, 0.1579, 0.1428, 0.2541]
+      loci: [[3, 10]]
+      hint: Eight short horizontal lines, top to bottom. The left edge is faded.
+    - region: [0.1331, 0.0812, 0.3448, 0.3195]
+      loci: [[2, 2]]
+      hint: Follow the inscription across the four strips. Ignore drawing outlines and radial labels.
+      ring:
+        center_px: [1886, 1459]
+        inner_radius_px: 675
+        outer_radius_px: 889
+        start_clock_deg: 308
+    - region: [0.0979, 0.0338, 0.3938, 0.3677]
+      loci: [[1, 1], [11, 11], [17, 17]]
+      hint: Circle 1 isolated labels. The ring and block at left have separate loci.
+    - region: [0.1462, 0.3083, 0.3172, 0.397]
+      loci: [[12, 16]]
+      hint: Scattered labels on the bridge between left circles 1 and 2. Compare the letter shapes; the Petersen
+        numbers are label identifiers.
+    - region: [0.4497, 0.0571, 0.6669, 0.2985]
+      loci: [[20, 20]]
+      hint: Follow the inscription across the four strips. Ignore drawing outlines and radial labels.
+      ring:
+        center_px: [4389, 1284]
+        inner_radius_px: 680
+        outer_radius_px: 894
+        start_clock_deg: 153
+    - region: [0.4041, 0.0556, 0.7076, 0.3165]
+      loci: [[18, 19], [31, 31]]
+      hint: Circle 4. Isolated words inside the radial lobes and outside the large ring. Match rotated labels
+        by the letter shapes.
+    - region: [0.7262, 0.0609, 0.9559, 0.3105]
+      loci: [[35, 35]]
+      hint: Follow the inscription across the four strips. Ignore drawing outlines and radial labels.
+      ring:
+        center_px: [6673, 1328]
+        inner_radius_px: 702
+        outer_radius_px: 916
+        start_clock_deg: 5
+    - region: [0.6648, 0.3323, 0.72, 0.3805]
+      loci: [[32, 32]]
+      hint: An oblique isolated inscription crossing the crease near the bridge. Omit if the letter forms do not
+        match.
+      rotate_clockwise_deg: 215
+    - region: [0.9028, 0.2376, 0.9593, 0.291]
+      loci: [[33, 33]]
+      hint: Two adjacent words beyond the circular text on the sloping bank. Ignore the lower circular line.
+      rotate_clockwise_deg: 215
+    - region: [0.7283, 0.0519, 0.8076, 0.0917]
+      loci: [[34, 34]]
+      hint: One isolated label outside the perimeter.
+    - region: [0.8, 0.2534, 0.871, 0.291]
+      loci: [[37, 37]]
+      hint: Two words in the bay above the star field.
+      rotate_clockwise_deg: 180
+    - region: [0.7028, 0.1421, 0.7448, 0.2038]
+      loci: [[38, 38]]
+      hint: A two-word label outside the ring near the castle.
+      rotate_clockwise_deg: 90
+    - region: [0.9, 0.0654, 0.9814, 0.1226]
+      loci: [[39, 40]]
+      hint: The small two-line paragraph next to the diagram.
+      rotate_clockwise_deg: 205
+    - region: [0.8745, 0.0218, 0.9738, 0.0947]
+      loci: [[41, 43]]
+      hint: Three isolated labels in the small notched diagram. They have different orientations.
+    - region: [0.7538, 0.3391, 0.9193, 0.3902]
+      loci: [[44, 46]]
+      hint: Three labels on and beside the bridge. First label at left, then the two words between the banks,
+        finally the label at right.
+      rotate_clockwise_deg: 180
+    - region: [0.1352, 0.382, 0.3607, 0.6135]
+      loci: [[47, 47]]
+      hint: Follow the inscription across the four strips. Ignore drawing outlines and radial labels.
+      ring:
+        center_px: [1957, 3591]
+        inner_radius_px: 675
+        outer_radius_px: 889
+        start_clock_deg: 308
+    - region: [0.1345, 0.3684, 0.3634, 0.6158]
+      loci: [[48, 55]]
+      hint: Eight inward-facing labels. Start around 11 o'clock and go counterclockwise down the left side to
+        the bottom. Each word starts on the perimeter and reads toward the centre. Do not include words of the
+        ring.
+    - region: [0.1572, 0.5887, 0.3717, 0.7203]
+      loci: [[56, 61]]
+      hint: Scattered labels between circles 2 and 3. Compare lettering; the numbers in Petersen's scheme indicate
+        label identity.
+    - region: [0.4062, 0.3519, 0.6814, 0.6421]
+      loci: [[62, 62]]
+      hint: Follow the inscription across the four strips. Ignore drawing outlines and radial labels.
+      ring:
+        center_px: [4307, 3602]
+        inner_radius_px: 871
+        outer_radius_px: 1085
+        start_clock_deg: 9
+    - region: [0.3931, 0.3429, 0.7007, 0.6444]
+      loci: [[63, 86]]
+      hint: Circle 5. Isolated radial labels and labels amongst the central vessels; exclude the long circular
+        inscription.
+    - region: [0.7207, 0.3812, 0.9386, 0.6233]
+      loci: [[87, 87]]
+      hint: Follow the inscription across the four strips. Ignore drawing outlines and radial labels.
+      ring:
+        center_px: [6575, 3635]
+        inner_radius_px: 685
+        outer_radius_px: 899
+        start_clock_deg: 226
+    - region: [0.7648, 0.4504, 0.8703, 0.5639]
+      loci: [[88, 91]]
+      hint: 'Four labels around the central bud: upper left, upper right, lower left then lower right. The two
+        lower labels each contain two tokens.'
+      rotate_clockwise_deg: 90
+    - region: [0.7241, 0.6278, 0.9028, 0.6947]
+      loci: [[92, 93]]
+      hint: Two isolated labels flank the bridge between the large diagrams.
+      rotate_clockwise_deg: 180
+    - region: [0.1428, 0.6654, 0.3703, 0.9045]
+      loci: [[94, 94]]
+      hint: Follow the inscription across the four strips. Ignore drawing outlines and radial labels.
+      ring:
+        center_px: [1984, 5684]
+        inner_radius_px: 680
+        outer_radius_px: 894
+        start_clock_deg: 228
+    - region: [0.1366, 0.6496, 0.3848, 0.9353]
+      loci: [[95, 111], [116, 119]]
+      hint: Circle 3. Isolated labels on radial paths, figures and the surrounding landscape, with varying orientation.
+        Do not box words from the main circular inscription.
+    - region: [0.1069, 0.8421, 0.1952, 0.9368]
+      loci: [[112, 115]]
+      hint: The small clock southwest of circle 3. Word at left, words along the upper and lower arcs and word
+        at right; omit marks belonging to the large circle.
+    - region: [0.4234, 0.688, 0.6421, 0.9383]
+      loci: [[122, 122]]
+      hint: Follow the inscription across the four strips. Ignore drawing outlines and radial labels.
+      ring:
+        center_px: [4236, 5908]
+        inner_radius_px: 680
+        outer_radius_px: 894
+        start_clock_deg: 204
+    - region: [0.3772, 0.6729, 0.7034, 0.9436]
+      loci: [[120, 121]]
+      hint: Circle 6. Loci 123 through 132 label the fan lobes counterclockwise from 9 o'clock. The circular inscription
+        has a separate locus.
+    - region: [0.6483, 0.6887, 0.6952, 0.906]
+      loci: [[131, 132]]
+      hint: Two isolated labels beside the long connecting bridge. Verify the readings before assigning them.
+      rotate_clockwise_deg: 90
+    - region: [0.709, 0.6992, 0.9331, 0.9414]
+      loci: [[133, 133]]
+      hint: Follow the inscription across the four strips. Ignore drawing outlines and radial labels.
+      ring:
+        center_px: [6471, 5968]
+        inner_radius_px: 685
+        outer_radius_px: 899
+        start_clock_deg: 174
+    - region: [0.7159, 0.9105, 0.9062, 0.9677]
+      loci: [[134, 134], [136, 136]]
+      hint: Two isolated labels in the lower margin beneath the ring, the faded one with a tall flourish and a
+        darker one by the sun. Omit any other target unless visibly identifiable.
+      rotate_clockwise_deg: 180
+    - region: [0.6697, 0.6353, 0.7621, 0.709]
+      loci: [[135, 135]]
+      hint: Check the fold beside the northwest approach to circle 9. Return the target only if identifiable,
+        excluding any label from the neighbouring bridge.
+    - region: [0.4641, 0.0774, 0.6476, 0.2752]
+      loci: [[21, 30]]
+      hint: Ten inward-facing fan labels. Start at about 8 o'clock, then go clockwise around the flower, ending
+        at lower right. Each word starts on the perimeter and reads toward the centre.
+    - region: [0.77, 0.108, 0.907, 0.26]
+      loci: [[36, 36]]
+      hint: The upper track slopes down among stars as it turns inward. The lower track has larger apparent letters.
+        Exclude stars, dots and outlines.
+      ring:
+        center_px: [6624, 1355]
+        inner_radius_px: 22
+        outer_radius_px: 514
+        start_clock_deg: 112
+      ring_layout:
+        parts: 1
+        prompt: The large image unwraps a spiral into a single horizontal strip. Read the upper track left to
+          right from the blue marker, follow it to the right, and continue at the left of the lower track. The
+          ends overlap near the seam. Return each word once, tightly bounded in strip-local coordinates.
+    - region: [0.4372, 0.709, 0.6297, 0.9128]
+      loci: [[123, 130]]
+      hint: 'Eight inward-facing labels: start at 9 o''clock and go counterclockwise along the lower half of the
+        fan. End at 3 o''clock. Each word starts on the perimeter and reads toward the centre.'
+    - region: [0.711, 0.7451, 0.7959, 0.8759]
+      loci: [[137, 138]]
+      rotate_clockwise_deg: 114
+      hint: The two lines between the star field and straight architectural border. Read in paragraph order. Omit
+        stars and the outer ring.
+    - region: [0.7793, 0.8391, 0.8579, 0.9406]
+      loci: [[139, 141]]
+      rotate_clockwise_deg: 99
+      hint: Three lines around the star field. Read each line from left to right. Ignore the angled neighbouring
+        group and the ring.
+    - region: [0.8117, 0.815, 0.8959, 0.9165]
+      loci: [[142, 145]]
+      rotate_clockwise_deg: 151
+      hint: Four short lines around the star field. Read each line from left to right. Ignore the angled neighbouring
+        group and the ring.
+    - region: [0.7614, 0.7128, 0.869, 0.8376]
+      loci: [[146, 160]]
+      rotate_clockwise_deg: 114
+      hint: Five adjacent columns of three one-word labels. Read the leftmost column top to bottom (146 through
+        148); continue down each successive column to the right. Exclude the circular inscription.
+    f86v4:
+    - region: [0.387, 0.145, 0.69, 0.815]
+      loci: [[1, 1]]
+      hint: Follow the central upright row along this ring. Fragments of letters reaching from either edge may
+        belong to a neighboring row.
+      ring:
+        center_px: [4172, 1740]
+        inner_radius_px: 1019
+        outer_radius_px: 1138
+        start_clock_deg: 270
+    - region: [0.387, 0.145, 0.69, 0.815]
+      loci: [[2, 2]]
+      hint: Follow the central upright row along this ring. Fragments of letters reaching from either edge may
+        belong to a neighboring row.
+      ring:
+        center_px: [4172, 1740]
+        inner_radius_px: 954
+        outer_radius_px: 1044
+        start_clock_deg: 270
+    - region: [0.387, 0.145, 0.69, 0.815]
+      loci: [[3, 3]]
+      hint: Follow the central upright row along this ring. Fragments of letters reaching from either edge may
+        belong to a neighboring row.
+      ring:
+        center_px: [4172, 1740]
+        inner_radius_px: 897
+        outer_radius_px: 995
+        start_clock_deg: 270
+    - region: [0.387, 0.145, 0.69, 0.815]
+      loci: [[4, 4]]
+      hint: Follow the central upright row along this ring. Fragments of letters reaching from either edge may
+        belong to a neighboring row.
+      ring:
+        center_px: [4172, 1740]
+        inner_radius_px: 816
+        outer_radius_px: 942
+        start_clock_deg: 270
+    - region: [0.405, 0.689, 0.566, 0.81]
+      loci: [[5, 9]]
+      hint: Left and middle of the five upright horizontal lines below the moon. Read left to right. The first
+        line is interrupted by the moon, and the short fifth line is indented. Ignore upside-down circular writing
+        above these lines.
+    - region: [0.502, 0.689, 0.68, 0.81]
+      loci: [[5, 9]]
+      hint: Middle and right of the five upright horizontal lines below the moon. Read left to right. The first
+        line has a long mid-line gap before it resumes at the right. The fifth line is short and indented. Ignore
+        the upside-down circular writing above.
+    f89r2:
+    - region: [0.59, 0.096, 0.956, 0.197]
+      loci: [[1, 5]]
+      hint: First row of five labels. Read left to right from the jar through the four plants.
+    - region: [0.605, 0.255, 0.822, 0.36]
+      loci: [[6, 8]]
+      hint: Left part of the upper three paragraph lines. Start each at its beginning. The jar label below line
+        3 is separate.
+    - region: [0.766, 0.268, 0.97, 0.359]
+      loci: [[6, 8]]
+      hint: Right ends of the upper three lines, across the fold. Align from their endings.
+    - region: [0.596, 0.304, 0.917, 0.386]
+      loci: [[9, 11]]
+      hint: Three labels below paragraph line 3. Jar label at left, then a short group in the middle and a label
+        at right above the thin root.
+    - region: [0.603, 0.425, 0.823, 0.537]
+      loci: [[12, 15]]
+      hint: Left side of second paragraph, four lines. Begin at their first words. A hole cuts line 13.
+    - region: [0.774, 0.429, 0.966, 0.539]
+      loci: [[12, 15]]
+      hint: Right side of second paragraph. The top three lines continue across the fold. The short fourth line
+        ends near the fold.
+    - region: [0.598, 0.526, 0.88, 0.607]
+      loci: [[16, 21]]
+      hint: Six labels across the third plant row. A jar label and five plant labels read left to right.
+    - region: [0.602, 0.618, 0.823, 0.704]
+      loci: [[22, 24]]
+      hint: Left beginnings of the first three lines of the lowest paragraph. The first plants' roots indent these
+        lines.
+    - region: [0.77, 0.622, 0.955, 0.71]
+      loci: [[22, 24]]
+      hint: Right ends of the first three lines of the lowest paragraph. Read across the blank gap at the fold.
+    - region: [0.601, 0.668, 0.824, 0.766]
+      loci: [[25, 28]]
+      hint: Left beginnings of the last four lines of the lowest paragraph, lines 4 through 7 in that paragraph.
+        The first three lines of that paragraph precede them.
+    - region: [0.767, 0.669, 0.955, 0.772]
+      loci: [[25, 28]]
+      hint: Right ends of the last four lines of the lowest paragraph. A wide gap and a vertical displacement
+        separate the halves.
+    - region: [0.6, 0.791, 0.89, 0.881]
+      loci: [[29, 34]]
+      hint: Two short labels stacked by the jar and four plant labels progressing right along the bottom row.
+    - region: [0.775, 0.289, 0.857, 0.368]
+      loci: [[8, 8]]
+      word_range: [8, 13]
+      hint: Lowest of three curved paragraph lines, here crossing a dark fold. Find only visible complete tokens.
+        The short label below left is separate.
+    - region: [0.76, 0.466, 0.851, 0.548]
+      loci: [[15, 15]]
+      word_range: [7, 10]
+      hint: Last, shortened line of the middle paragraph. The line ends at the green leaf at the crease. Look
+        for its last full word just to the left of the leaf.
+    - region: [0.76, 0.635, 0.857, 0.719]
+      loci: [[24, 24]]
+      word_range: [4, 10]
+      hint: Third line of the lowest paragraph. Follow its faint middle words through the crease and then across
+        a space before the continuation.
+    - region: [0.749, 0.704, 0.867, 0.78]
+      loci: [[28, 28]]
+      word_range: [10, 15]
+      hint: Final, seventh line of the paragraph, below the sixth line. The final short tokens sit in a faded
+        patch at the crease directly above a green leaf. Omit any part that cannot be distinguished.
+    f101v:
+    - region: [0.057, 0.063, 0.35, 0.2]
+      loci: [[1, 9]]
+      hint: Only the right-hand half of this logical folio is visible. Labels before locus 5 are on the other
+        canvas. Locate the surviving upper plant labels in their left-to-right sequence.
+    - region: [0.06, 0.23, 0.35, 0.373]
+      loci: [[10, 18]]
+      hint: Only the right-hand half of this logical folio is visible. Locate the surviving second-row plant labels
+        in order from left to right. Earlier labels through locus 13 are on the other canvas.
+    - region: [0.057, 0.594, 0.35, 0.679]
+      loci: [[19, 21]]
+      hint: Right ends of the first three paragraph lines. Each begins on the other canvas. Work backwards from
+        line endings. On each line omit everything through the pair of torn tokens containing question marks,
+        and any fragment of the first visible word. Roots interrupt line 19.
+    - region: [0.057, 0.662, 0.35, 0.742]
+      loci: [[22, 24]]
+      hint: Right ends of the middle three paragraph lines below the short line 21. Work backwards from line endings.
+        Omit the invisible left half of every line through the pair of damaged words at the crease.
+    - region: [0.057, 0.713, 0.35, 0.778]
+      loci: [[25, 26]]
+      hint: Right ends of the first two lines of the final paragraph. Omit words on the missing half, through
+        the pair of question-mark words marking the crease. Work backwards from the right ends.
+    - region: [0.057, 0.747, 0.35, 0.809]
+      loci: [[27, 28]]
+      hint: Right ends of the last two lines. The final line ends halfway across the panel. Work backwards from
+        the right ends and omit the missing left side through the damaged word beginning with question marks.

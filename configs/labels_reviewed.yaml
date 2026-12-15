@@ -1,0 +1,14 @@
+# Free writing after attachment review. Re-render the old batches so that identical
+# requests hit the read-only shared cache. New answers live with this v2 side build.
+extends: labels.yaml
+l10_dir: l10_reviewed
+comparison_dir: l10
+output_dir: l11_reviewed
+paths:
+  read_cache: data/interim/llm_cache
+  cache: data/processed/manuscript_v2/l11_reviewed/cache
+attachments:
+  enabled: false
+model:
+  backend: codex_exec
+  max_workers: 2

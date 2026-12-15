@@ -1,0 +1,95 @@
+# L11 outputs and QA sheets are in <processed>/l11. The shared cache holds individual repeats.
+layer_version: "0.1.0"
+paths:
+  cache: data/interim/llm_cache
+
+batch:
+  size: 8
+  seed: 20261212
+  columns: 4
+  label_px: 24
+  unit_cell_width_px: 190
+  unit_cell_height_px: 185
+  attachment_cell_width_px: 310
+  attachment_cell_height_px: 225
+  jpeg_quality: 92
+
+attachments:
+  recover_config: configs/recover.yaml
+  pad_px: 45
+  tint_rgb: [215, 0, 180]
+  tint_alpha: 0.62
+  box_rgb: [20, 130, 220]
+  box_width_px: 2
+  box_corner_px: 9
+
+prompts:
+  units: |-
+    The upper grid is a reference sheet of glyphs from the Voynich manuscript. Each class
+    has a case-sensitive STA code and its EVA reading. Below it are numbered queries cropped
+    from the scan. Judge only the ink inside the magenta contour for each Q number. Surrounding
+    ink gives context. Shapes may be rotated. Match the shape to a reference and return the
+    exact STA code, including its member. Use not_a_glyph for drawing, numerals, stains or
+    fragments that do not form a glyph. Use several_glyphs if the outlined ink includes
+    multiple glyphs. Use unsure if the shape or the class is ambiguous. A reference can
+    represent a joined shape. Return one answer for every Q number.
+  attachments: |-
+    Each Q number shows a separate crop of the Voynich manuscript. Blue corner marks locate
+    the target word's box and magenta tint marks the ink proposed for attachment to that word.
+    Inspect the surrounding strokes. Use word_ink only when the tinted pixels belong to the
+    writing of this particular word, including its detached strokes. Use drawing for illustration
+    ink, including hatching, spokes, and rays touching a label. Use folio_number for later page
+    numbers. Use other for other marks, stains, or writing belonging to a different word.
+    Use unsure for ambiguous or mixed pieces. Return one answer for every Q number.
+
+model:
+  backend: codex_exec
+  name: gpt-6.2-sol
+  repeats: 3
+  max_workers: 4                    # codex_exec drew HTTP 429 throttling at 8 (2026-12-12)
+  max_retries: 1                    # retry a failed subprocess before stopping; successes are cached
+  timeout_s: 180
+  reasoning_effort: low
+  detail: high
+  max_output_tokens: 1200
+  codex:
+    binary: codex
+    reuse_api_cache: false
+    instructions: "You judge images for a manuscript study. Reply only with JSON matching the given schema."
+    disable: [apps, plugins, browser_use, browser_use_external, computer_use, multi_agent, image_generation,
+              goals, shell_tool, unified_exec, hooks, in_app_browser, view_image, tool_suggest, sleep_tool,
+              memories, model_catalog_in_context, pets]
+    config: ['mcp_servers.node_repl.enabled=false', 'mcp_servers.cloudflare.enabled=false',
+             'include_permissions_instructions=false', 'include_environment_context=false',
+             'include_apps_instructions=false', 'project_doc_max_bytes=0', 'approval_policy="never"']
+    limit_markers: ["usage limit", "rate limit", "limit reached", "429"]
+
+# Judge requires these fields. The selected backend uses the plan and has zero API cost.
+budget:
+  max_usd: 0
+  prices: {}
+units:
+  method: cc_projection
+  reader: RF                         # its L5 mask represents positions agreed with both other readers in L6
+  seed: 20261212                     # stratified sampling of held-out labelled units
+  exemplars_per_class: 2             # reserve one held-out example whenever two or more units exist
+  plants_per_class: 3                # uniform sample (without replacement) of remaining units in each class
+  reference_tile_px: 70              # rendered S1 glyph pixels per reference image
+  reference_columns: 9               # STA + EVA label above each pair of exemplars
+  reference_label_px: 19             # font size and derived baseline/gutter
+  reference_pad_px: 3                # native S1 context around an isolated reference unit
+  query_tile_px: 170
+  query_pad_px: 10                   # neighbouring S1 pixels shown around each outlined query
+  outline_gap_px: 1                  # S1 pixels left clear between the ink and its outer contour
+  outline_width_px: 1
+  outline_rgb: [214, 16, 158]
+qa:
+  examples_per_class: 8       # free units per majority verdict, sampled across folios
+  sheet_columns: 4
+  sheet_rows: 6
+  cell_width_px: 250
+  cell_height_px: 155
+  caption_height_px: 40
+  font_size_px: 15
+  jpeg_quality: 90
+  watch_folios: [f67r2, f70v1, f93r]  # include retained and undecided attachments on these pages

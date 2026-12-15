@@ -1,0 +1,18 @@
+# Private, local viewer. Paths below are relative to the pipeline's processed directory.
+viewer:
+  pages: all
+  output_dir: demo
+  reviewed:
+    recovery_dir: l10_reviewed
+    labels_dir: l11_reviewed
+    free_method: cc_projection
+  reader_preference: [RF, ZL, GC, cc]
+  scan_scale: 0.5
+  jpeg_quality: 85
+  tint_saturation: 0.75
+  tint_value: 0.8
+  colours:
+    unlabelled: [95, 98, 102]
+    attached: [0, 115, 145]
+    free: [181, 27, 119]
+    folio_number: [165, 86, 0]

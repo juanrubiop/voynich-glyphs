@@ -1,0 +1,56 @@
+last_word_cuts:
+  thresholds: [0.5, 0.3]
+  min_component_px: 55
+  min_unclaimed_fraction: 0.65
+  max_window_px: 500000
+  max_graph_edges: 80
+  min_unit_px: 60
+  min_unit_height: 8
+  min_unit_width: 5
+  max_mean_cost: 3
+  max_unit_overlap: 0.60
+  min_largest_component_fraction: 0.60
+  paragraph_types: [P0, P1, Pb, Pr]
+  box_pad_height: 0.20
+  bracket_max_span_gain: 2.8
+  bracket_vertical_gap_heights: 0.8
+  bracket_pad_height: 0.25
+  gallery_per_sheet: 12
+  gallery_context_px: 45
+  gallery_width: 365
+  gallery_height: 145
+  accepted_fingerprints:
+    # f76v, boxes 0 and 149. The complete gallows carries the first STA position.
+    - 51534eacba12c2b38e777260f1d1a99359453e2486685e9887ec5b9dac4a2d5b  # pragma: allowlist secret
+    - 81c79ba2bfdf3058f808ba7018b7b32d866ab9a27741d348ed2cd0094e1278e3  # pragma: allowlist secret
+    # f115v.40 and f26r.8. The latter excludes the adjacent plant stem.
+    - 1be09ca39bec695a18a41da56d7fdc1b1a7210c1ad9bd4dd39e2e56edebe6ba7  # pragma: allowlist secret
+    - d4da455cbfe340248b062e5834ba437ee5a6cfcc05f1b508dfd05e3060c54d63  # pragma: allowlist secret
+  gallows:
+    thresholds: [0.3, 0.5]
+    families: [P, F, T, K]
+    lower_margin_height: 0.15
+    min_window_height_share: 0.65
+    min_window_width_share: 0.50
+    stem_below_fraction: 0.75
+    max_stem_window_fraction: 0.40
+  diagram:
+    thresholds: [0.5, 0.3, 0.15]
+    min_label_aspect: 2.0
+    pad_short_side: 0.12
+  short_pair:
+    x_pad_heights: 1.15
+    y_pad_heights: 0.40
+    min_area: 65
+    min_width: 8
+    min_height: 9
+    max_centre_y_fraction: 0.32
+    max_centre_x_fraction: 0.35
+    max_gap_heights: 0.65
+    max_base_offset: 0.53
+  reviewed_donor_prefixes:
+    - folio: f89r2
+      word_id: 8a4f3894e594ed74
+      reader: ZL
+      donors: [GC, RF]
+      fingerprint: 6814091d84f56c8ab8d36c69baac7c5f699b4d84f9550391ad842e6b9e61cced  # pragma: allowlist secret

@@ -1,0 +1,18 @@
+{
+  "name": "l1_box_lines",
+  "version": "1",
+  "description": "Box registration, one row per line group (IT locus): translation after the global fit.",
+  "columns": [
+    {"name": "folio", "type": "string", "nullable": false, "description": "page"},
+    {"name": "line_id", "type": "string", "nullable": true, "description": "IT locus id of the group"},
+    {"name": "n_boxes", "type": "int64", "nullable": false, "description": "boxes in the group"},
+    {"name": "dx", "type": "float64", "nullable": false, "description": "chosen x shift, S1 px"},
+    {"name": "dy", "type": "float64", "nullable": false, "description": "chosen y shift, S1 px"},
+    {"name": "field_dx", "type": "float64", "nullable": false, "description": "smooth displacement field at the group centre (prior), S1 px"},
+    {"name": "field_dy", "type": "float64", "nullable": false, "description": "same, y"},
+    {"name": "score", "type": "float64", "nullable": true, "description": "NCC at the chosen shift"},
+    {"name": "accepted", "type": "bool", "nullable": false, "description": "False: no contrast or below min_score; prior used"},
+    {"name": "layer_version", "type": "string", "nullable": false, "description": "L1 layer version"},
+    {"name": "config_hash", "type": "string", "nullable": false, "description": "hash of the config used"}
+  ]
+}

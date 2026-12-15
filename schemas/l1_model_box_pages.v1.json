@@ -1,0 +1,28 @@
+{
+  "name": "l1_model_box_pages",
+  "version": "1",
+  "description": "Model word placement in S1. Includes the source model, target and linked counts and the identity transform from the consensus frame.",
+  "columns": [
+    {"name": "folio", "type": "string", "nullable": false, "description": "page"},
+    {"name": "box_key", "type": "string", "nullable": true, "description": "L0 box-file key, absent for model placement"},
+    {"name": "frame_w", "type": "int64", "nullable": false, "description": "consensus frame width in S1 pixels"},
+    {"name": "frame_h", "type": "int64", "nullable": false, "description": "consensus frame height in S1 pixels"},
+    {"name": "s1_width", "type": "int64", "nullable": false, "description": "S1 image width"},
+    {"name": "s1_height", "type": "int64", "nullable": false, "description": "S1 image height"},
+    {"name": "n_boxes", "type": "int64", "nullable": false, "description": "boxes on the page"},
+    {"name": "n_linked", "type": "int64", "nullable": false, "description": "boxes linked to an IT word"},
+    {"name": "n_lines", "type": "int64", "nullable": false, "description": "number of loci with at least one located word"},
+    {"name": "scale", "type": "float64", "nullable": false, "description": "identity scale in S1"},
+    {"name": "tx", "type": "float64", "nullable": false, "description": "S1 x of the frame origin"},
+    {"name": "ty", "type": "float64", "nullable": false, "description": "S1 y of the frame origin"},
+    {"name": "global_score", "type": "float64", "nullable": true, "description": "no NCC global fit for model boxes"},
+    {"name": "coverage_global_median", "type": "float64", "nullable": true, "description": "median inside/ring ink ratio of consensus boxes"},
+    {"name": "coverage_line_median", "type": "float64", "nullable": true, "description": "same as coverage_global_median (no line shift)"},
+    {"name": "coverage_word_median", "type": "float64", "nullable": true, "description": "same after word refinement"},
+    {"name": "box_source", "type": "string", "nullable": false, "description": "vision_model for these tables"},
+    {"name": "model", "type": "string", "nullable": false, "description": "backend and model label"},
+    {"name": "n_targets", "type": "int64", "nullable": false, "description": "number of requested transcription tokens, including missed words"},
+    {"name": "layer_version", "type": "string", "nullable": false, "description": "L1 layer version"},
+    {"name": "config_hash", "type": "string", "nullable": false, "description": "hash of the config used"}
+  ]
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voynich manuscript · Glyph viewer</title>
+<style>
+*{box-sizing:border-box} :root{font:15px/1.5 system-ui,sans-serif;color:#292e30;background:#eeece6}
+body{margin:0} header,aside{background:#fffcf6} header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:12px 24px;border-bottom:1px solid #cac5b9}
+h1{font:600 1.25rem Georgia,serif;margin:0} nav,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+select,button{font:inherit;color:inherit;background:#fff;border:1px solid #a9a69d;border-radius:4px;padding:4px 8px;max-width:100%} button{cursor:pointer} button:disabled{opacity:.45}
+main{display:grid;grid-template-columns: minmax(0,1fr) 275px;align-items:start} #viewport{overflow:auto;max-height:calc(100vh - 60px);padding:16px}
+#stage{position:relative;margin:0 auto;background:#faf8f3;box-shadow:0 1px 5px #0003}
+#scan,#layer{position:absolute;inset:0;width:100%;height:100%} #focusBox{position:absolute;border:2px solid #0871b1;outline:1px solid white;pointer-events:none}
+aside{padding:18px;border-left:1px solid #cac5b9} h2{margin:0 0 8px;font:600 1.25rem Georgia,serif}
+p{margin:8px 0} .group{border-bottom:1px solid #ded9ce;padding-bottom:14px;margin-bottom:14px} .control{display:block;margin:10px 0 4px;font-weight:600}
+#details{white-space:pre-line;overflow-wrap:anywhere} #legend{display:flex;gap:3px 10px;flex-wrap:wrap;margin-top:8px;font-size:.82rem} #legend span{display:inline-flex;align-items:center;gap:4px} #legend i{width:.75em;height:.75em;border-radius:2px}
+[hidden]{display:none!important}.muted{color:#546066;font-size:.88rem} footer{font-size:.8rem;color:#546066;margin-top:22px}
+@media(max-width:720px){header{padding:9px 14px}main{display:flex;flex-direction:column}#viewport{width:100%;max-height:60vh}aside{width:100%;border:0}.group{margin-bottom:10px}}
+</style></head>
+<body><header><h1>Voynich manuscript · Glyph viewer</h1>
+<nav aria-label="Manuscript navigation"><label for="folio">Folio</label><button id="prev" aria-label="Previous folio">←</button><select id="folio"></select><button id="next" aria-label="Next folio">→</button></nav>
+</header><main><div id="viewport"><div id="stage"><img id="scan" alt="Manuscript scan"><canvas id="layer" aria-label="Reviewed glyph masks"></canvas><div id="focusBox" hidden></div></div></div>
+<aside><section class="group"><h2 id="heading">Loading folio…</h2><p id="counts" class="muted"></p>
+<label class="control" for="mode">Glyph layer</label>
+<select id="mode"><option value="recovery">Reviewed recovered ink</option><option value="family">All units by letter family</option><option value="ink">All units in scan ink</option></select>
+<div id="legend"></div><p id="scope" class="muted"></p>
+<div class="row"><label><input id="showScan" type="checkbox" checked> Show scan</label><label><input id="zoom" type="checkbox"> Enlarge</label></div></section>
+<section><h2>Inspect a unit</h2><p class="muted">Point to the ink or select a free unit below. Click ink to keep its details in view.</p>
+<label class="control" for="free">Free units and folio numbers</label><select id="free"><option value="">Select a unit</option></select>
+<p id="details" aria-live="polite"></p></section>
+<footer>S1 scan · Beinecke Rare Book &amp; Manuscript Library, Yale University, MS 408.</footer></aside></main>
+<script src="catalog.js"></script><script src="reviewed.js"></script></body></html>

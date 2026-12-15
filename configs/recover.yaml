@@ -1,0 +1,40 @@
+# L10 recover: writing found by the L9 coverage layer, attached to the transcribed words it belongs to, and
+# the glyph segmentation (L5) and reader agreement (L6) run again with that ink. Read with a pipeline config:
+#
+#   python -m voynich_glyphs.recover --config configs/pilot.yaml --recover configs/recover.yaml
+#
+# Outputs go to <pipeline paths.processed>/l10 and the report to <pipeline paths.qa>/recover. Rows carry the
+# pipeline config hash and recover_config_hash (the hash of this file's parsed content). Pages L9 has not
+# judged yet are processed without recovered ink, so the layer can be rerun as L9 adds pages (--l9-name reads
+# an L9 run made with --name, for example a cache-only run over the pages finished so far).
+
+layer_version: "0.1.0"
+
+pieces:
+  verdicts: [writing]                 # L9 final verdicts taken as writing ("mixed" is writing over drawing: left out)
+  origins: [uncovered, pointed]       # L9 origins; planted calibration units are already glyphs
+
+attach:
+  # Distances are in multiples of the page's body: the median height of its registered word boxes (L1, as
+  # carried by L2). A piece is on a word's line when the line's L4 band (wordink.Band, without its open-above
+  # allowance) keeps at least min_band_share of its pixels; words without a band (labels, rings, short lines)
+  # use the box: at least min_vertical_overlap of the piece's height inside the box grown by vertical_pad_body.
+  max_gap_body: 1.0                   # horizontal gap from a piece to a word box; farther pieces stay unattached
+  min_band_share: 0.5
+  vertical_pad_body: 0.25
+  min_vertical_overlap: 0.5
+  # A piece next to several eligible boxes is split pixel by pixel to the nearest box (distance to the
+  # rectangle); each part must keep at least this many pixels, smaller parts go to the piece's main word.
+  min_part_px: 20
+
+# Only explicit L11 rejections of these exact pixels and this recipient are removed from the word refit.
+# The L10 attachment table retains its original proposals and records which recipient parts were excluded.
+attachment_review:
+  enabled: false
+  table: l11/attachment_checks.parquet  # relative to the pipeline's paths.processed
+
+qa:
+  examples: 24                        # augmented words shown in the before/after sheet
+  example_scale: 3
+  pad_px: 12
+  jpeg_quality: 88

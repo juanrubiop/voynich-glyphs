@@ -1,0 +1,25 @@
+{
+  "name": "l1_box_pages",
+  "version": "1",
+  "description": "Box registration, one row per pilot page with word boxes: global similarity from the voynichese box frame to S1 pixels and proxy summaries.",
+  "columns": [
+    {"name": "folio", "type": "string", "nullable": false, "description": "page"},
+    {"name": "box_key", "type": "string", "nullable": false, "description": "L0 key of the box XML"},
+    {"name": "frame_w", "type": "int64", "nullable": false, "description": "box frame width (older image)"},
+    {"name": "frame_h", "type": "int64", "nullable": false, "description": "box frame height"},
+    {"name": "s1_width", "type": "int64", "nullable": false, "description": "S1 image width"},
+    {"name": "s1_height", "type": "int64", "nullable": false, "description": "S1 image height"},
+    {"name": "n_boxes", "type": "int64", "nullable": false, "description": "boxes on the page"},
+    {"name": "n_linked", "type": "int64", "nullable": false, "description": "boxes linked to an IT word"},
+    {"name": "n_lines", "type": "int64", "nullable": false, "description": "line groups used for refinement"},
+    {"name": "scale", "type": "float64", "nullable": false, "description": "S1 pixels per box-frame pixel"},
+    {"name": "tx", "type": "float64", "nullable": false, "description": "S1 x of the frame origin"},
+    {"name": "ty", "type": "float64", "nullable": false, "description": "S1 y of the frame origin"},
+    {"name": "global_score", "type": "float64", "nullable": false, "description": "NCC at the global optimum (not comparable across pages)"},
+    {"name": "coverage_global_median", "type": "float64", "nullable": true, "description": "median inside/ring ink ratio after the global fit (proxy)"},
+    {"name": "coverage_line_median", "type": "float64", "nullable": true, "description": "same after line refinement"},
+    {"name": "coverage_word_median", "type": "float64", "nullable": true, "description": "same after word refinement"},
+    {"name": "layer_version", "type": "string", "nullable": false, "description": "L1 layer version"},
+    {"name": "config_hash", "type": "string", "nullable": false, "description": "hash of the config used"}
+  ]
+}

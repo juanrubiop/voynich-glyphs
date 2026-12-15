@@ -1,0 +1,30 @@
+{
+  "name": "transcription_words",
+  "version": "1",
+  "description": "One row per word per reader on the pilot pages. A word is a maximal run of text between separators (., ',', <->, <~>) or line ends.",
+  "columns": [
+    {"name": "reader", "type": "string", "nullable": false, "description": "reader id"},
+    {"name": "folio", "type": "string", "nullable": false, "description": "page name"},
+    {"name": "locus_num", "type": "int64", "nullable": false, "description": "locus number"},
+    {"name": "locus_id", "type": "string", "nullable": false, "description": "{folio}.{locus_num}"},
+    {"name": "word_index", "type": "int64", "nullable": false, "description": "0-based position of the word in the locus"},
+    {"name": "sep_before", "type": "string", "nullable": false, "description": "line_start, space, uncertain, drawing or drawing_misaligned"},
+    {"name": "sep_after", "type": "string", "nullable": false, "description": "line_end, space, uncertain, drawing or drawing_misaligned"},
+    {"name": "native", "type": "string", "nullable": false, "description": "word in the native alphabet with IVTFF markup ([a:b], {..}, @nnn;)"},
+    {"name": "native_first", "type": "string", "nullable": false, "description": "first alternative of each uncertain reading, ligature brackets removed"},
+    {"name": "eva", "type": "string", "nullable": false, "description": "word converted to Eva, with markup"},
+    {"name": "eva_first", "type": "string", "nullable": false, "description": "Eva, first alternatives, ligature brackets removed"},
+    {"name": "sta", "type": "string", "nullable": false, "description": "word converted to STA1, with markup"},
+    {"name": "sta_first", "type": "string", "nullable": false, "description": "STA1, first alternatives, ligature brackets removed"},
+    {"name": "sta_glyphs", "type": "list<string>", "nullable": false, "description": "sta_first split into STA codes (family letter + member) and unreadable markers"},
+    {"name": "has_alt", "type": "bool", "nullable": false, "description": "contains an uncertain reading [a:b]"},
+    {"name": "has_unreadable", "type": "bool", "nullable": false, "description": "contains an unreadable character: ? in the native text, or ? or a Z-family code in the STA form"},
+    {"name": "has_ligature", "type": "bool", "nullable": false, "description": "contains a ligature {..}"},
+    {"name": "has_high_ascii", "type": "bool", "nullable": false, "description": "contains a rare character coded @nnn;"},
+    {"name": "eva_residue", "type": "string", "nullable": false, "description": "characters of the Eva word (markup and @nnn; codes removed) that are not Eva characters per the configured rules file; empty when complete"},
+    {"name": "sta_residue", "type": "string", "nullable": false, "description": "characters of the STA word (markup removed) that are not STA codes; empty when complete"},
+    {"name": "comments", "type": "list<string>", "nullable": false, "description": "in-line comments attached to the word"},
+    {"name": "layer_version", "type": "string", "nullable": false, "description": "transcriptions layer version"},
+    {"name": "config_hash", "type": "string", "nullable": false, "description": "hash of the config used"}
+  ]
+}

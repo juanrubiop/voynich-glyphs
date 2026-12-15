@@ -1,0 +1,295 @@
+# Direct S1 inspection on the reviewed v3 baseline. Each key identifies the displayed L2 box.
+linked_reviews:
+  # 01 f101r.5
+  "55bfa78ad8a94bd4":
+    - unresolved placement
+    - >-
+      The narrow rectangle lies on parchment between two partly boxed groups. No stroke identifies a
+      separate word here.
+  # 02 f101r.1
+  "de2c5c6cadd2ffa4":
+    - outside the box
+    - >-
+      The rectangle is above the text baseline. Its tiny mask follows the left neighbour and the tip
+      of an ascender below.
+  # 03 f101r.8
+  "51ccec171a320d4a":
+    - outside the box
+    - >-
+      The narrow rectangle captures the loop at the beginning of a longer group extending right. Most
+      of the visible sequence is beyond the snap.
+  # 04 f101r.9
+  "1001568766024a90":
+    - competition with a neighbour
+    - >-
+      Only the initial loop falls in the narrow box. Another RF box already claims ink in that loop
+      and the writing continues to the right.
+  # 05 f104v.7
+  "74a2e8df4b43411e":
+    - unresolved placement
+    - >-
+      Bare parchment lies between a star flourish and the boxed line. There is no separate oval in the
+      rectangle, and the intended location is uncertain.
+  # 06 f104v.20
+  "26a1db54c664d579":
+    - competition with a neighbour
+    - >-
+      The small oval falls on the box boundary. Its paired terminal is clearly visible immediately
+      right and is assigned to another RF word.
+  # 07 f104v.19
+  "78975cf33513c56a":
+    - outside the box
+    - >-
+      The snap follows part of the preceding group. The larger group beginning to its right lies
+      outside the blue rectangle.
+  # 08 f116r.25
+  "f1b76a64f7d3bb0e":
+    - outside the box
+    - >-
+      The box straddles the interline. The snap follows an ascender tip from below and misses the
+      bodies of both rows.
+  # 09 f116r.22
+  "ea6988088aa518b5":
+    - competition with a neighbour
+    - >-
+      The snap captures only one loop. The other-reader-word overlay fills the long left stroke and
+      the adjacent signs of this group.
+  # 10 f70r1.3
+  "6c77ec9ce381b2bf":
+    - outside the box
+    - >-
+      The degenerate rectangle stands in the empty margin above the ring. The wider view shows the
+      curved line well below it.
+  # 11 f70r1.3
+  "66e7ec8e4e530cfa":
+    - outside the box
+    - >-
+      The entire rectangle lies on parchment beside the ring. The nearest letters follow an arc to the
+      left.
+  # 12 f70r1.2
+  "2fc7195832b340f8":
+    - competition with a neighbour
+    - >-
+      The registered rectangle encloses a full horizontal group. Other RF boxes already claim almost
+      its entire writing and L4 keeps only a speck.
+  # 13 f70r1.3
+  "d6674d9f9af358cc":
+    - outside the box
+    - >-
+      The narrow rectangle lies below the ring, clipping only the end of a stroke above. Neither
+      threshold supplies the target signs here.
+  # 14 f70r1.3
+  "cd30b842f25d5c4a":
+    - visible ink
+    - >-
+      Several dark upturned signs sit within the blue and red outlines and survive both thresholds.
+      The merged transcription also uses another box.
+  # 15 f70r2.18
+  "268abcdad4a5d0ee":
+    - unresolved placement
+    - >-
+      The only low-threshold paths are three short grain marks. Writing and a line appear at the outer
+      edges of the wider crop. The intended sign cannot be located here.
+  # 16 f70r2.3
+  "7995460d922aa58e":
+    - outside the box
+    - >-
+      The rectangle floats to the left of the paragraph. The lower threshold mainly picks out
+      parchment texture.
+  # 17 f70r2.6
+  "9cedd36e4036b713":
+    - competition with a neighbour
+    - >-
+      The box crosses the band between two written rows. The short unclaimed stroke at its left edge
+      is close to ink already attributed along both rows.
+  # 18 f70r2.1
+  "4b0ae5c38e2a2ae5":
+    - outside the box
+    - >-
+      The horizontal word lies below the rectangle. Low-threshold paths inside the rectangle are
+      mostly speckles and a tip from the text below.
+  # 19 f75v.10
+  "492f160d348ad351":
+    - competition with a neighbour
+    - >-
+      Parts of words on two rows enter the box. Existing GC units claim the central tall stroke and
+      bodies along the top, leaving a small oval for L4.
+  # 20 f75v.10
+  "7fddeade754aa7d2":
+    - outside the box
+    - >-
+      The box straddles the interline and the snap follows two crossing ends on its lower edge. The
+      word bodies lie above and below it.
+  # 21 f76v.38
+  "f4be6798d98883a7":
+    - outside the box
+    - >-
+      This tiny square takes a few pixels of a diagonal stroke. It cannot contain a three-sign word,
+      and nearby ink on that stroke is already assigned.
+  # 22 f76v.16
+  "7c8827368901b656":
+    - visible ink
+    - >-
+      The long horizontal beam and low letter bodies survive both thresholds. The box also crosses the
+      drawing and a neighbouring line, making the unit partition ambiguous.
+  # 23 f76v.19
+  "3ffb6eda85154725":
+    - competition with a neighbour
+    - >-
+      The box captures two short arches from a longer connected group. Other RF units claim much of
+      the second arch and continue outside the rectangle.
+  # 24 f86v6.1
+  "84ad30437fd055fb":
+    - outside the box
+    - >-
+      The initial rectangle sits on the binding to the left of the paragraph. At the lower threshold
+      the edge follows the seam.
+  # 25 f86v6.33
+  "151a9983e9549391":
+    - outside the box
+    - >-
+      The snap follows the tiny tip of an ascender below the writing. The blue rectangle lies between
+      rows.
+  # 26 f86v6.26
+  "323fc75ef258bcf9":
+    - outside the box
+    - >-
+      The red polygon catches a loop on the upper edge of an interline rectangle. The wider view shows
+      separate ink groups above and below.
+  # 27 fRos.2
+  "d920907f5dc473e6":
+    - visible ink
+    - >-
+      One entire dark oval is visible, isolated, and unclaimed by other RF words. The graph provides a
+      closed path, with no distinct second sign in this extent.
+  # 28 fRos.8
+  "acacc533eb230ca7":
+    - faded writing
+    - >-
+      Faint forms occupy the left half, darker forms the right. The low threshold restores parts of
+      the sequence but leaves gaps in the faded left strokes.
+  # 29 f72r3.1
+  "d9a647a96e84fb28":
+    - outside the box
+    - >-
+      The blue box falls between a ring rule and a parallel band of lettering. The lower-threshold
+      path follows a thin vertical mark in the gap.
+  # 30 f102r1.1
+  "0b6c460032284ea2":
+    - visible ink
+    - >-
+      Several thin dark letters run across the red-painted vessel. L3 removes almost the entire group
+      and L4 has no pruned paths even at the lower threshold.
+  # 31 f115v.39
+  "935fc78dd8c2145d":
+    - outside the box
+    - >-
+      The wide rectangle lies between the rows. Thin slices of both neighbouring baselines enter it.
+      The L3 mask retains only a few flecks.
+  # 32 f102v1.1
+  "70845e9f7ae21121":
+    - unresolved placement
+    - >-
+      The box encloses blue pigment and a vessel outline. The strongest graph is the straight vessel
+      edge. A distinct written sequence cannot be identified in this part of the merge.
+  # 33 f107r.8
+  "8f999ed5b1c7af59":
+    - competition with a neighbour
+    - >-
+      The snap follows an oval beside a vertical stroke rising from below. Another RF word already
+      owns the intersecting upright in the rectangle.
+  # 34 f17r.13
+  "1678883246df5de2":
+    - faded writing
+    - >-
+      Very faint brown traces remain in native S1. Registered ultraviolet at the same position shows
+      the marginal words. The low-threshold graph in S1 is largely fragmented.
+  # 35 f71v.1
+  "984b89a54a65c387":
+    - visible ink
+    - >-
+      Several angled signs form a continuous label toward the gutter. The graph follows the angled
+      inscription. The merged reader word also uses another box.
+  # 36 f103v.4
+  "13716a512be0fe26":
+    - competition with a neighbour
+    - >-
+      The marked rectangle spans a faint horizontal group. Its darkest oval and the tall strokes
+      within its bounds are already largely assigned to another RF box.
+  # 37 f89r2.8
+  "8a4f3894e594ed74":
+    - visible ink
+    - >-
+      A distinct curved stroke lies within the placed box beside the fold. The associated merged word
+      spans additional boxes. Its remaining signs cannot be assigned from this extent alone.
+archive_reviews:
+  - locus_id: f101v.13
+    identities: [[GC, 1], [RF, 1]]
+    source: data/processed/manuscript_v2_fill/diagnosis/f101v-torn-label.jpg
+    sha256: 4bda3b163c34631dfab2775fd1405a50538e31ebaf99a7ceafec87e650bcca17  # pragma: allowlist secret
+    companion:
+      source: data/processed/manuscript_v2_fill/diagnosis/f101v-accepted.jpg
+      sha256: 0f2b7e6b10fe6866665dd4d0ab1cb712f3a2debd814f1bc0be88b6b7d831050d  # pragma: allowlist secret
+    review:
+      - no visible ink
+      - >-
+        Crease damage and the plant occupy the continuation on the right photograph. The left
+        photograph ends at the fold immediately after the boxed first-word fragment. Neither shows a
+        distinct second word.
+  - locus_id: f71v.1
+    identities: [[ZL, 16], [GC, 18], [RF, 16]]
+    source: data/processed/manuscript_v2_fill/diagnosis/f71v.1-gap.jpg
+    sha256: 4b5f06ac500a6cfbcdeee89bc13ea297c34c272ea0d0afabac2a6821864d2ed4  # pragma: allowlist secret
+    review:
+      - no visible ink
+      - >-
+        The ring enters the binding between the neighbouring boxes numbered 15 and 17. No separate
+        word is visible in the shadowed interval.
+  - locus_id: f17r.13
+    identities: [[ZL, 1], [RF, 1]]
+    source: data/processed/manuscript_v2_fill/diagnosis/f17r-registered-uv.jpg
+    sha256: 34ef1570b04c839b166558e11b4563bd4d1964098c83627f8c4360a8dd3c84f5  # pragma: allowlist secret
+    review:
+      - no visible ink
+      - >-
+        At the second marginal word the S1 panel shows parchment texture without distinguishable
+        lettering. The registered 365 nm panel locates the word independently.
+  - locus_id: f106r.29
+    identities: [[GC, 1], [RF, 1], [ZL, 1]]
+    source: data/processed/manuscript_v2_fill/diagnosis/f106r-29-conflict-probe.jpg
+    sha256: f9da6c5f797a47f2a5459a2b06ecd7b2e6129ec9a5c125367ce009e6716e142c  # pragma: allowlist secret
+    companion:
+      source: data/processed/manuscript_v2_fill/diagnosis/f106r-29-final.jpg
+      sha256: 6dd6287e71a9577c8eb84f8ae957201a65225d974f4b603c2639c1a57970b5d5  # pragma: allowlist secret
+    review:
+      - competition with a neighbour
+      - >-
+        The word body is visible between its neighbours, but the terminal joins a gallows rising from
+        the following line.
+  - locus_id: f67v2.1
+    identities: [[GC, 0], [RF, 0], [ZL, 0]]
+    source: data/processed/manuscript_v2_fill/diagnosis/f67v2-corner-views.jpg
+    sha256: 326da57627e9bd9e7b06e271c43361b7fab1ce14e6e3194218d4df42fd2f8899  # pragma: allowlist secret
+    review:
+      - unresolved placement
+      - >-
+        Several small curved marks lie inside the tri-lobed figure. Separate letter strokes cannot be
+        distinguished reliably from the drawing at this location.
+  - locus_id: f67v2.21
+    identities: [[RF, 0], [ZL, 0]]
+    source: data/processed/manuscript_v2_fill/diagnosis/f67v2-corner-views.jpg
+    sha256: 326da57627e9bd9e7b06e271c43361b7fab1ce14e6e3194218d4df42fd2f8899  # pragma: allowlist secret
+    review:
+      - unresolved placement
+      - >-
+        The painted quarter-circle contains small marks beside paint boundaries and figure details.
+        Their correspondence to the prescribed word is unresolved.
+  - locus_id: f38v.7
+    identities: [[ZL, 4]]
+    source: data/processed/manuscript_v2_fill/diagnosis/f38v.7-gap.jpg
+    sha256: 022ce2a8608f61ce8f1759e307ea5e20b0190adf1037dbf568fe5258222832a6  # pragma: allowlist secret
+    review:
+      - unresolved placement
+      - >-
+        The interval between the boxed words has a small dark mark near the right-hand group. Stroke
+        identity and ownership are ambiguous.

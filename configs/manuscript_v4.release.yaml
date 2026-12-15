@@ -1,0 +1,38 @@
+extends: manuscript_v3.release.yaml
+version: v4
+policies:
+  l11: data/processed/manuscript_v4/interim/live/labels.yaml
+  l10_reviewed: data/processed/manuscript_v4/interim/live/recover_reviewed.yaml
+  l11_reviewed: data/processed/manuscript_v4/interim/live/labels_reviewed.yaml
+# Original stage units include the locus, source, and reviewed cut fingerprint.
+# They join to the composed tables on unit_id; the supplementary L4 paths are
+# identified by stage, word, threshold and edge id.
+supplement:
+  directory: last_words
+  source: last
+  layer_version: "0.2.0"
+  tables:
+    - cuts/units.parquet
+    - cuts/edges.parquet
+    - placement/units.parquet
+    - placement/edges.parquet
+    - paint/units.parquet
+    - paint/edges.parquet
+    - located/units.parquet
+    - located/edges.parquet
+  files: [run.json, placement/placements.csv, comparison_l10/gained_words.csv, comparison_l10/missing_words.csv]
+qa_files: [index.md, v4-audit.json, f101v-free-split.png, 'last/new_cuts/*', 'quality/*.*', 'quality/free-cuts/*.png']
+extra_comparisons: [reviewed_gap_reasons]
+comparison_evidence_sha256:
+  evidence/audit/f101v-torn-label.jpg: 4bda3b163c34631dfab2775fd1405a50538e31ebaf99a7ceafec87e650bcca17  # pragma: allowlist secret
+  evidence/audit/f106r-29-conflict-probe.jpg: f9da6c5f797a47f2a5459a2b06ecd7b2e6129ec9a5c125367ce009e6716e142c  # pragma: allowlist secret
+  evidence/audit/f17r-registered-uv.jpg: 34ef1570b04c839b166558e11b4563bd4d1964098c83627f8c4360a8dd3c84f5  # pragma: allowlist secret
+  evidence/audit/f38v.7-gap.jpg: 022ce2a8608f61ce8f1759e307ea5e20b0190adf1037dbf568fe5258222832a6  # pragma: allowlist secret
+  evidence/audit/f67v2-corner-views.jpg: 326da57627e9bd9e7b06e271c43361b7fab1ce14e6e3194218d4df42fd2f8899  # pragma: allowlist secret
+  evidence/audit/f71v.1-gap.jpg: 4b5f06ac500a6cfbcdeee89bc13ea297c34c272ea0d0afabac2a6821864d2ed4  # pragma: allowlist secret
+  evidence/audit/linked-01.png: b08b0e4a576fa4833cf0a104db4b4c990dad294e4c652312dda45bd83664eaba  # pragma: allowlist secret
+  evidence/audit/linked-02.png: 9e4bdef1bc52a15eeeb6bace7372114ce3b1b12c1bca91b35e403e30e5358240  # pragma: allowlist secret
+  evidence/audit/linked-03.png: a7269b1e8747a44525eeeae3fa179315fb51a2f1ee2701848ece8fad379ab025  # pragma: allowlist secret
+  evidence/audit/linked-04.png: f2546dd4736e9625c59eb325febc56f831a04524302e4b156e27cc230ad76d18  # pragma: allowlist secret
+  evidence/audit/linked-05.png: a579e03e4a0c36f59c70acbb1c2848fa1e3986b4ce6fef4a2c07279fbdd9213b  # pragma: allowlist secret
+  evidence/audit/linked-06.png: 04737e46c466038e93e63c6c91fabcd53bf9c5c3db20cfc1e2485732176f2532  # pragma: allowlist secret

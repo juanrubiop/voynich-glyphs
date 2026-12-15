@@ -1,0 +1,30 @@
+{
+  "name": "l0_sources",
+  "version": "1",
+  "description": "L0 source manifest: one row per acquired file (SPEC.md section 5).",
+  "columns": [
+    {"name": "source_id", "type": "string", "nullable": false, "description": "S1, S2, transcriptions or boxes"},
+    {"name": "key", "type": "string", "nullable": false, "description": "path relative to data/raw; also the pin key"},
+    {"name": "role", "type": "string", "nullable": false, "description": "page_image, raw_tiffs, transcription, word_boxes, ..."},
+    {"name": "folio", "type": "string", "nullable": true, "description": "ZL folio id, where the file belongs to one folio"},
+    {"name": "item_id", "type": "string", "nullable": true, "description": "source-side identifier (Yale image id, Drive file id, reader id)"},
+    {"name": "url", "type": "string", "nullable": false, "description": "download URL"},
+    {"name": "sha256", "type": "string", "nullable": false, "description": "SHA-256 of the file"},
+    {"name": "size_bytes", "type": "int64", "nullable": false, "description": "file size"},
+    {"name": "pinned", "type": "bool", "nullable": false, "description": "checksum is enforced against manifest/sources.lock.json"},
+    {"name": "downloaded_at", "type": "string", "nullable": false, "description": "UTC ISO-8601 time of download"},
+    {"name": "version", "type": "string", "nullable": true, "description": "transcription or data version, where applicable"},
+    {"name": "format", "type": "string", "nullable": true, "description": "file format as read from the file (TIFF, JPEG, PNG, PDF, XML, IVTFF, JSON, ZIP)"},
+    {"name": "width", "type": "int64", "nullable": true, "description": "image width in pixels"},
+    {"name": "height", "type": "int64", "nullable": true, "description": "image height in pixels"},
+    {"name": "samples_per_pixel", "type": "int64", "nullable": true, "description": "number of channels"},
+    {"name": "bit_depth", "type": "int64", "nullable": true, "description": "bits per sample"},
+    {"name": "compression", "type": "string", "nullable": true, "description": "image compression as stored"},
+    {"name": "lossy", "type": "bool", "nullable": true, "description": "true if the stored image is lossily compressed"},
+    {"name": "photometric", "type": "string", "nullable": true, "description": "TIFF photometric interpretation or PIL mode"},
+    {"name": "icc_profile", "type": "string", "nullable": true, "description": "embedded ICC profile description, if any"},
+    {"name": "extra_json", "type": "string", "nullable": false, "description": "source-specific fields as JSON"},
+    {"name": "layer_version", "type": "string", "nullable": false, "description": "L0 layer version"},
+    {"name": "config_hash", "type": "string", "nullable": false, "description": "hash of the config used"}
+  ]
+}

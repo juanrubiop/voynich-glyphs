@@ -1,0 +1,27 @@
+# The innermost track on f70r2 contains two groups between air and dar.
+# The single XML rectangle corresponds to the first group in clockwise order.
+words:
+  reviewed_links:
+    - {locus_id: f70r2.18, source_reader: IT, source_index: 16, readers: {ZL: [15], GC: [15], RF: [15]}}
+    - {locus_id: f70r2.18, source_reader: IT, source_index: 17, readers: {ZL: [16], GC: [16], RF: [16]}}
+    - {locus_id: f70r2.18, source_reader: ZL, source_index: 17, readers: {ZL: [17], GC: [17], RF: [17]}}
+    # GC/RF distinguish a second token in the label broken by the f101v fold.
+    - {locus_id: f101v.13, source_reader: IT, source_index: 0, readers: {ZL: [0], GC: [0], RF: [0]}}
+    - {locus_id: f101v.13, source_reader: GC, source_index: 1, readers: {ZL: [], GC: [1], RF: [1]}}
+  # For crossing boundaries, L5 segments both physical boxes together once per reader.
+  reviewed_groups:
+    - {locus_id: f99r.37, source_reader: IT, source_indices: [0, 1], readers: {ZL: [0, 1]}}
+    - {locus_id: f73v.5, source_reader: IT, source_indices: [19, 20], readers: {RF: [17, 18]}}
+
+model_fill:
+  extra_targets:
+    - folio: f70r2
+      reader: ZL
+      locus_id: f70r2.18
+      word_index: 17
+      hint: "This is the SECOND of two consecutive oteody-shaped groups on the clockwise innermost track, between air and dar. The first already has an XML box displaced inward into the central petal diagram. Choose only the second if clearly identifiable."
+    - folio: f101v
+      reader: GC
+      locus_id: f101v.13
+      word_index: 1
+      hint: "GC and RF report cphy as a separate second word after or at the second-row plant label broken by the crease. Seek a complete separate cphy after the initial fragment of the label; omit a truncated word or roots."

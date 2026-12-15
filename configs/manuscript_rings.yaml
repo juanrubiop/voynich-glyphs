@@ -1,0 +1,50 @@
+# Ring, spoke and label study. The last three folios are horizontal controls.
+extends: manuscript.yaml
+
+pilot:
+  - {folio: f57v, s1_label: "57v", s1_image_id: "1006187", s2: false}
+  - {folio: f67r1, s1_label: "67r", s1_image_id: "1006194", s2: false}
+  - {folio: f67r2, s1_label: "67r", s1_image_id: "1006194", s2: false}
+  - {folio: f68r1, s1_label: "68r", s1_image_id: "1006196", s2: false}
+  - {folio: f68r2, s1_label: "68r", s1_image_id: "1006196", s2: false}
+  - {folio: f70v2, s1_label: "70v (part)", s1_image_id: "1006200", s2: false}
+  - {folio: f71r, s1_label: "71r", s1_image_id: "1006202", s2: true}
+  - {folio: f72r1, s1_label: "71v and 72r", s1_image_id: "1006203", s2: false}
+  - {folio: f72r3, s1_label: "71v and 72r", s1_image_id: "1006203", s2: false}
+  - {folio: f73r, s1_label: "73r", s1_image_id: "1006206", s2: false}
+  - {folio: f1r, s1_label: "1r", s1_image_id: "1006076", s2: true}
+  - {folio: f8v, s1_label: "8v", s1_image_id: "1006091", s2: false}
+  - {folio: f33v, s1_label: "33v", s1_image_id: "1006139", s2: false}
+
+paths:
+  processed: data/processed/manuscript_rings
+  registration: data/processed/manuscript_rings/l1
+  words: data/processed/manuscript_rings/l2
+  ink: data/processed/manuscript_rings/l3
+  strokes: data/processed/manuscript_rings/l4
+  glyphs: data/processed/manuscript_rings/l5
+  agreement: data/processed/manuscript_rings/l6
+  release: data/processed/manuscript_rings/release
+  qa: qa/manuscript_rings
+
+strokes:
+  workers: 2
+  band:
+    circular: true                 # retain components on the local annulus of a fitted circular locus
+
+glyphs:
+  reading_frame_model: true        # measure tilted words across the reading axis and compare upright shapes
+  axis:
+    min_ring_words: 5              # includes the five-word Cc locus on f68r1
+    tangent_label_types: [Lz]      # zodiac labels around a fitted ring, facing clockwise
+    arc_loci:
+      types: [Pb]                  # short ordered loci sharing a diagram centre
+      min_chords: 4
+      min_direction_ratio: 0.3     # lower/upper singular value of the chord direction matrix
+      min_tangent_cosine: 0.85     # ordered chord vs tangent at its midpoint
+      min_support_fraction: 0.8    # fraction of chords consistent with one centre and sense
+    horizontal_labels:
+      types: [Ls]                  # star-label fields with predominantly wide registered boxes
+      min_words: 6
+      min_box_aspect: 1.5
+      min_wide_fraction: 0.75

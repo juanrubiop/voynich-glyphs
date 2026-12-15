@@ -1,0 +1,12 @@
+# Sample from the reviewed-L10 gap inventory. Counts on sheets describe this sample.
+last_word_audit:
+  seed: 20261213
+  top_folios: 10
+  per_folio_reason: 2
+  other_per_reason: 3
+  ownership_context_heights: 2.3
+  context_heights: 1.0
+  panel_width: 268
+  panel_height: 130
+  rows_per_sheet: 6
+  review_config: configs/last_word_audit_reviews.yaml

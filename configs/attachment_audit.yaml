@@ -1,0 +1,17 @@
+seed: 20261212
+sample:
+  other: 60
+  drawing: 30
+# Use the L11 tint and word corners, with additional nearby words for context.
+views:
+  sample: 90    # neighboring letters
+  context: 460  # trace extended strokes back to their origin
+sheet:
+  overview_columns: 6  # all sampled pairs on one close-crop contact sheet
+  sheet_columns: 3
+  sheet_rows: 3
+  cell_width_px: 440
+  cell_height_px: 285
+  caption_height_px: 40
+  font_size_px: 16
+  jpeg_quality: 94

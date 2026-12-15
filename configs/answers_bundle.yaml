@@ -1,0 +1,15 @@
+# Answers bundle: the saved model answers a whole-manuscript build (v1-v4) actually reads, plus the review
+# images cited by pinned review decisions. Restored at the same paths, it replaces the full call caches, so the
+# build needs no model (scripts/answers_bundle.py; proof in qa/notes/).
+caches:                       # every cache folder a judge reads, relative to the repository root
+  - data/interim/llm_cache
+  - data/processed/manuscript_v2/l11_reviewed/cache
+  - data/processed/manuscript_v2_fill/model_fill/cache
+  - data/processed/manuscript_v3/label_cache
+  - data/processed/manuscript_v3_quality/label_cache
+  - data/processed/manuscript_v3_last/placement/cache
+  - data/processed/manuscript_v4/label_cache
+files:                        # further inputs carried as they are
+  - data/interim/refit_replay_answers.txt   # the answers the refit restore replays (manuscript_refit_snapshot.yaml)
+evidence_from: configs/last_word_audit_reviews.yaml   # "source:" entries are copied as review evidence
+output: data/release/answers-bundle-v4.tar.gz

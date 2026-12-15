@@ -1,0 +1,31 @@
+# Release-only settings. Kept beside the pipeline config so they do not change extraction hashes.
+name: voynich-glyphs-manuscript
+version: v3
+source: S1
+# Frozen v2 candidates after page selection/Parquet serialization by prepare_v3_recovery.
+selected_candidates_sha256: bbc734b99a72ecdc25d034f94721e9177168032a59398978f74ba9260b49595f  # pragma: allowlist secret
+l9_configs:
+  config_hash: configs/manuscript_v2_snapshot.yaml
+  coverage_config_hash: configs/coverage_v2_snapshot.yaml
+layers:
+  l9: [candidates]
+  l10: [words, units, positions, agreement, free_units, attachments]
+  l11: [suggestions, attachment_checks, calls, references]
+  l10_reviewed: [words, units, positions, agreement, free_units, attachments, attachment_routes, excluded_pieces]
+  l11_reviewed: [suggestions, attachment_checks, calls, references]
+policies:
+  l10: configs/recover.yaml
+  l11: data/processed/manuscript_v3/interim/live/labels.yaml
+  l10_reviewed: data/processed/manuscript_v3/interim/live/recover_reviewed.yaml
+  l11_reviewed: data/processed/manuscript_v3/interim/live/labels_reviewed.yaml
+# L7 markdown reports describe the full extraction, including metadata about S2 comparisons.
+# Select S1-derived illustrations by the filenames written by each layer's QA generator.
+qa_files:
+  - index.md
+  - '*/report.md'
+  - 'registration/*_boxes.jpg'
+  - 'words/*_words.jpg'
+  - words/alignment_exceptions.csv
+  - 'ink/*_S1.jpg'
+  - 'glyphs/*.jpg'
+  - 'recover/*.jpg'

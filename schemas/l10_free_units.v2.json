@@ -1,0 +1,127 @@
+{
+  "name": "l10_free_units",
+  "version": "2",
+  "description": "L10 writing outside reader units and folio numbers, with S1 masks and L9 candidate provenance.",
+  "columns": [
+    {
+      "name": "folio",
+      "type": "string",
+      "nullable": false,
+      "description": "page"
+    },
+    {
+      "name": "cand_id",
+      "type": "string",
+      "nullable": false,
+      "description": "L9 candidate id of the piece"
+    },
+    {
+      "name": "unit_id",
+      "type": "string",
+      "nullable": false,
+      "description": "deterministic id"
+    },
+    {
+      "name": "method",
+      "type": "string",
+      "nullable": false,
+      "description": "cc and cc_projection are alternative groupings of free writing. folio_number gives projection-split units of numerical foliation ink."
+    },
+    {
+      "name": "position",
+      "type": "int64",
+      "nullable": false,
+      "description": "0-based order within the piece and method"
+    },
+    {
+      "name": "axis_dx",
+      "type": "float64",
+      "nullable": false,
+      "description": "unit reading axis of the piece, x"
+    },
+    {
+      "name": "axis_dy",
+      "type": "float64",
+      "nullable": false,
+      "description": "unit reading axis of the piece, y"
+    },
+    {
+      "name": "x_min",
+      "type": "float64",
+      "nullable": false,
+      "description": "S1 px"
+    },
+    {
+      "name": "x_max",
+      "type": "float64",
+      "nullable": false,
+      "description": "S1 px"
+    },
+    {
+      "name": "y_min",
+      "type": "float64",
+      "nullable": false,
+      "description": "S1 px"
+    },
+    {
+      "name": "y_max",
+      "type": "float64",
+      "nullable": false,
+      "description": "S1 px"
+    },
+    {
+      "name": "area",
+      "type": "int64",
+      "nullable": false,
+      "description": "ink pixels"
+    },
+    {
+      "name": "rle",
+      "type": "list<int64>",
+      "nullable": false,
+      "description": "mask over the region, column-major run lengths"
+    },
+    {
+      "name": "region_x0",
+      "type": "int64",
+      "nullable": false,
+      "description": "S1 px"
+    },
+    {
+      "name": "region_y0",
+      "type": "int64",
+      "nullable": false,
+      "description": "S1 px"
+    },
+    {
+      "name": "region_w",
+      "type": "int64",
+      "nullable": false,
+      "description": "px"
+    },
+    {
+      "name": "region_h",
+      "type": "int64",
+      "nullable": false,
+      "description": "px"
+    },
+    {
+      "name": "layer_version",
+      "type": "string",
+      "nullable": false,
+      "description": "L10 version"
+    },
+    {
+      "name": "config_hash",
+      "type": "string",
+      "nullable": false,
+      "description": "pipeline config hash"
+    },
+    {
+      "name": "recover_config_hash",
+      "type": "string",
+      "nullable": false,
+      "description": "hash of the parsed configs/recover.yaml"
+    }
+  ]
+}

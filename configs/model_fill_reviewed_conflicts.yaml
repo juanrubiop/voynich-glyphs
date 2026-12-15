@@ -1,0 +1,71 @@
+# Reviewed conflicts on native S1. Keep the existing fitted rectangles; apply only the
+# named component tie and only when consensus, the two anchors and post-snap ink agree.
+model_fill:
+  reviewed_frame_words:
+    # The two worn groups on line 24 appear on opposite sides of the binding. RF and GC
+    # distinguish a damaged aiin group and daiin; ZL joins both across its unknown sequence.
+    - frame: canvas_1006250
+      reader: IT
+      locus_id: f101v.24
+      word_index: 8
+      region: [0.705, 0.655, 0.882, 0.698]
+      hint: >-
+        This photograph shows the LEFT half of the line. Follow boxed ctheey at position 7
+        to the worn daiin-shaped group immediately on its right, before the fold. IT's question
+        marks denote the tear. Return only the visible supported writing of this first fragment.
+        There is a second daiin group beyond the fold on a different photograph.
+    - frame: f101v
+      reader: IT
+      locus_id: f101v.24
+      word_index: 9
+      region: [0.058, 0.705, 0.120, 0.738]
+      hint: >-
+        This photograph shows the RIGHT half. Immediately before boxed cheeody at position 10,
+        the line resumes with a distinct daiin-shaped group. It is the second of two fragments
+        divided by the fold. Return only the visible supported writing of this second fragment.
+
+  reviewed_conflicts:
+    f38v:
+      s1_image_id: "1006149"
+      reader: IT
+      locus: f38v.7
+      word_indices: [4]
+      anchor_indices: [3, 5]
+      conflict_box: {box_index: 56, it_locus_id: f38v.7, it_word_index: 5, text: or}
+      neighbor_location: "on the same line, after the small unboxed sign"
+      hint: >-
+        Following dain there is an isolated small curled sign (RF r, ZL @153;) and then a distinct
+        or. The rectangle originally meant for or includes the preceding sign on its left.
+        Enclose the entire small crescent, from its faint upper-left entry stroke through its curved
+        foot to the thin upturned tip on the right. Include the top of the entry stroke above the
+        rest of the sign. Exclude the separate or and the gallows belonging to the next line.
+      max_center_offset_heights: 0.4
+      min_snap_iou: 0.5
+    f106r:
+      s1_image_id: "1006260"
+      reader: ZL
+      locus: f106r.29
+      word_indices: [1, 2]
+      anchor_indices: [0, 3]
+      conflict_box: {box_index: 263, it_locus_id: f106r.30, it_word_index: 1, text: lkaiin}
+      max_center_offset_heights: 0.4
+      min_snap_iou: 0.5
+
+  reviewed_ring_overlap:
+    - frame: f70r2
+      s1_image_id: "1006199"
+      reader: ZL
+      locus_id: f70r2.18
+      word_index: 17
+      # In the native scan, the repeated word falls across displaced boxes for two other tracks.
+      # The centres refer to actual neighbouring ink. The original L1 rectangles survive unchanged.
+      crossed_boxes:
+        - {box_index: 54, it_locus_id: f70r2.16, it_word_index: 17}
+        - {box_index: 87, it_locus_id: f70r2.17, it_word_index: 16}
+      anchors:
+        - {box_index: 121, it_locus_id: f70r2.18, it_word_index: 17, ink_center: [7159, 1829]}
+        - {box_index: 122, it_locus_id: f70r2.18, it_word_index: 18, ink_center: [7071, 2151]}
+      max_track_distance_px: 38
+      min_snap_iou: 0.65
+      prefer_over_box: 87
+      attach_orphans: false  # Detached ink at the lower edge belongs to the illustration.

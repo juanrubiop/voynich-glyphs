@@ -1,0 +1,110 @@
+last_word_placement:
+  # Source proposals retain coordinates and outcomes from the three-repeat supplemental L1 run.
+  source_audit: data/processed/manuscript_v2_fill/model_fill/qa/model_fill
+  source_config_hash: 78b377651729dcbd  # pragma: allowlist secret
+  model_config: configs/model_fill_source.yaml
+  backend: codex_exec
+  max_workers: 2
+  repeats: 2
+  source_sha256:
+    f76v: 5c9ab834215aebbd880825a4c9ba1a81e5ad75c5ecdf2d3dabd3398067a3f641  # pragma: allowlist secret
+    f106r: d46c2f07472acc4e776ca78d87cb84602841ba1d6b3f4e57a1fd2ab9bf6c35ab  # pragma: allowlist secret
+    f38v: a479082717de6814306e303005e8622cdf662b4e9886351c040202504b1e37d2  # pragma: allowlist secret
+    f17r: b42b06f520c485982de0d1f60ea318cb1a8846a46d044db7e74baf5833309075  # pragma: allowlist secret
+    f89r2: 8eb40fcab24dd9c9d59ab883674249b9b88005078500a687b52e2f8f5e3c351b  # pragma: allowlist secret
+    f102r2: 3ada2138c4748a2e336e621318d1bfce3c3714d9c3abc1f2b52cf69c213e9227  # pragma: allowlist secret
+    fRos: dde90577b249dde7f64118564f5fd36500dc256f43f0b0df3e4c0c7b4f25c918  # pragma: allowlist secret
+  # IDs select observed writing at the source's native-S1 consensus extent.
+  # The fitter must still find unclaimed native ink and cut a supported sequence.
+  reviewed:
+    f76v:
+      f76v.7: [8]
+      f76v.11: [8]
+      f76v.13: [7, 8, 9]
+      f76v.23: [9]
+      f76v.25: [0]
+      f76v.27: [1, 7]
+      f76v.37: [8]
+      f76v.38: [7]
+    f106r:
+      f106r.29: [1]
+    f102r2:
+      f102r2.1: [0]
+  # Search just beyond a previous repeat consensus at the end of the interrupted line.
+  searches:
+    - {frame: f76v, locus_id: f76v.13, source_reader: IT, word_index: 10, left_anchor: 9}
+  next_word_view:
+    pad_widths: [0.35, 1.5]
+    pad_heights: [0.5, 0.5]
+    grid_px: 25
+    ruler_height: 24
+    prompt: >-
+      Return the extent of the ink for the requested token, in pixels relative to the upper
+      left of the large unmarked native crop. The ruler gives horizontal crop pixels.
+      The detailed transcription is in EVA. The anchor word occupies the indicated
+      rectangle. Follow its line immediately rightwards to locate the final target word.
+      Exclude marks from the rows above and below. If the word cannot be identified, omit it.
+  # The crease divides these source tokens between two native S1 photographs.
+  crease_views:
+    - frame: canvas_1006250
+      side: right
+      targets: {f101v.21: 8, f101v.26: 9, f101v.27: 9}
+    - frame: f101v
+      side: left
+      targets: {f101v.23: 11, f101v.24: 9}
+    - frame: canvas_1006250
+      side: right
+      targets: {f101v.19: 9, f101v.23: 10, f101v.24: 8, f101v.25: 9}
+    - frame: f101v
+      side: left
+      targets: {f101v.20: 13, f101v.21: 9}
+  crease_pad_widths: 2.4
+  crease_pad_heights: 0.6
+  crease_prompt: >-
+    On this native scan the binding interrupts all these lines of text. Blue rectangles
+    identify existing words on their line; each row number labels an anchor. Locate the
+    nearest word on the requested side of each anchor. Return that row number as the ID
+    and a tight extent in crop pixels. Include just the visible, letter-shaped marks.
+    Exclude binding shadow, parchment abrasion, and unrelated strokes. Skip the row
+    if no distinct group remains in that position. The ruler outside the scan gives local
+    pixel coordinates.
+  # Ordered masks on the native f76v cut sheet. The central four glyphs of line 25
+  # include the detached cap over the bench initial. The surrounding gallows stays out.
+  accepted_cuts:
+    - 0bc88d908db6578b809932c860a93c28ad6284f9f4dbc032e02607d08ed37253  # pragma: allowlist secret
+    - ad8d86b2659f6ca547808ebfa5d5c8a09fecea865fc12acb4bc40a3f06c6ebdb  # pragma: allowlist secret
+    - df463218ebf8db1dba6dbf7163cdb7b805b88efd24e7d58c600585e3a0c4346c  # pragma: allowlist secret
+  # Locus-level dispositions use the former targeted search and the scan review.
+  dispositions:
+    f17r.13: "no visible ink: the second marginal word is distinguishable in registered UV only"
+    f71v.1: "no visible ink: the binding obscures the gap between the two adjacent ring words"
+    f38v.7: "visible isolated sign; prior consensus includes lower-line ink and misses part of its upper stroke"
+    fRos.1: "one visible word proposed for two distinct labels; ownership unresolved"
+    fRos.12: "one visible word proposed for two distinct labels; ownership unresolved"
+    fRos.20: "proposed ring sign touches painted outlines; writing extent unresolved"
+    fRos.47: "model repeats did not identify a unique position on the ring"
+    fRos.87: "word position on the ring unresolved"
+    fRos.133: "angled writing; the final groups lack repeat-supported positions"
+    fRos.135: "label has no repeat-supported position"
+    f102v1.15: "label obscured by jar pigment; no reproducible S1 position"
+    f2r.15: "green pigment obscures three transcribed groups; individual extents unresolved"
+    f67v2.1: "faint peripheral marks among diagram strokes; word position unresolved"
+    f67v2.21: "paint and diagram marks obscure the word extent"
+    f89r2.8: "crease interrupts the proposed group; no separable letter sequence"
+    f89r2.24: "crease interrupts the proposed group; no separable letter sequence"
+    f89r2.28: "model repeats did not resolve the source groups near the binding"
+    f101v.13: "no visible ink: neither S1 photograph preserves a separate second word after the torn plant label"
+    f101v.4: "upper plant label interrupted at the fold; neither photograph supplies a distinct word extent"
+  # The native ink/ownership sheet shows these identity-bearing portions surviving
+  # as unclaimed components. Locate their exact extents in the scan with two more votes.
+  glyph_groups:
+    - {frame: f76v, locus_id: f76v.7, source_word_index: 8, start: 0, count: 3, eva_slice: [0, 3]}
+    - {frame: f76v, locus_id: f76v.13, source_word_index: 7, start: 0, count: 2, eva_slice: [0, 2]}
+    - {frame: f76v, locus_id: f76v.25, source_word_index: 0, start: 1, count: 4, eva_slice: [1, 6], component_counts: [2, 1, 1, 1]}
+  glyph_group_prompt: >-
+    Each separate image row is one previously located word. The transcription uses EVA.
+    For each row return the tightest rectangle bounding the ink of ONLY its requested
+    consecutive glyphs. Exclude all remaining glyphs, ink from adjacent writing lines
+    and artwork. Some glyphs touch so cut adjacent ink at the inter-glyph join.
+    Measure x and y from top left of the entire image sheet. IDs are printed outside the
+    crop; the right hand margin shows the absolute sheet y coordinate. Omit an uncertain group.

@@ -1,0 +1,54 @@
+# Read the reviewed v3 snapshot through source_config. All generated artifacts belong to this build.
+extends: manuscript_v3.yaml
+include: [last_word_audit.yaml, last_word_cuts.yaml, last_word_placement.yaml, last_word_located.yaml]
+
+paths:
+  processed: data/processed/manuscript_v3_last
+  interim: data/processed/manuscript_v3_last/interim
+  registration: data/processed/manuscript_v3_last/l1
+  words: data/processed/manuscript_v3_last/l2
+  ink: data/processed/manuscript_v3_last/l3
+  strokes: data/processed/manuscript_v3_last/l4
+  glyphs: data/processed/manuscript_v3_last/l5
+  agreement: data/processed/manuscript_v3_last/l6
+  qa: data/processed/manuscript_v3_last/qa
+  release: data/processed/manuscript_v3_last/release
+
+model:
+  backend: codex_exec
+  max_workers: 2
+
+last_words:
+  source_config: configs/manuscript_v3.yaml
+  source_build: l10_reviewed
+  source_sha256:
+    l10_reviewed/units.parquet: 311687f9f3986ccf5f768d8297f76e0b95dbdb55c9a5196876cc7287c0ea314c  # pragma: allowlist secret
+    l10_reviewed/free_units.parquet: 2132c50dbe13d681e8bd5b35086e08f6b52281919e54cce5ac72e67dbd019984  # pragma: allowlist secret
+    l10_reviewed/excluded_pieces.parquet: 6be3e31c987decf889311975b1ed1ec3f5c6cfe9e6117d8994bc8278383fd49b  # pragma: allowlist secret
+    l10_reviewed/run.json: aad906f5ec7b61144bbef1191fb573277d46aebda9524ba563e24561bdd62ed6  # pragma: allowlist secret
+    l2/words.parquet: 087e61593727c8792832f4654ebd1fe0463bfbd785f97fce7e6a435b10b9d144  # pragma: allowlist secret
+    comparison_l10/missing_words.csv: 384ace73c2cbb8e187f703a5a6b498d2b274924c40697e461262b4bf9e024719  # pragma: allowlist secret
+  sheets:
+    crop_pad: 40
+    panel_width: 330
+    panel_height: 112
+    rows_per_sheet: 6
+  painted_labels:
+    # The registered label crosses red pigment. Inspect its local contrast against native S1.
+    context_px: 9
+    channel: 0  # native S1 red
+    smooth_sigma: 1.25
+    background_sigma: 8
+    minimum_contrast: 7  # intensity levels in the 8-bit channel
+    body_fraction: 0.65
+    min_component_px: 60
+    labels:
+      - word_id: 0b6c460032284ea2
+        reviewed_fingerprint: 77fe8dab278b48be80bb6f55befdc991b0c3b447a3897c7b4ef3b3450ae0b03b  # pragma: allowlist secret
+      - word_id: 50f5a071ed5bdfce
+        placement: supplemental
+        body_fraction: 0.4
+        min_height_fraction: 0.40
+        # Both tall, surviving looped forms are identifiable in all three readings.
+        positions: [2, 5]
+        reviewed_fingerprint: 2231214315cc55288795054ccca21229bab438e8c5e60b3aaa165045ef404184  # pragma: allowlist secret

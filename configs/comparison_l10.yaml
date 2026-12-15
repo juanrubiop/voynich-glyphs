@@ -1,0 +1,6 @@
+# Paths relative to paths.processed in the pipeline config.
+output_dir: comparison_l10
+free_method: cc_projection
+recoveries:
+  - {units: l10, labels: l11}
+  - {units: l10_reviewed, labels: l11_reviewed}

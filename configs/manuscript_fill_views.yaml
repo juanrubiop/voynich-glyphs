@@ -1,0 +1,140 @@
+# Search windows on the full S1 canvas. Every word rectangle still comes from repeated model
+# localizations and a native ink snap. These windows are considerably larger than the individual signs.
+model_fill:
+  uv_locators:
+    # Registered only as a visual input. The consensus rectangle is snapped and checked on S1.
+    f17r:
+      locus_id: f17r.13
+      s1_image_id: "1006106"
+      key: s2/raw_tiffs/f17r/Voynich_17r+MB365UV_007_F.tif
+      sha256: c732d0fe3c65b9d4cee7ed67c608f57c59b58f32a840a967aa4835aa0d7aebec  # pragma: allowlist secret
+      transform_sha256:
+        s2_pages: 94728d20b5c78afc4d94da5fdf50062a58fb13ee2927e8e95ab54b6fff30e238  # pragma: allowlist secret
+        s2_images: f1bb8daadebed04ce5f94a1ab34f9a925812f42a174e7140dc601cdab8965b5c  # pragma: allowlist secret
+        s2_tiles: c94d4880c1f195e03402e3c09656b95d09de0be141edf3101ce9eae9a3950c64  # pragma: allowlist secret
+      display_percentiles: [1, 99]
+    f102v1:
+      locus_id: f102v1.15
+      s1_image_id: "1006253"
+      band_label: "625 nm red-band"
+      key: s2/raw_tiffs/f102v1/Voynich_102v1+MB625RD_006_F.tif
+      sha256: 9d909d2cc83756e94ec95d8e475d27dca1d54970639eea3674755cb0195b761b  # pragma: allowlist secret
+      transform_sha256:
+        s2_pages: 94728d20b5c78afc4d94da5fdf50062a58fb13ee2927e8e95ab54b6fff30e238  # pragma: allowlist secret
+        s2_images: f1bb8daadebed04ce5f94a1ab34f9a925812f42a174e7140dc601cdab8965b5c  # pragma: allowlist secret
+        s2_tiles: c94d4880c1f195e03402e3c09656b95d09de0be141edf3101ce9eae9a3950c64  # pragma: allowlist secret
+      display_percentiles: [1, 99]
+  locus_regions:
+    fRos:
+      - region: [0.297, 0.721, 0.332, 0.766]
+        loci: [[107, 107]]
+        use_with_anchors: true
+        exclusive: true
+        hint: >-
+          A diagonal inscription lies between blue scalloped borders just northeast of the
+          stepped label column, on Petersen's southwestern rosette. Follow the handwriting
+          from lower left to upper right. The FIRST group is otedy, the SECOND is oporam;
+          each has a distinct initial o and its own gallows. Exclude both illustrated borders.
+    f1r:
+      - region: [0.147, 0.245, 0.327, 0.314]
+        loci: [[7, 7]]
+        word_range: [0, 0]
+        use_with_anchors: true
+        hint: >-
+          The first transcribed token at this exact position is the large RED painted paragraph
+          initial immediately LEFT of the boxed brown first word. Its shape is recorded as
+          unreadable in IT and as a separate sign by GC. Include the red initial itself as one
+          glyph here, including both branches and its foot. Exclude the parchment stain below.
+      - region: [0.153, 0.357, 0.311, 0.441]
+        loci: [[11, 11]]
+        word_range: [0, 0]
+        use_with_anchors: true
+        hint: >-
+          This transcribed token is the large RED paragraph initial immediately LEFT of the
+          boxed first brown word. GC records a separate sign, unreadable in IT. Include the
+          red glyph at this position even though it is decorative. Distinguish the glyph and
+          its associated red flourish from the smaller brown word at its right.
+    f2r:
+      - region: [0.80, 0.335, 0.957, 0.436]
+        loci: [[14, 14]]
+        hint: The plant label is on the pointed tip of the right-hand leaf. Separate the handwriting from the outline.
+      # Zandbergen's extraneous-writing catalogue identifies this under the green pigment.
+      - region: [0.659, 0.523, 0.827, 0.621]
+        loci: [[15, 15]]
+        hint: >-
+          Three very faint groups are painted over by the bottom right green leaf. Search along
+          its central pointed lobe, following the small diagonal row of brown signs from lower
+          left to upper right. Use only visible ink inside the green area; omit uncertain bounds.
+    f11v:
+      - region: [0.121, 0.581, 0.275, 0.671]
+        loci: [[5, 5]]
+        hint: >-
+          Inspect the left outer margin at the level of the second-last paragraph line. One small,
+          separate marginal entry resembles the numeral 88 or a pair of figure-eight Voynich
+          signs. Enclose that entry as a single unit if identifiable.
+    f17r:
+      - region: [0.528, 0.04, 0.646, 0.082]
+        loci: [[13, 13]]
+        hint: Inspect the faint marginal line along the upper edge. The two requested Voynich tokens follow the Latin-script words at the far right end of the inscription. Omit a token if its extent is uncertain.
+    f102r2:
+      - region: [0.635, 0.065, 0.69, 0.257]
+        loci: [[1, 1]]
+        hint: On the rightmost leaf the label is on the painted body of the upper red jar, at the left of the first paragraph.
+      - region: [0.635, 0.292, 0.692, 0.483]
+        loci: [[7, 7]]
+        hint: On the rightmost leaf inspect the green body of the jar to the left of the second paragraph. Exclude decorative rims and plant roots.
+    f102v1:
+      - region: [0.161, 0.542, 0.251, 0.580]
+        loci: [[15, 15]]
+        hint: >-
+          Petersen 239a identifies one inscription under the red paint of this jar, at the left
+          of the second plant row. Follow the small brown glyphs running horizontally through
+          the middle of the barrel. Exclude both curved rims, pigment and blemishes. Leave the
+          label unboxed if you cannot distinguish both ends.
+    f67v2:
+      - region: [0.033, 0.023, 0.176, 0.19]
+        loci: [[1, 1]]
+        hint: Look in the small circle in the upper left corner of the left-hand diagram, around the three heads. Exclude linework of the heads.
+      - region: [0.025, 0.554, 0.165, 0.766]
+        loci: [[21, 21]]
+        hint: Search for the single word in the small, painted lower-left circle of the left-hand diagram. The heads and pigment boundaries are separate from writing.
+    f70r2:
+      - region: [0.78, 0.428, 0.823, 0.572]
+        loci: [[18, 18]]
+        word_range: [17, 17]
+        use_with_anchors: true
+        turn_left: true
+        hint: >-
+          The displayed crop has been quarter-turned for reading. Follow the innermost track beside
+          the illustration, moving left to right. There are two successive similar words. Its first
+          occurrence (reader position 16) has a fitted box displaced inward towards the illustration.
+          Return only the second occurrence (position 17), immediately before dar on this same track.
+    f49v:
+      - region: [0.25, 0.212, 0.377, 0.296]
+        loci: [[11, 11]]
+        hint: A single unboxed sign in the narrow column of symbols immediately left of the paragraph, on the same row as locus 12. Ignore the farther column of annotations.
+      - region: [0.245, 0.338, 0.376, 0.418]
+        loci: [[21, 21]]
+        hint: The requested sign is in the narrow symbol column immediately left of the paragraph, on the row corresponding to locus 22.
+      - region: [0.239, 0.408, 0.361, 0.514]
+        loci: [[27, 27], [29, 29]]
+        hint: Two successive missing single signs in the narrow symbol column. They precede the words in the paragraph on rows 28 and 30 respectively.
+      - region: [0.225, 0.502, 0.351, 0.589]
+        loci: [[35, 35]]
+        hint: The target is the unboxed sign immediately to the left of the paragraph line at locus 36, between the boxed single signs at 33 and 37.
+      - region: [0.218, 0.569, 0.337, 0.642]
+        loci: [[41, 41]]
+        hint: The target is the single sign immediately left of the paragraph on the locus 42 row, between the boxed signs at 39 and 43.
+    f66r:
+      - region: [0.069, 0.186, 0.158, 0.272]
+        loci: [[24, 24]]
+        hint: The narrow column of single symbols is between the left column of words and the main paragraph. The target lies vertically between the boxed symbols at loci 23 and 25.
+      - region: [0.083, 0.532, 0.174, 0.619]
+        loci: [[42, 42]]
+        hint: The missing symbol lies vertically between boxed symbols at loci 41 and 43 in the narrow middle column, immediately left of the main paragraph.
+
+model_boxes:
+  page_regions:
+    # The jars extend above and left of the fitted paragraph envelope on the shared photograph.
+    f102r2: [0.628, 0.035, 0.996, 0.952]
+    f67v2: [0.022, 0.012, 0.501, 0.977]

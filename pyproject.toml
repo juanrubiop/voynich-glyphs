@@ -1,0 +1,100 @@
+[project]
+name = "voynich-glyphs"
+version = "0.1.0"
+description = "Reproducible stroke- and glyph-level dataset for Beinecke MS 408 (Voynich manuscript)."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = [
+    "imagecodecs==2026.11.11",
+    "numpy==2.5.5",
+    "openai==3.66.0",
+    "opencv-python-headless==5.1.0.95",
+    "pillow==13.0.0",
+    "pyarrow==26.0.1",
+    "pyyaml==6.0.4",
+    "requests==2.34.2",
+    "scikit-image==0.26.0",
+    "scipy==1.18.1",
+    "tifffile==2026.11.26",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pre-commit==4.7.0",
+    "detect-secrets==1.5.0",
+    "pytest==9.2.0",
+]
+# CUDA build of PyTorch, matched to the workstation driver (CUDA 13.2).
+gpu = [
+    "torch==2.15.0",
+    "torchvision==0.29.2",
+]
+
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/voynich_glyphs"]
+
+[tool.uv]
+# Lockfile: uv.lock (uv lock; uv sync --extra dev --extra gpu).
+required-environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+[[tool.uv.index]]
+name = "pytorch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu132" }
+torchvision = { index = "pytorch-cu132" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+# Repository hygiene guard (scripts/check_hygiene.py), run by pre-commit and CI.
+[tool.voynich-hygiene]
+# Paths that must never be committed (fnmatch patterns on repo-relative paths).
+forbidden_paths = [
+    "CLAUDE.md",
+    "SPEC.md",
+    ".claude/*",
+    "scratch/*",
+    "data/*",
+    "tools/*",
+    "qa/*",
+    ".env",
+    ".env.*",
+]
+# Exceptions to forbidden_paths.
+allowed_paths = [
+    "qa/notes/*",
+    ".env.example",
+]
+# File types that indicate images, archives, transcriptions or layer outputs.
+forbidden_extensions = [
+    ".tif", ".tiff", ".jp2", ".jpg", ".jpeg", ".png", ".gif", ".bmp", ".webp", ".sid",
+    ".zip", ".tar", ".gz", ".7z", ".rar",
+    ".parquet", ".zarr", ".npy", ".npz", ".pkl", ".pickle", ".h5", ".hdf5",
+    ".pem", ".key", ".p12", ".pfx",
+]
+# E-mail addresses are allowed only for these domains (or exact addresses).
+allowed_email_domains = [
+    "users.noreply.github.com",
+    "example.com",
+    "example.org",
+]
+allowed_emails = [
+    "noreply@anthropic.com",
+    "noreply@openai.com",
+]
+# Placeholder user names allowed after /home/ or /Users/ in paths.
+allowed_home_users = ["user", "username", "runner", "me"]
+# Commit author e-mail must match one of these suffixes (keeps personal
+# addresses out of published history).
+allowed_author_email_suffixes = ["@users.noreply.github.com"]
+# Lines containing this marker are skipped by the content checks.
+allow_marker = "hygiene: allow"

@@ -1,0 +1,9 @@
+# Reproduce the pipeline config hash on the December 12 L1–L11 tables.
+# These four historical strings identify the snapshot. Current release terms live in manuscript_v2.yaml.
+extends: manuscript_v2.yaml
+release:
+  licences:
+    code: "not chosen (MIT proposed in SPEC section 9); postponed"
+    data: "not chosen (CC BY 4.0 proposed); postponed"
+    transcription_labels: "not cleared; permission from R. Zandbergen (ZL, RF) and the status of GC open"
+    image_derived: "not cleared; Yale item-level rights and S2 terms not yet checked"

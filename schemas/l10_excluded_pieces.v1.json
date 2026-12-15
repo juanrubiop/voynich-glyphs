@@ -1,0 +1,97 @@
+{
+  "name": "l10_excluded_pieces",
+  "version": "1",
+  "description": "Reviewed drawing masks excluded from glyph extraction and retained for restoration.",
+  "columns": [
+    {
+      "name": "folio",
+      "type": "string",
+      "nullable": false,
+      "description": "S1 folio"
+    },
+    {
+      "name": "cand_id",
+      "type": "string",
+      "nullable": false,
+      "description": "Source L9 candidate"
+    },
+    {
+      "name": "word_id",
+      "type": "string",
+      "nullable": false,
+      "description": "Original proposed L2 recipient"
+    },
+    {
+      "name": "part_hash",
+      "type": "string",
+      "nullable": false,
+      "description": "SHA-256 fingerprint of original S1 part"
+    },
+    {
+      "name": "reason",
+      "type": "string",
+      "nullable": true,
+      "description": "Applied review reason or reason for keeping the proposal"
+    },
+    {
+      "name": "votes",
+      "type": "list<string>",
+      "nullable": false,
+      "description": "Individual L11 verdicts in repeat order, empty where unavailable"
+    },
+    {
+      "name": "region_x0",
+      "type": "int64",
+      "nullable": false,
+      "description": "S1 column of mask origin"
+    },
+    {
+      "name": "region_y0",
+      "type": "int64",
+      "nullable": false,
+      "description": "S1 row of mask origin"
+    },
+    {
+      "name": "region_w",
+      "type": "int64",
+      "nullable": false,
+      "description": "S1 mask width"
+    },
+    {
+      "name": "region_h",
+      "type": "int64",
+      "nullable": false,
+      "description": "S1 mask height"
+    },
+    {
+      "name": "n_px",
+      "type": "int64",
+      "nullable": false,
+      "description": "Original part area"
+    },
+    {
+      "name": "rle",
+      "type": "list<int64>",
+      "nullable": false,
+      "description": "Exact original part mask in column-major run lengths"
+    },
+    {
+      "name": "layer_version",
+      "type": "string",
+      "nullable": false,
+      "description": "L10 version"
+    },
+    {
+      "name": "config_hash",
+      "type": "string",
+      "nullable": false,
+      "description": "Pipeline config hash"
+    },
+    {
+      "name": "recover_config_hash",
+      "type": "string",
+      "nullable": false,
+      "description": "Hash of the effective recover config"
+    }
+  ]
+}

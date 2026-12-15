@@ -1,0 +1,21 @@
+# The archive inspection in qa/notes/l11-labels-2026-12-12.md identified writing in these masks.
+extends: recover_reviewed.yaml
+output_dir: l10_reviewed/restored
+attachment_review:
+  restore_drawings:
+    - folio: f3v
+      cand_id: 0202780d8aa02d67
+      word_id: 97cbfaae68430768
+      part_hash: f7c18067a645ee6bd85879235a6265058e99fd74469b4e0d81efb5289bcd2672  # pragma: allowlist secret (S1 mask SHA-256)
+    - folio: f35r
+      cand_id: 4666b253a4c6d564
+      word_id: f41fdd63d182efef
+      part_hash: 9f57c7908a9e059f8642993dabb0ec9b575ec3a0c16c20bd1f5c1070f92c4fc1  # pragma: allowlist secret (S1 mask SHA-256)
+    - folio: f70r2
+      cand_id: d22cd63e5e4333c9
+      word_id: f7322c6642de8c80
+      part_hash: c73c290f08f11c2f6021e31e021e9af1934ab62a256ca3d0602fe77c022e3971  # pragma: allowlist secret (S1 mask SHA-256)
+    - folio: f83r
+      cand_id: 917bcc62db5c20cf
+      word_id: c064020f452d28e9
+      part_hash: 4a05fffcd9c9d8d3c9bcd3026d1fea76ced09bed0c294913894cfa4fbeea1cac  # pragma: allowlist secret (S1 mask SHA-256)

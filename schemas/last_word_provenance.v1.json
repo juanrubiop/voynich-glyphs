@@ -1,0 +1,10 @@
+{
+  "name": "last_word_provenance",
+  "version": "1",
+  "description": "Columns appended to l5_units.v1 in each last-word stage. The combined unit table retains the reviewed L10 schema.",
+  "columns": [
+    {"name": "locus_id", "type": "string", "nullable": false, "description": "Original reader locus, including when a different physical frame shows the same folio."},
+    {"name": "hypothesis_source", "type": "string", "nullable": false, "description": "Algorithm or reviewed donor used to assign the S1 pixels."},
+    {"name": "cut_fingerprint", "type": "string", "nullable": false, "description": "SHA-256 of the visually reviewed ordered masks in absolute S1 geometry."}
+  ]
+}

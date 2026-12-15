@@ -1,0 +1,20 @@
+{
+  "name": "l1_s2_tiles",
+  "version": "2",
+  "description": "Assembled L1 s2 tiles. Geometry stays in the source S1 frame.",
+  "columns": [
+    {"name": "folio", "type": "string", "nullable": false, "description": "page"},
+    {"name": "x", "type": "float64", "nullable": false, "description": "tile centre x, S1 px"},
+    {"name": "y", "type": "float64", "nullable": false, "description": "tile centre y"},
+    {"name": "dx", "type": "float64", "nullable": false, "description": "shift to add after the homography, S1 px"},
+    {"name": "dy", "type": "float64", "nullable": false, "description": "same, y"},
+    {"name": "response", "type": "float64", "nullable": false, "description": "phase-correlation response"},
+    {"name": "used", "type": "bool", "nullable": false, "description": "kept for the spline"},
+    {"name": "layer_version", "type": "string", "nullable": false, "description": "L1 layer version"},
+    {"name": "config_hash", "type": "string", "nullable": false, "description": "hash of the config used"},
+    {"name": "box_source", "type": "string", "nullable": false, "description": "Configured source of the word boxes for this physical page."},
+    {"name": "transcription_folio", "type": "string", "nullable": false, "description": "Folio key in the transcription tables."},
+    {"name": "s1_image_id", "type": "string", "nullable": false, "description": "S1 reference photograph for this physical page."},
+    {"name": "source_config_hash", "type": "string", "nullable": false, "description": "Config hash carried by this row in the pinned source table."}
+  ]
+}

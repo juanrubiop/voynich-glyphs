@@ -1,0 +1,70 @@
+# Pages with circular inscriptions, radial text or measured short arcs in the L2 tables.
+# Other pages use the manuscript L4 band, L5 axis and scan-frame shape settings.
+diagram_text:
+  folios: [f57v, f67r1, f67r2, f67v1, f67v2, f68r1, f68r2, f68r3, f68v1, f68v2, f68v3,
+           f69r, f69v, f70r1, f70r2, f70v1, f70v2, f71r, f71v, f72r1, f72r2, f72r3,
+           f72v1, f72v2, f72v3, f73r, f73v, f85r2, f86v4, fRos]
+  circular_band: true
+  reading_frame_model: true
+  axis:
+    min_ring_words: 5              # includes the five-word Cc locus on f68r1
+    tangent_label_types: [Lz]      # zodiac labels around a fitted ring, facing clockwise
+    arc_loci:
+      types: [Pb]                  # short ordered loci sharing a diagram centre
+      min_chords: 4
+      min_direction_ratio: 0.3     # lower/upper singular value of the chord direction matrix
+      min_tangent_cosine: 0.85     # ordered chord vs tangent at its midpoint
+      min_support_fraction: 0.8    # fraction of chords consistent with one centre and sense
+    horizontal_labels:
+      types: [Ls]                  # star-label fields with predominantly wide registered boxes
+      min_words: 6
+      min_box_aspect: 1.5
+      min_wide_fraction: 0.75
+    inward_labels:
+      fRos:
+      - ring_locus: 47
+        label_loci: [48, 55]
+      - ring_locus: 20
+        label_loci: [21, 30]
+      - ring_locus: 122
+        label_loci: [123, 130]
+      - ring_locus: 62
+        label_loci: [63, 69]
+      - ring_locus: 62
+        label_loci: [75, 86]
+    upright_blocks:
+      fRos:
+      - loci: [32, 32]
+        rotate_clockwise_deg: 215
+      - loci: [33, 33]
+        rotate_clockwise_deg: 215
+      - loci: [37, 37]
+        rotate_clockwise_deg: 180
+      - loci: [38, 38]
+        rotate_clockwise_deg: 90
+      - loci: [39, 40]
+        rotate_clockwise_deg: 205
+      - loci: [44, 46]
+        rotate_clockwise_deg: 180
+      - loci: [88, 91]
+        rotate_clockwise_deg: 90
+      - loci: [92, 93]
+        rotate_clockwise_deg: 180
+      - loci: [131, 132]
+        rotate_clockwise_deg: 90
+      - loci: [134, 134]
+        rotate_clockwise_deg: 180
+      - loci: [136, 136]
+        rotate_clockwise_deg: 180
+      - loci: [137, 138]
+        rotate_clockwise_deg: 114
+      - loci: [139, 141]
+        rotate_clockwise_deg: 99
+      - loci: [142, 145]
+        rotate_clockwise_deg: 151
+      - loci: [146, 160]
+        rotate_clockwise_deg: 114
+      - loci: [70, 74]
+        rotate_clockwise_deg: 90
+      - loci: [100, 106]
+        rotate_clockwise_deg: 90

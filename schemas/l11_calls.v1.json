@@ -1,0 +1,17 @@
+{
+  "name": "l11_calls",
+  "version": "1",
+  "description": "One Judge call per batch and repeat; the cache key identifies the prompt, image, model, parameters and schema.",
+  "columns": [
+    {"name": "kind", "type": "string", "nullable": false, "description": "units or attachments"},
+    {"name": "call_key", "type": "string", "nullable": false, "description": "Judge cache key"},
+    {"name": "repeat", "type": "int64", "nullable": false, "description": "Zero-based repeat within the batch"},
+    {"name": "n_queries", "type": "int64", "nullable": false, "description": "Number of queries on the panel"},
+    {"name": "model", "type": "string", "nullable": false, "description": "Answering backend and model"},
+    {"name": "error", "type": "string", "nullable": true, "description": "Judge error, null for a completed call"},
+    {"name": "layer_version", "type": "string", "nullable": false, "description": "L11 layer version"},
+    {"name": "config_hash", "type": "string", "nullable": false, "description": "Pipeline config hash"},
+    {"name": "labels_config_hash", "type": "string", "nullable": false, "description": "Hash of the parsed L11 config"},
+    {"name": "recover_config_hash", "type": "string", "nullable": false, "description": "Recover config hash recorded by the input L10 build"}
+  ]
+}

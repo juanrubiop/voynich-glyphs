@@ -1,0 +1,78 @@
+# Refit cuts on the saved v3 word partitions. Build with scripts/build_cut_quality.sh.
+extends: manuscript_v3.yaml
+
+paths:
+  processed: data/processed/manuscript_v3_quality
+  interim: data/processed/manuscript_v3_quality/interim
+  registration: data/processed/manuscript_v3_quality/l1
+  words: data/processed/manuscript_v3_quality/l2
+  ink: data/processed/manuscript_v3_quality/l3
+  strokes: data/processed/manuscript_v3_quality/l4
+  glyphs: data/processed/manuscript_v3_quality/l5
+  agreement: data/processed/manuscript_v3_quality/l6
+  qa: data/processed/manuscript_v3_quality/qa
+  release: data/processed/manuscript_v3_quality/release
+
+build:
+  labels: {backend: codex_exec, max_workers: 2}
+
+cut_quality:
+  source_config: configs/manuscript_v3.yaml
+  input_hash: daba06a840008e11  # pragma: allowlist secret
+  source_sha256:
+    comparison_l10/missing_words.csv: 384ace73c2cbb8e187f703a5a6b498d2b274924c40697e461262b4bf9e024719  # pragma: allowlist secret
+    l1/boxes.parquet: 91b18b9fc75239d8f14303d375f303ba246efcaab364103a4521ba71d7240243  # pragma: allowlist secret
+    l10/agreement.parquet: 85486cb3b25acfbcf1312cb097730a85b17cd8eb04e98b1a72207b9a514a9045  # pragma: allowlist secret
+    l10/attachments.parquet: 7ff7ae2a8053b332d30d0a0235695efe1f0298bf41bda1bb7814fbee195fb56d  # pragma: allowlist secret
+    l10/free_units.parquet: 54b98536aee89051ffa0bb10e87edc89c670fd6307c97e8cb21946f92a1900e3  # pragma: allowlist secret
+    l10/positions.parquet: cd310bdf3a8eb8acb8f54c88fb43a9408b974ada5c024c3f7f1afbb381a7efe7  # pragma: allowlist secret
+    l10/run.json: 1c69a260153f13161de86fa9d51a2a31ce7305a079b21620f1d02a81f986249e  # pragma: allowlist secret
+    l10/units.parquet: 1a10380a7a3a156916a1c17721cc48005d285f56d1fedddd155a4b18b8b48bf8  # pragma: allowlist secret
+    l10/words.parquet: 12a39bcee776a9e3010b2c6e1c77bf8214499be48f14a6852ea6b84bd7f880cc  # pragma: allowlist secret
+    l10_reviewed/agreement.parquet: 7f1ff38f3679251a2a478240799c16ed1aa0ea84169b1b68d925e30419f8840b  # pragma: allowlist secret
+    l10_reviewed/attachment_routes.parquet: ceae72c002f122d0f63540f74fb9154dfd462a3a3a7910b7b81397f815a2c554  # pragma: allowlist secret
+    l10_reviewed/attachments.parquet: 3f45fe57dedfcb6afb99dc7fb99a415c1d599477ea86d118d76b798ecd969d0b  # pragma: allowlist secret
+    l10_reviewed/excluded_pieces.parquet: 6be3e31c987decf889311975b1ed1ec3f5c6cfe9e6117d8994bc8278383fd49b  # pragma: allowlist secret
+    l10_reviewed/free_units.parquet: 2132c50dbe13d681e8bd5b35086e08f6b52281919e54cce5ac72e67dbd019984  # pragma: allowlist secret
+    l10_reviewed/positions.parquet: ae8b4ac7091fea84688402b99e7942c5d02c83d36796d2b3b23c4272accfd0c2  # pragma: allowlist secret
+    l10_reviewed/run.json: aad906f5ec7b61144bbef1191fb573277d46aebda9524ba563e24561bdd62ed6  # pragma: allowlist secret
+    l10_reviewed/units.parquet: 311687f9f3986ccf5f768d8297f76e0b95dbdb55c9a5196876cc7287c0ea314c  # pragma: allowlist secret
+    l10_reviewed/words.parquet: 11c4f4b86e07f67f9b83308e9772301597ab5f317910ab73ed55f01b2c9f2808  # pragma: allowlist secret
+    l11_reviewed/qa/reference.png: f7c29307ab1fc888fc0f8d86aae8d1fb5a6fff504cfce6414a4b0cd48062a0df  # pragma: allowlist secret
+    l11_reviewed/run.json: abd0513324cccb9b3de2e9c09de6b09135a8f91361dd0df2d78a55ef51cebc3d  # pragma: allowlist secret
+    l11_reviewed/suggestions.parquet: 829a3cb01c4d96a71afc3dc35373f837477c7ada6e7f3fee0aaec33ce8a03151  # pragma: allowlist secret
+    l2/words.parquet: 087e61593727c8792832f4654ebd1fe0463bfbd785f97fce7e6a435b10b9d144  # pragma: allowlist secret
+    l4/edges.parquet: 9f89f02faa5f2134b3beeac2fc36d97fc812aea2d023461c8542ad449a9e57a0  # pragma: allowlist secret
+    l5/run.json: e3e0b8c02ae550b3fe85abe817925c470f25286ae9995bbf4add12768d7b232f  # pragma: allowlist secret
+    l5/units.parquet: cca3b22efc8fbaae88822c356d736d3487c8b7b4890e956297670f2043e871f7  # pragma: allowlist secret
+    l5/words.parquet: e232874505c7f4ca5a052f8fabddef43a9299add28f538128e5439f55ae3857d  # pragma: allowlist secret
+    l6/positions.parquet: 1fbfc9660863cc138ea5bb4d70e51dd77ef036bc6bd73366379e9b73c31e2760  # pragma: allowlist secret
+    l6/words.parquet: 695252f89f00986f4fe6063fa78cdb0bdfb19a71ba8e663a2e25bbce53aac019  # pragma: allowlist secret
+  rings:
+    folios: [f70r2, f72v3, f72v2, f73r, fRos]
+    rim_labels: [A1]
+    min_counter_px: 6
+    max_counter_aspect: 3.0
+    pen_depth_quantile: 0.8
+    rim_pen_widths: 1.35
+    max_shift_widths: 1.0
+    boundary_shift_weight: 1.5
+    rim_weight: 8.0
+    min_rim_iou_gain: 0.12
+    min_rim_iou: 0.5
+
+recover:
+  free_segmentation:
+    sections: [S, B, H, T, P]
+    min_span: 1.40
+    min_piece_span: 0.39
+    min_piece_area: 0.12
+    smooth_px: 2.0
+    valley_ratio: 0.53
+    fragment_area: 0.10
+    fragment_span: 0.64
+    host_area: 0.25
+    min_inline_overlap: 0.42
+    max_gap: 0.17
+    min_lead: 0.09
+    min_ink_above: 0.25

@@ -1,0 +1,77 @@
+# Assemble existing registrations and rebuild the downstream layers in their native S1 frames.
+extends: manuscript.yaml
+include: [manuscript_v2_segmentation.yaml]
+
+project:
+  layer_versions:
+    l1: "0.5.0"
+
+paths:
+  processed: data/processed/manuscript_v2
+  interim: data/processed/manuscript_v2/interim
+  registration: data/processed/manuscript_v2/l1
+  words: data/processed/manuscript_v2/l2
+  ink: data/processed/manuscript_v2/l3
+  strokes: data/processed/manuscript_v2/l4
+  glyphs: data/processed/manuscript_v2/l5
+  agreement: data/processed/manuscript_v2/l6
+  release: data/processed/manuscript_v2/release
+  qa: qa/manuscript_v2
+
+build:
+  min_available_gib: 22
+  memory_poll_seconds: 30
+
+strokes:
+  workers: 4
+  start_method: spawn
+
+# Scan assignments verified against the model placement overlays.
+page_overrides:
+  f86v4: {s1_image_id: "1006229", s1_label: "85r (part) 86v (part) (part of 85-86 foldout)"}
+  f90v2: {s1_image_id: "1006236", s1_label: "90r"}
+  canvas_1006250: {transcription_folio: f101v}
+
+registration:
+  assembly:
+    default_source: fitted
+    s2_source: fitted
+    page_sources:
+      f9r: writing_refit
+      f71v: writing_refit
+      f76v: vision_model
+      fRos: vision_model
+      f116v: vision_model
+      f86v4: vision_model
+      f89r2: vision_model
+      f90v2: vision_model
+      f101v: vision_model
+      canvas_1006250: vision_model_left
+    sources:
+      fitted:
+        config: configs/manuscript.yaml
+        sha256:
+          box_pages: 1b0744202bf8cb549b2383440cf35123395450ff76034758396b03fbb13beb7a  # pragma: allowlist secret
+          box_lines: 7a81610948db7e1515b7cefb29a6f72d9d6c41f4bbdeb625a9b311eb0ead7306  # pragma: allowlist secret
+          boxes: a89365bef055650446e1fb6b55c253b93cf67e6425882c2cf7c169364f100670  # pragma: allowlist secret
+          s2_pages: 94728d20b5c78afc4d94da5fdf50062a58fb13ee2927e8e95ab54b6fff30e238  # pragma: allowlist secret
+          s2_images: f1bb8daadebed04ce5f94a1ab34f9a925812f42a174e7140dc601cdab8965b5c  # pragma: allowlist secret
+          s2_tiles: c94d4880c1f195e03402e3c09656b95d09de0be141edf3101ce9eae9a3950c64  # pragma: allowlist secret
+      writing_refit:
+        config: configs/manuscript_refit.yaml
+        sha256:
+          box_pages: 106c88563c585554d10c63db9f98ac36561de3d77415a5c5a3a40c5c06b6e0c8  # pragma: allowlist secret
+          box_lines: 1a640d025a344a6a0d86f9cc27b5939390beabc80e9d352d9938731c65c503b5  # pragma: allowlist secret
+          boxes: 14c1edeab957cd62c8a2568c805784ebc5a94fa625026315e4c3eef6d8be0dd8  # pragma: allowlist secret
+      vision_model:
+        config: configs/manuscript_modelboxes.yaml
+        sha256:
+          box_pages: eae997baeae79b32472d66ea27cad76c4db0617bc5b4cce5351f914f566ba385  # pragma: allowlist secret
+          box_lines: be672110bb076f13959b0110791e62c4e395f3635826bd5816906cfae3f5593b  # pragma: allowlist secret
+          boxes: eb230624447098fc8f528d80c09ec0ba5af783499277bad1ee1fe09460937037  # pragma: allowlist secret
+      vision_model_left:
+        config: configs/manuscript_modelboxes_f101v_left.yaml
+        sha256:
+          box_pages: 04b79ced1d574bcec06d8cc5852265f4c1a51fc32ed721cf69efed09eb387b94  # pragma: allowlist secret
+          box_lines: ce052c6616957679c7f0c566957a4f0ae7683d7cdd4281d647dad7e348ce6fce  # pragma: allowlist secret
+          boxes: 4c0f38ee998f1d2c0d3cf459497d4debe9566cdf91a60bdf6028b6ce0ef3bd98  # pragma: allowlist secret

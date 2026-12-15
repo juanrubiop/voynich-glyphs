@@ -1,0 +1,20 @@
+{
+  "name": "l4_nodes",
+  "version": "1",
+  "description": "L4 graph nodes: skeleton ends, junctions, isolated pixels and loop anchors.",
+  "columns": [
+    {"name": "word_id", "type": "string", "nullable": false, "description": "L2 word id"},
+    {"name": "folio", "type": "string", "nullable": false, "description": "page"},
+    {"name": "source", "type": "string", "nullable": false, "description": "S1 or an S2 source (as in l3_maps)"},
+    {"name": "threshold", "type": "float64", "nullable": false, "description": "L3 mask threshold the graph was built from"},
+    {"name": "pruned", "type": "bool", "nullable": false, "description": "False: raw skeleton graph; True: spurs and small pieces removed (parameters in strokes.prune)"},
+    {"name": "node_id", "type": "string", "nullable": false, "description": "deterministic id"},
+    {"name": "x", "type": "float64", "nullable": false, "description": "S1 px (pixel-centre mean of the node's pixels)"},
+    {"name": "y", "type": "float64", "nullable": false, "description": "S1 px"},
+    {"name": "kind", "type": "string", "nullable": false, "description": "end, junction, isolated or loop"},
+    {"name": "degree", "type": "int64", "nullable": false, "description": "incident edge ends"},
+    {"name": "n_pixels", "type": "int64", "nullable": false, "description": "skeleton pixels in the node"},
+    {"name": "layer_version", "type": "string", "nullable": false, "description": "L4 layer version"},
+    {"name": "config_hash", "type": "string", "nullable": false, "description": "hash of the config used"}
+  ]
+}

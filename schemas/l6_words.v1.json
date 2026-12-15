@@ -1,0 +1,18 @@
+{
+  "name": "l6_words",
+  "version": "1",
+  "description": "L6 per word and method pair: counts; method_b 'all' rows count positions where every reader agrees in geometry and family.",
+  "columns": [
+    {"name": "word_id", "type": "string", "nullable": false, "description": "L2 word id"},
+    {"name": "folio", "type": "string", "nullable": false, "description": "page"},
+    {"name": "method_a", "type": "string", "nullable": false, "description": "reader"},
+    {"name": "method_b", "type": "string", "nullable": false, "description": "other reader, baseline or all"},
+    {"name": "n_a", "type": "int64", "nullable": false, "description": "units of A"},
+    {"name": "n_b", "type": "int64", "nullable": true, "description": "units of B"},
+    {"name": "n_geometry_agree", "type": "int64", "nullable": true, "description": "A units with a coinciding B unit"},
+    {"name": "n_same_family", "type": "int64", "nullable": true, "description": "of those, same STA family (for 'all': positions where all readers agree)"},
+    {"name": "n_same_member", "type": "int64", "nullable": true, "description": "same member"},
+    {"name": "layer_version", "type": "string", "nullable": false, "description": "L6 layer version"},
+    {"name": "config_hash", "type": "string", "nullable": false, "description": "hash of the config used"}
+  ]
+}

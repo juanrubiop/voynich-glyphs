@@ -1,0 +1,41 @@
+# Second build for the pages whose box fit failed in the whole-manuscript build (registration.boxes.
+# exclude_pages in manuscript.yaml): their boxes are fitted on the writing L9 found there (the main build's L9
+# table, pinned by SHA-256), so drawings cannot pull the fit. The pinned generation is kept locally at
+# data/processed/manuscript_refit/inputs/<sha256>/candidates.parquet. Every other setting is the manuscript build's.
+# L0 and the transcriptions are the main build's (identical inputs); L1 onwards go to their own folders.
+#
+#   for l in registration words ink strokes glyphs qa; do
+#     python -m voynich_glyphs.$l --config configs/manuscript_refit.yaml; done
+#
+# Pages are added as L9 judges them; each refitted page is checked on its L1 overlay before its glyphs are
+# used (some of these pages may sit on the wrong canvas: a refit there would place this folio's boxes on
+# another folio's text). Notes: qa/notes/l1-refit-*.md.
+
+extends: manuscript.yaml
+
+pilot:
+  - {folio: f9r, s1_label: "9r", s1_image_id: "1006092", s2: false}
+  - {folio: f71v, s1_label: "71v and 72r", s1_image_id: "1006203", s2: false}
+
+paths:
+  registration: data/processed/manuscript_refit/l1
+  words: data/processed/manuscript_refit/l2
+  ink: data/processed/manuscript_refit/l3
+  strokes: data/processed/manuscript_refit/l4
+  glyphs: data/processed/manuscript_refit/l5
+  agreement: data/processed/manuscript_refit/l6
+  release: data/release/manuscript_refit
+  qa: qa/manuscript_refit
+  processed: data/processed/manuscript_refit
+
+registration:
+  boxes:
+    exclude_pages: null
+    drop_origin_boxes: true           # boxes at exactly (0, 0) have no coordinates in the source (f76v)
+    writing_mask:
+      candidates: data/processed/manuscript/l9/candidates.parquet
+      sha256: b4c4f23aa2a5244b4de46bbacf443990ba3c4166e3b54e95cba903c224987a59  # pragma: allowlist secret (file checksum)
+      pages: [f9r, f71v]
+      verdicts: [writing]
+      origins: [uncovered, pointed]
+      dilate_px: 4                    # S1 px around the writing pieces (their outline was drawn 3 px out)

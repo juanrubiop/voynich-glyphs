@@ -1,0 +1,31 @@
+{
+  "name": "l4_edges",
+  "version": "1",
+  "description": "L4 graph edges: skeleton pixel paths between nodes with geometry and persistence.",
+  "columns": [
+    {"name": "word_id", "type": "string", "nullable": false, "description": "L2 word id"},
+    {"name": "folio", "type": "string", "nullable": false, "description": "page"},
+    {"name": "source", "type": "string", "nullable": false, "description": "S1 or an S2 source (as in l3_maps)"},
+    {"name": "threshold", "type": "float64", "nullable": false, "description": "L3 mask threshold the graph was built from"},
+    {"name": "pruned", "type": "bool", "nullable": false, "description": "False: raw skeleton graph; True: spurs and small pieces removed (parameters in strokes.prune)"},
+    {"name": "edge_id", "type": "string", "nullable": false, "description": "deterministic id"},
+    {"name": "node_a", "type": "string", "nullable": false, "description": "node at the start of the path"},
+    {"name": "node_b", "type": "string", "nullable": false, "description": "node at the end"},
+    {"name": "path_x", "type": "list<float64>", "nullable": false, "description": "skeleton pixel centres, x, S1 px"},
+    {"name": "path_y", "type": "list<float64>", "nullable": false, "description": "same, y"},
+    {"name": "center_x", "type": "list<float64>", "nullable": false, "description": "smoothed sub-pixel centreline, x"},
+    {"name": "center_y", "type": "list<float64>", "nullable": false, "description": "same, y"},
+    {"name": "width", "type": "list<float64>", "nullable": false, "description": "stroke width along the path, px (2 d - 1, d exact distance to background)"},
+    {"name": "intensity", "type": "list<float64>", "nullable": false, "description": "L3 ink score along the path"},
+    {"name": "length", "type": "float64", "nullable": false, "description": "centreline length, px"},
+    {"name": "mean_curvature", "type": "float64", "nullable": false, "description": "length-weighted mean |curvature|, rad/px"},
+    {"name": "max_curvature", "type": "float64", "nullable": false, "description": "max |curvature|, rad/px"},
+    {"name": "direction", "type": "float64", "nullable": false, "description": "mean axial direction, rad in [0, pi)"},
+    {"name": "direction_var", "type": "float64", "nullable": false, "description": "circular variance of the axial direction"},
+    {"name": "persist_lo", "type": "float64", "nullable": true, "description": "lowest sweep threshold of the contiguous survival run around the graph threshold (null: not surviving there)"},
+    {"name": "persist_hi", "type": "float64", "nullable": true, "description": "highest sweep threshold of that run"},
+    {"name": "persist_n", "type": "int64", "nullable": false, "description": "number of sweep thresholds at which the edge survives"},
+    {"name": "layer_version", "type": "string", "nullable": false, "description": "L4 layer version"},
+    {"name": "config_hash", "type": "string", "nullable": false, "description": "hash of the config used"}
+  ]
+}

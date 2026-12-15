@@ -1,0 +1,9 @@
+# Inputs for restoring the December 11 writing-mask table from the original call cache.
+# Keep these recovery details outside the historical refit config hash.
+revision: 131360c850c1a8c2a3a32d9ec624eed5817a7f7d  # pragma: allowlist secret
+# The cached answers the original run read (one call key per line, from the run's calls table where the answer
+# was found in the cache). Only these are copied into the replay, so later answers cannot change it. The list is
+# data (2.4 MB): it ships in the answers bundle (configs/answers_bundle.yaml).
+answers:
+  path: data/interim/refit_replay_answers.txt
+  sha256: 62ff952c3713ff8a1a44d76bfcda6c43f11d6ecb872e76fdec3e563cbc60d079  # pragma: allowlist secret

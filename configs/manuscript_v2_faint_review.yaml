@@ -1,0 +1,40 @@
+# Post-extraction S1 review. Each digest identifies an exact ordered partition in a physical box.
+# Changed cuts are eligible again. The full gallery and audit are retained with the side build.
+faint:
+  review_rejections:
+    # Automatic gallery item 1
+    - fingerprint: a81452171c30f799532a6c13661b957bcd82ba9a684cf21dddb8a56f62db0cda  # pragma: allowlist secret
+      reason: "Separate strips from the row above and a long crossing horizontal stroke are split among the five masks."
+    # Automatic gallery item 4
+    - fingerprint: 5ab1416a86d1a237692d11bc7773d6b21e173924372be23c5b05624ec04d8e92  # pragma: allowlist secret
+      reason: "Two flat-ended rectangular patches on mottled parchment do not outline two identifiable pen forms."
+    # Automatic gallery item 7
+    - fingerprint: 6bc2a8f1f53b4d2b81d8e3ee36c4549bb8cde74710fd99d903a7859f5a50e117  # pragma: allowlist secret
+      reason: "The cuts collect the end of one word, the start of another, and a tall stroke rising from the lower row."
+    # Automatic gallery item 21
+    - fingerprint: 11303d864d180d42fb41380390b3682b2cca2944ae31aecbc19e44e3cf9ac119  # pragma: allowlist secret
+      reason: "The assignment takes horizontal bands from both text rows, clipping the bodies in the lower row."
+    # Automatic gallery item 25
+    - fingerprint: 807a56a4f3a3e0da5f9d7b72e78e7925dd42ba64223617310dc330957f73159d  # pragma: allowlist secret
+      reason: "The two forms belong to different neighboring words. One closes the group on the left; the other starts the group on the right."
+    # Automatic gallery item 34
+    - fingerprint: a4e29c880acc5ca592bcc4a92644630428d6491dbd92f1cf0866c375b5c8293f  # pragma: allowlist secret
+      reason: "The first cut joins the base of a tall stem to the next curved ending. The second takes only the foot of the following word."
+    # Automatic gallery item 46
+    - fingerprint: 76e051a923f1db581b56c5f1ab897d463b89f3e792737b9ebfedf79d78b678c6  # pragma: allowlist secret
+      reason: "The rectangle straddles two baselines. Both the top row and the row beneath are cropped into horizontal strips."
+    # Automatic gallery item 61
+    - fingerprint: 5d6eb04cf047d8f0b09d776f4318015c1034d26a42cbab63cecc477edfd5dda5  # pragma: allowlist secret
+      reason: "One cut joins ink from two rows, including the lower gallows. A further cut spans detached pieces on opposite rows."
+    # Automatic gallery item 63
+    - fingerprint: e1e3b68311fc3ef229e65456a7aeca2860b1ea4fec1062bd57c5f9f48a8d007e  # pragma: allowlist secret
+      reason: "The two positions divide one oval, leaving the adjacent upright without any assigned pixels."
+    # Automatic gallery item 74
+    - fingerprint: f16bb54abf4ea512b481f6187c712d73a26eaad5e2a56094fb3961cd8801cbf6  # pragma: allowlist secret
+      reason: "Two cuts divide opposite legs of a single gallows; one takes additional low signs and the other is just the vertical."
+    # Automatic gallery item 83
+    - fingerprint: 72f2e6c4459d0133882fa36dce069d847151a60e84dd9e2236173650d34c6f21  # pragma: allowlist secret
+      reason: "One cut takes most of both signs and the other is only a lateral spur."
+    # Automatic gallery item 87
+    - fingerprint: bb84ada131dddc2e0daf267383a6ccdfabc195a2dae4b3a64bb76b6c178b8092  # pragma: allowlist secret
+      reason: "The first form is clipped and the last curve is split, leaving one position as an isolated small patch on that curve."

@@ -1,0 +1,24 @@
+{
+  "name": "l1_s2_pages",
+  "version": "1",
+  "description": "S2 registration, one row per S2 page: reference band to S1 (homography and residual spline).",
+  "columns": [
+    {"name": "folio", "type": "string", "nullable": false, "description": "page"},
+    {"name": "reference_key", "type": "string", "nullable": false, "description": "L0 key of the reference raw band"},
+    {"name": "ref_width", "type": "int64", "nullable": false, "description": "reference width"},
+    {"name": "ref_height", "type": "int64", "nullable": false, "description": "reference height"},
+    {"name": "homography", "type": "list<float64>", "nullable": false, "description": "3x3 row-major, reference px -> S1 px"},
+    {"name": "sift_matches", "type": "int64", "nullable": false, "description": "ratio-test matches"},
+    {"name": "sift_inliers", "type": "int64", "nullable": false, "description": "homography inliers"},
+    {"name": "tps_smoothing", "type": "float64", "nullable": false, "description": "thin-plate spline smoothing of the residual field (control points in l1_s2_tiles)"},
+    {"name": "n_tiles", "type": "int64", "nullable": false, "description": "tiles measured"},
+    {"name": "n_tiles_used", "type": "int64", "nullable": false, "description": "tiles kept for the spline"},
+    {"name": "residual_raw_median_px", "type": "float64", "nullable": true, "description": "median tile shift after the homography, S1 px"},
+    {"name": "field_cv_median_px", "type": "float64", "nullable": true, "description": "cross-validated spline prediction error, median, S1 px (proxy)"},
+    {"name": "field_cv_p90_px", "type": "float64", "nullable": true, "description": "same, 90th percentile"},
+    {"name": "n_images", "type": "int64", "nullable": false, "description": "S2 images registered on the page"},
+    {"name": "n_low_confidence", "type": "int64", "nullable": false, "description": "images flagged low confidence"},
+    {"name": "layer_version", "type": "string", "nullable": false, "description": "L1 layer version"},
+    {"name": "config_hash", "type": "string", "nullable": false, "description": "hash of the config used"}
+  ]
+}

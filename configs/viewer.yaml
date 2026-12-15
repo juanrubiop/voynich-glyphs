@@ -1,0 +1,19 @@
+# Demo viewer settings, kept out of configs/pilot.yaml so that the viewer does not change the pipeline's
+# config hash. Read by: python -m voynich_glyphs.viewer.demo --config configs/pilot.yaml --viewer configs/viewer.yaml
+viewer:
+  pages: [f26r, f75r, f17r]
+  file: glyph_layer_demo.html
+  reader_preference: [RF, ZL, GC, cc]  # units of the first method that segmented a word; cc (plain ink
+                                       # components, unlabelled) for words no reader could segment
+  scale: 0.5                 # display resolution relative to S1
+  grow_px: 2                 # unit masks (threshold 0.5) grown so faint stroke edges are kept
+  full_opacity_score: 0.6    # ink score at which a glyph pixel is fully opaque (soft edges below)
+  jpeg_quality: 85
+  tint_saturation: 0.75
+  tint_value: 0.8
+  unlabelled_rgb: [120, 120, 120]
+  # Writing found by the L9 coverage check (model-confirmed), drawn with the glyphs; omitted if the table is absent.
+  recovered:
+    table: data/processed/l9/candidates.parquet   # pilot coverage output
+    verdicts: [writing]
+    rgb: [220, 0, 190]         # its colour in the "By letter family" view

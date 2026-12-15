@@ -1,0 +1,48 @@
+# Additional word boxes in the existing v2 S1 frames. Keep the source hash independent
+# of the three output table digests subsequently pinned by manuscript_v2_fill.yaml.
+extends: manuscript_modelboxes.yaml
+include: [manuscript_pages.yaml, manuscript_fill_views.yaml, manuscript_fill_identity.yaml, model_fill_reviewed_conflicts.yaml]
+
+project:
+  layer_versions:
+    l1: "0.6.0"
+
+page_overrides:
+  f86v4: {s1_image_id: "1006229", s1_label: "85r (part) 86v (part) (part of 85-86 foldout)"}
+  f90v2: {s1_image_id: "1006236", s1_label: "90r"}
+  canvas_1006250: {transcription_folio: f101v}
+
+paths:
+  processed: data/processed/manuscript_v2_fill/model_fill
+  registration: data/processed/manuscript_v2_fill/model_fill/l1
+  qa: data/processed/manuscript_v2_fill/model_fill/qa
+
+model_boxes:
+  page_regions:
+    canvas_1006250: [0.14, 0.023, 0.898, 0.796]
+  locus_regions:
+    canvas_1006250:
+      - {region: [0.24, 0.023, 0.888, 0.145], loci: [[1, 9]], hint: "Left half of the logical folio. Read upper plant labels 1 through 4 from left to right. The fourth meets a damaged fold. Omit partial labels. Loci 5 through 9 are on a separate scan."}
+      - {region: [0.245, 0.176, 0.88, 0.303], loci: [[10, 18]], hint: "Left half of the logical folio. Read second-row plant labels 10 through 13 left to right. The last label is truncated at the fold. Loci 14 through 18 are on a separate scan."}
+      - {region: [0.158, 0.560, 0.876, 0.651], loci: [[19, 21]], hint: "The first three lines start here at the left. End each before its first damaged token at the crease. All tokens beyond that tear are on another scan. Capture complete visible words only."}
+      - {region: [0.158, 0.629, 0.876, 0.708], loci: [[22, 24]], hint: "The middle three lines begin here. The first opens with a tall double gallows. Omit the truncated rightmost word and everything beyond the tear. The previous paragraph ends above these three."}
+      - {region: [0.16, 0.688, 0.872, 0.75], loci: [[25, 26]], hint: "First two lines of the last paragraph. Locate full words starting at each line's left edge; the right half beyond the damaged word is on another scan."}
+      - {region: [0.16, 0.723, 0.872, 0.787], loci: [[27, 28]], hint: "Last two lines. Line 27 starts at the left margin, and the short final line starts well to its right. Omit truncated crease words and all words on the other half of the foldout."}
+  judge:
+    paths:
+      cache: data/processed/manuscript_v2_fill/model_fill/cache
+    model:
+      max_workers: 2
+
+model_fill:
+  targets: data/processed/manuscript_v2_fill/diagnosis/source_targets.csv
+  baseline_boxes: data/processed/manuscript_v2_fill/diagnosis/relinked_boxes.parquet
+  baseline_words: data/processed/manuscript_v2/l2/words.parquet
+  sha256:
+    targets: d4fc7844e89a704ab3ecfb5504f79f72dde34507940a9163fa819b20f74344e7  # pragma: allowlist secret
+    baseline_boxes: b76911e4761232cc5869306ac5e0502559e45ec78029ddeae6fe66c23ad3581e  # pragma: allowlist secret
+    baseline_words: 41dcfe37e1af6ca318e5259d3580420760ad2ae1d490a20b15d764e73ba1c05b  # pragma: allowlist secret
+  max_existing_overlap: 0.45
+  min_ink_ratio: 1.05
+  context_heights: 3.0
+  max_search_dimension: 2200

@@ -1,0 +1,17 @@
+{
+  "name": "l11_references",
+  "version": "1",
+  "description": "Isolated L5 reference glyphs supported by L6 member and geometry agreement across all three readers.",
+  "columns": [
+    {"name": "folio", "type": "string", "nullable": false, "description": "S1 folio"},
+    {"name": "unit_id", "type": "string", "nullable": false, "description": "L5 or L10 unit ID"},
+    {"name": "word_id", "type": "string", "nullable": false, "description": "L5 word"},
+    {"name": "position", "type": "int64", "nullable": false, "description": "Position in the source word"},
+    {"name": "label", "type": "string", "nullable": false, "description": "Reference STA code"},
+    {"name": "eva", "type": "string", "nullable": true, "description": "Reference EVA reading"},
+    {"name": "layer_version", "type": "string", "nullable": false, "description": "L11 layer version"},
+    {"name": "config_hash", "type": "string", "nullable": false, "description": "Pipeline config hash"},
+    {"name": "labels_config_hash", "type": "string", "nullable": false, "description": "Hash of the parsed L11 config"},
+    {"name": "recover_config_hash", "type": "string", "nullable": false, "description": "Recover config hash recorded by the input L10 build"}
+  ]
+}

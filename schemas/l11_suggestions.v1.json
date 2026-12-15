@@ -1,0 +1,27 @@
+{
+  "name": "l11_suggestions",
+  "version": "1",
+  "description": "Model suggestions for L10 free units and blind L5 controls, never transcription labels for the free units.",
+  "columns": [
+    {"name": "folio", "type": "string", "nullable": false, "description": "S1 folio"},
+    {"name": "unit_id", "type": "string", "nullable": false, "description": "L5 or L10 unit ID"},
+    {"name": "origin", "type": "string", "nullable": false, "description": "free or planted"},
+    {"name": "cand_id", "type": "string", "nullable": true, "description": "L9 candidate for a free unit"},
+    {"name": "word_id", "type": "string", "nullable": true, "description": "Source L5 word for a held-out control"},
+    {"name": "expected_sta", "type": "string", "nullable": true, "description": "Transcription STA member for a held-out control"},
+    {"name": "suggested_sta", "type": "string", "nullable": true, "description": "Model-suggested full STA code"},
+    {"name": "suggested_family", "type": "string", "nullable": true, "description": "Suggested STA family"},
+    {"name": "suggested_member", "type": "string", "nullable": true, "description": "Suggested member within family"},
+    {"name": "suggested_eva", "type": "string", "nullable": true, "description": "EVA from the STA-to-EVA rules"},
+    {"name": "verdict", "type": "string", "nullable": false, "description": "Strict majority of scheduled repeats or no_majority/no_answer"},
+    {"name": "query_id", "type": "string", "nullable": false, "description": "Q number on the submitted panel, used as the key in cached answers"},
+    {"name": "votes", "type": "list<string>", "nullable": false, "description": "Valid vote strings in repeat order"},
+    {"name": "n_valid", "type": "int64", "nullable": false, "description": "Number of valid answers"},
+    {"name": "call_keys", "type": "list<string>", "nullable": false, "description": "Judge cache keys for this query in repeat order, including misses"},
+    {"name": "model", "type": "string", "nullable": false, "description": "Backend and model from Judge"},
+    {"name": "layer_version", "type": "string", "nullable": false, "description": "L11 layer version"},
+    {"name": "config_hash", "type": "string", "nullable": false, "description": "Pipeline config hash"},
+    {"name": "labels_config_hash", "type": "string", "nullable": false, "description": "Hash of the parsed L11 config"},
+    {"name": "recover_config_hash", "type": "string", "nullable": false, "description": "Recover config hash recorded by the input L10 build"}
+  ]
+}

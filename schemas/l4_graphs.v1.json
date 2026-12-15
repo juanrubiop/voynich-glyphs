@@ -1,0 +1,24 @@
+{
+  "name": "l4_graphs",
+  "version": "1",
+  "description": "L4 one row per stroke graph (word, source, threshold, pruned): summary counts. Graphs use the L3 mask within the word's L2 polygon grown by strokes.word_polygon_grow_px.",
+  "columns": [
+    {"name": "word_id", "type": "string", "nullable": false, "description": "L2 word id"},
+    {"name": "folio", "type": "string", "nullable": false, "description": "page"},
+    {"name": "source", "type": "string", "nullable": false, "description": "S1 or an S2 source (as in l3_maps)"},
+    {"name": "threshold", "type": "float64", "nullable": false, "description": "L3 mask threshold the graph was built from"},
+    {"name": "pruned", "type": "bool", "nullable": false, "description": "False: raw skeleton graph; True: spurs and small pieces removed (parameters in strokes.prune)"},
+    {"name": "x0", "type": "int64", "nullable": false, "description": "region left, S1 px"},
+    {"name": "y0", "type": "int64", "nullable": false, "description": "region top"},
+    {"name": "w", "type": "int64", "nullable": false, "description": "region width"},
+    {"name": "h", "type": "int64", "nullable": false, "description": "region height"},
+    {"name": "mask_px", "type": "int64", "nullable": false, "description": "mask pixels used"},
+    {"name": "skeleton_px", "type": "int64", "nullable": false, "description": "skeleton pixels"},
+    {"name": "n_nodes", "type": "int64", "nullable": false, "description": "nodes"},
+    {"name": "n_edges", "type": "int64", "nullable": false, "description": "edges"},
+    {"name": "n_strokes", "type": "int64", "nullable": false, "description": "primary stroke hypotheses"},
+    {"name": "n_alternatives", "type": "int64", "nullable": false, "description": "alternative stroke hypotheses"},
+    {"name": "layer_version", "type": "string", "nullable": false, "description": "L4 layer version"},
+    {"name": "config_hash", "type": "string", "nullable": false, "description": "hash of the config used"}
+  ]
+}
