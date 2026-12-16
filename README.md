@@ -3,7 +3,7 @@
 Where every glyph of the Voynich Manuscript (Beinecke MS 408) lies on the page, down to the ink pixels,
 and what each transliteration reads there.
 
-- **Demo:** https://jprubio.com
+- **Demo:** https://jprubio.com/?folio=f9v#voynich
 - **Dataset (DOI):** https://doi.org/10.5281/zenodo.25249089
 - **Dataset on Hugging Face:** https://huggingface.co/datasets/juanrubiop/voynich-glyphs
 
@@ -15,41 +15,209 @@ pixels on the 2014 Yale digitisation, together with the label that each of three
 and RF) gives it. Writing that no transliteration covers, such as marginalia, labels and folio numbers, is
 included with suggested labels.
 
-The data covers all 234 page entries on 209 scans, foldouts included. For 99.0–99.1% of transcribed words,
-depending on the transliteration, at least one glyph unit is found. Each of the remaining 1,123 words is
-listed with the reason it has none. These coverage figures measure completeness, not whether each glyph
-boundary or label is right.
+The data covers all 234 page entries on 209 scans, foldouts included. At least one glyph is found for
+99.0–99.1% of transcribed words, depending on the transliteration; see
+[How good is it](#how-good-is-it) for what that does and does not mean.
 
 No images are distributed. The scans are free to view and download from
 [Yale Digital Collections](https://collections.library.yale.edu/catalog/2002046), and every coordinate refers to
 the full-size scan of the page.
 
-## What the dataset contains
+## Using the dataset
 
-| File | Rows | Contents |
-|---|---:|---|
-| `glyphs.parquet` | 924,276 | Glyphs in transcribed words: pixel mask, bounding box, reading direction and the reader's label |
-| `free_glyphs.parquet` | 9,320 | Glyphs in writing that no transliteration covers (marginalia, labels, folio numbers) |
-| `free_glyph_labels.parquet` | 5,000 | Suggested labels and votes for the free glyphs, plus held-out checks with known answers |
-| `words.parquet` | 38,454 | Word boxes and outlines with the ZL, GC and RF readings aligned to each |
-| `word_status.parquet` | 191,972 | Whether each word was segmented, and why not |
-| `sources.parquet` | 1,187 | The source files: download URL, size, format and SHA-256 |
-| `gaps.csv` | 1,123 | Transcribed words without glyph units, each with its reason |
-
-Coordinates are pixels of the full-size scan, measured from the top-left corner. Masks are stored as
-run-length codes over each word's region. Labels use the STA transliteration alphabet, with EVA alongside
-for the suggested labels. The dataset card describes each column, how to decode the masks and how to join
-the tables.
-
-Loading a table:
+Download the dataset from Zenodo (one zip) or Hugging Face. Both have the same layout: the tables in `data/`,
+column descriptions in `schemas/`, and a checksum manifest. Each table can also be loaded straight from
+Hugging Face:
 
 ```python
 from datasets import load_dataset
 
-glyphs = load_dataset("juanrubiop/voynich-glyphs", "glyphs", split="train")
+glyphs = load_dataset("juanrubiop/voynich-glyphs", "glyphs", split="train").to_pandas()
 ```
 
-The Parquet files can also be read directly with pandas or pyarrow after downloading the Zenodo archive.
+The recipes below use pandas, numpy, requests and Pillow, and run from the unpacked dataset folder.
+
+### Start here
+
+**Every glyph with its letter.** Use `data/glyphs.parquet` and keep the rows of one transliteration, for
+example `method == "RF"` (155,888 glyphs). The same ink appears up to five times, once for each way of
+cutting the word:
+
+| `method` | Rows | What it is |
+|---|---:|---|
+| `RF` | 155,888 | Cut to fit the RF reading; labelled |
+| `ZL` | 155,998 | Cut to fit the ZL reading; labelled |
+| `GC` | 155,756 | Cut to fit the GC reading; labelled |
+| `cc` | 214,630 | Connected ink components; no labels |
+| `cc_projection` | 241,964 | Components split at gaps along the line; no labels |
+| `retained_word_ink` | 40 | Word ink left outside every glyph after a later refit; no labels |
+
+The three readers can disagree about what a word says, so their cuts can differ. Pick one, or compare them.
+`cc` and `cc_projection` cut the ink without reading it, by connected components and by splitting those at
+gaps along the line. They have no labels.
+
+**Letters in EVA.** Labels are STA codes, a detailed glyph alphabet. For example, `A1` is EVA `o` and `K1` is
+EVA `ch`. `data/sta_to_eva.csv` gives the EVA for each code, with counts showing how common each code is.
+
+- EVA values written as `@NNN;` are IVTFF codes for rare glyphs that have no basic EVA letter.
+- A few rare STA codes have no EVA rule; their EVA is left empty.
+
+**Words and lines.** Join `data/words.parquet` on `word_id`. For each word it gives:
+
+- its box and outline;
+- its line (`line_id`, e.g. `f9v.1`) and its place in the line (`order_in_line`);
+- each transliteration's reading in EVA (`zl_words`, `gc_words`, `rf_words`);
+- the page's Currier language, hand and illustration type.
+
+Inside a word, `position` gives the order of the glyphs.
+
+**Seeing a glyph.** Every coordinate is a pixel of the full-size Yale scan of the page. Yale's IIIF image server
+can return any rectangle of a scan. `data/sources.parquet` gives the server address for each page, in the rows
+with `role == "iiif_info"`. See recipe 3.
+
+**Writing outside the transliterations.** Use `data/free_glyphs.parquet` with `method == "cc_projection"`
+(4,813 glyphs). Join it to `data/free_glyph_labels.parquet` (rows with `origin == "free"`) on `folio`,
+`cand_id` and `unit_id`. Of these glyphs, 2,950 have a suggested label. The labels come from a vision
+model and are suggestions, kept with their votes. `verdict` can also be `not_a_glyph`, `several_glyphs`,
+`unsure` or `no_majority`.
+
+**What is missing.** `data/gaps.csv` lists the 1,123 transcribed words that have no glyphs, each with the
+reason. The two CSV files (`gaps.csv`, `sta_to_eva.csv`) are plain files; read them with
+`pandas.read_csv`, from the download or with `huggingface_hub.hf_hub_download`.
+
+### One glyph
+
+This is the first glyph of folio 9v, EVA `f` in the word `fochor`, as stored in `data/glyphs.parquet` with
+method RF:
+
+| Column | Value | Meaning |
+|---|---|---|
+| `folio` | `f9v` | Page, named as in the transliterations; foldout panels add a number, e.g. `f67r1` |
+| `word_id` | `74b05af7d5c9ddb4` | The word; join it to `data/words.parquet` |
+| `method` | `RF` | Which transliteration's cut this is (see above) |
+| `position` | `0` | Order of the glyph in the word, counted from 0 |
+| `label`, `family`, `member` | `P2`, `P`, `2` | STA code, split into family (shape class) and member |
+| `x_min`, `y_min`, `x_max`, `y_max` | `581, 487, 673, 616` | Bounding box in scan pixels; `x_max` and `y_max` are one past the last pixel |
+| `region_x0`, `region_y0`, `region_w`, `region_h` | `569, 452, 210, 176` | The word's region, which the mask covers |
+| `rle` | `[2185, 4, 169, …]` | The glyph's ink pixels in that region, as run lengths (see recipe 4) |
+| `area` | `1363` | Number of ink pixels |
+| `axis_dx`, `axis_dy`, `reading_mode` | `0.9997, -0.0247`, `line` | Reading direction used to cut the word; rings and curved text use other modes |
+| `reader_word_index` | `0` | Which of the reader's words this glyph belongs to, when one box holds several |
+| `recovered_px` | `0` | Ink pixels added from writing that the first pass missed |
+
+The other columns (`edge_ids`, `threshold`, `cost`, `alt_cut_after`, hashes and versions) record how the cut
+was made. You only need them to rebuild or audit the pipeline. The columns of every table are described in
+`schemas/`.
+
+### Recipes
+
+**1. Every glyph once, with EVA.**
+
+```python
+import pandas as pd
+
+glyphs = pd.read_parquet("data/glyphs.parquet")
+rf = glyphs[glyphs.method == "RF"]                    # one labelled copy of each glyph
+
+eva = pd.read_csv("data/sta_to_eva.csv", keep_default_na=False).set_index("sta")["eva"]
+rf = rf.assign(eva=rf.label.map(eva))
+```
+
+**2. A page in reading order.**
+
+```python
+words = pd.read_parquet("data/words.parquet")
+words["line"] = words.line_id.str.rsplit(".", n=1).str[1].astype(int)
+
+page = (rf[rf.folio == "f9v"]
+        .merge(words[["word_id", "line", "order_in_line", "rf_words"]], on="word_id")
+        .sort_values(["line", "order_in_line", "position"]))
+```
+
+**3. The image of a glyph, from Yale.**
+
+```python
+sources = pd.read_parquet("data/sources.parquet")
+iiif = (sources[(sources.source_id == "S1") & (sources.role == "iiif_info")]
+        .set_index("folio")["url"].str.removesuffix("/info.json"))
+
+g = page.iloc[0]
+box = f"{g.x_min:.0f},{g.y_min:.0f},{g.x_max - g.x_min:.0f},{g.y_max - g.y_min:.0f}"
+url = f"{iiif[g.folio]}/{box}/full/0/default.jpg"      # open in a browser or download
+```
+
+**4. Only the glyph's ink.** The mask covers the word's region, so fetch that region and keep the masked
+pixels:
+
+```python
+import io
+
+import numpy as np
+import requests
+from PIL import Image
+
+def decode(rle, height, width):
+    flat = np.zeros(height * width, bool)
+    pos, ink = 0, False
+    for run in rle:
+        flat[pos:pos + run] = ink
+        pos += run
+        ink = not ink
+    return flat.reshape((height, width), order="F")
+
+region = f"{g.region_x0},{g.region_y0},{g.region_w},{g.region_h}"
+scan = Image.open(io.BytesIO(requests.get(f"{iiif[g.folio]}/{region}/full/0/default.png").content))
+mask = decode(g.rle, g.region_h, g.region_w)           # True where the glyph's ink is
+cutout = np.where(mask[..., None], np.asarray(scan.convert("RGB")), 255).astype(np.uint8)
+Image.fromarray(cutout).save("glyph.png")
+```
+
+**5. Writing outside the transliterations, with suggested labels.**
+
+```python
+free = pd.read_parquet("data/free_glyphs.parquet").query("method == 'cc_projection'")
+labels = pd.read_parquet("data/free_glyph_labels.parquet").query("origin == 'free'")
+free = free.merge(labels[["folio", "cand_id", "unit_id", "suggested_eva", "verdict"]],
+                  on=["folio", "cand_id", "unit_id"], how="left")
+```
+
+**6. Glyph frequencies by Currier language.**
+
+```python
+by_language = (rf.merge(words[["word_id", "language"]], on="word_id")
+                 .groupby("language").eva.value_counts().unstack(0))
+```
+
+### Files
+
+| File | Rows | Contents |
+|---|---:|---|
+| `data/glyphs.parquet` | 924,276 | Glyph units in transcribed words: pixel mask, bounding box, reading direction and the reader's label |
+| `data/free_glyphs.parquet` | 9,320 | Glyph units in writing that no transliteration covers (marginalia, labels, folio numbers) |
+| `data/free_glyph_labels.parquet` | 5,000 | Model-suggested labels and votes for the free glyph units, plus held-out controls |
+| `data/words.parquet` | 38,454 | Word boxes and polygons with the ZL, GC and RF readings aligned to each box |
+| `data/word_status.parquet` | 191,972 | Per word and method: whether the segmentation succeeded, and why not |
+| `data/sources.parquet` | 1,187 | Source scans and other inputs: URL, size, format and SHA-256 |
+| `data/gaps.csv` | 1,123 | Transcribed reader words that have no glyph units, each with the reason |
+| `data/sta_to_eva.csv` | 298 | Lookup from each STA glyph label to its EVA equivalent, with glyph counts per reader |
+
+`BUILD.json` lists where each file comes from and its row count. `MANIFEST.tsv` gives the SHA-256 of every file.
+
+### How good is it
+
+A transcribed word counts as covered when at least one glyph carries its identity:
+
+| Reader | Transcribed words | Words with glyphs | Share |
+|---|---:|---:|---:|
+| ZL | 39,026 | 38,666 | 99.08% |
+| GC | 40,701 | 40,314 | 99.05% |
+| RF | 38,525 | 38,149 | 99.02% |
+
+Coverage measures completeness only. It does not check that each glyph's boundaries or label are right, and
+boundaries can be wrong. A cut can shift by part of a glyph, especially around long gallows, ligatures,
+touching neighbours or faint ink. In the example above, the `f` also takes the first `o`, and the following
+cuts are shifted. Ring texts and the f101v fold are also hard. Check the cuts you rely on, for instance with
+recipe 4. The free-writing labels are model suggestions.
 
 ## How it was made
 

@@ -58,6 +58,32 @@ def copy_checked(package: Path, rel: str, dst: Path, manifest: dict[str, tuple[i
         raise SourceMismatch(f"{rel} differs from the source manifest")
 
 
+def write_sta_eva(cfg: Config, out: Path) -> dict:
+    """STA label -> EVA lookup from the pinned bitrans rules, with glyph counts per reader."""
+    from voynich_glyphs.viewer.demo import sta_to_eva
+
+    spec = cfg["public"]["sta_eva"]
+    rules_cfg = Config.load(cfg.root / spec["rules_config"], root=cfg.root)
+    archive = rules_cfg.path_of("raw") / rules_cfg["transcription_tables"]["rules_archive"]
+    if sha256_file(archive) != spec["rules_sha256"]:
+        raise SourceMismatch(f"{archive} differs from the pinned rules file")
+    mapping = sta_to_eva(rules_cfg)
+    glyphs = pq.read_table(out / "data/glyphs.parquet", columns=["method", "label"])
+    counts = {reader: {row["values"]: row["counts"] for row in pc.value_counts(
+        glyphs.filter(pc.equal(glyphs["method"], reader))["label"].drop_null()).to_pylist()}
+        for reader in spec["readers"]}
+    codes = sorted(set(mapping) | {code for per in counts.values() for code in per})
+    path = out / spec["file"]
+    with path.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(["sta", "family", "member", "eva", *(f"glyphs_{r.lower()}" for r in spec["readers"])])
+        for code in codes:
+            writer.writerow([code, code[0], code[1:], mapping.get(code, ""),
+                             *(counts[r].get(code, 0) for r in spec["readers"])])
+    return {"rules": rules_cfg["transcription_tables"]["rules_archive"], "rules_sha256": spec["rules_sha256"],
+            "rows": len(codes), "codes_without_eva": sum(1 for c in codes if c not in mapping)}
+
+
 def size_category(rows: int) -> str:
     for bound, name in SIZE_CATEGORIES:
         if rows < bound:
@@ -72,8 +98,16 @@ def _rows(path: Path) -> int:
         return sum(1 for _ in csv.DictReader(stream))
 
 
+def _entries(pub: dict) -> dict[str, str]:
+    """Every data file of the package and its description, in card order."""
+    entries = {name: entry["description"] for name, entry in pub["files"].items()}
+    if "sta_eva" in pub:
+        entries[pub["sta_eva"]["file"]] = pub["sta_eva"]["description"]
+    return entries
+
+
 def _stats(out: Path, pub: dict, package: Path) -> dict:
-    files = {name: out / name for name in pub["files"]}
+    files = {name: out / name for name in _entries(pub)}
     sources = pq.read_table(files["data/sources.parquet"], columns=["source_id", "role", "folio", "item_id"])
     pages = sources.filter(pc.and_(pc.equal(sources["source_id"], "S1"), pc.equal(sources["role"], "page_image")))
     glyphs = pq.read_table(files["data/glyphs.parquet"], columns=["method", "folio"])
@@ -103,24 +137,33 @@ def link_urls(pub: dict) -> dict[str, str]:
 
 
 def _card(pub: dict, stats: dict) -> str:
-    names = list(pub["files"])
+    names = list(_entries(pub))
+    # The datasets library reads a repository's tables with one builder, so only the Parquet tables are configs;
+    # the CSV files are plain files of the dataset.
+    tables = [name for name in names if name.endswith(".parquet")]
     configs = [{"config_name": Path(name).stem, "data_files": name, **({"default": True} if i == 0 else {})}
-               for i, name in enumerate(names)]
+               for i, name in enumerate(tables)]
     front = {"license": pub["licence"].lower(), "pretty_name": pub["title"],
              "tags": [word.lower().replace(" ", "-") for word in pub["keywords"]],
              "size_categories": [size_category(stats["rows"][names[0]])], "configs": configs}
-    files = "\n".join(f"| `{name}` | {stats['rows'][name]:,} | {entry['description']} |"
-                      for name, entry in pub["files"].items())
+    files = "\n".join(f"| `{name}` | {stats['rows'][name]:,} | {description} |"
+                      for name, description in _entries(pub).items())
     coverage = "\n".join(
         f"| {row['reader']} | {int(row['transcribed']):,} | {int(row['covered']):,} | "
         f"{100 * float(row['coverage']):.2f}% |" for row in stats["coverage"])
-    methods = ", ".join(f"`{name}` {count:,}" for name, count in sorted(stats["methods"].items()))
+    unknown = set(stats["methods"]) - set(pub["methods"])
+    if unknown:
+        raise ValueError(f"glyph methods without a card description: {sorted(unknown)}")
+    methods = "\n".join(f"| `{name}` | {stats['methods'].get(name, 0):,} | {text} |"
+                        for name, text in pub["methods"].items())
     template = resources.files("voynich_glyphs.release").joinpath("public_card.md").read_text(encoding="utf-8")
     labels = {"demo": "Demo", "code": "Code", "doi": "DOI", "huggingface": "Hugging Face"}
     links = " · ".join(f"{labels[key]}: {url}" for key, url in link_urls(pub).items())
     body = template.format(**pub, creators_text="; ".join(pub["creators"]), files_table=files, coverage=coverage,
                            links_text=links,
-                           methods=methods, **{k: f"{v:,}" for k, v in stats.items() if isinstance(v, int)})
+                           methods_table=methods, rf_glyphs=f"{stats['methods'].get('RF', 0):,}",
+                           gaps=f"{stats['rows']['data/gaps.csv']:,}",
+                           **{k: f"{v:,}" for k, v in stats.items() if isinstance(v, int)})
     return "---\n" + yaml.safe_dump(front, sort_keys=False, allow_unicode=True) + "---\n\n" + body
 
 
@@ -167,6 +210,7 @@ def write_package(cfg: Config, out: Path) -> None:
             schema = f"schemas/{meta[b'schema_name'].decode()}.v{meta[b'schema_version'].decode()}.json"
             copy_checked(package, schema, out / schema, manifest)
             schemas[name] = schema
+    generated = {pub["sta_eva"]["file"]: write_sta_eva(cfg, out)} if "sta_eva" in pub else {}
     stats = _stats(out, pub, package)
     (out / "README.md").write_text(_card(pub, stats), encoding="utf-8")
     (out / "CITATION.cff").write_text(_citation(pub), encoding="utf-8")
@@ -183,6 +227,7 @@ def write_package(cfg: Config, out: Path) -> None:
                            "config_hash": source_build["config_hash"], "manifest_sha256": pub["source_manifest_sha256"]},
         "files": {name: {"source": entry["source"], "schema": schemas.get(name), "rows": _rows(out / name)}
                   for name, entry in pub["files"].items()},
+        "generated": generated,
     }
     (out / "BUILD.json").write_text(json.dumps(build, indent=2) + "\n", encoding="utf-8")
     rows = ["path\tbytes\tsha256"]

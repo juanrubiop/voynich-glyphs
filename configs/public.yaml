@@ -26,7 +26,7 @@ public:
   # Where the release lives. The DOI is reserved by `scripts/publish_public.py zenodo-draft` before any upload,
   # then written here so the card and CITATION.cff carry it; null entries are left out of both.
   links:
-    demo: https://jprubio.com
+    demo: https://jprubio.com/?folio=f9v#voynich
     code: https://github.com/juanrubiop/voynich-glyphs
     doi: 10.5281/zenodo.25249089
     huggingface: juanrubiop/voynich-glyphs  # <owner>/<name> on huggingface.co/datasets
@@ -54,9 +54,26 @@ public:
     data/gaps.csv:
       source: qa/comparison_l10/reviewed_gap_reasons.csv
       description: "Transcribed reader words that have no glyph units, each with the reason"
+  # Generated lookup from STA glyph codes (the labels) to EVA, from the bitrans rules file the transcription
+  # tables use (reftools/bitfiles.zip from voynich.nu, pinned in manifest/sources.lock.json), with glyph counts
+  # per reader. Codes without a rule keep an empty EVA.
+  sta_eva:
+    file: data/sta_to_eva.csv
+    description: "Lookup from each STA glyph label to its EVA equivalent, with glyph counts per reader"
+    rules_config: configs/manuscript_v4.yaml
+    rules_sha256: daad91f9341523f688629fe0dedce2164c3d597b302202c7c075a69668d09f5d  # pragma: allowlist secret
+    readers: [RF, ZL, GC]
   coverage_table: qa/comparison_l10/coverage.csv
   coverage_build: l10_reviewed
   free_method: cc_projection
+  # Card text for each value of `method` in data/glyphs.parquet, in table order.
+  methods:
+    RF: "Cut to fit the RF reading; labelled"
+    ZL: "Cut to fit the ZL reading; labelled"
+    GC: "Cut to fit the GC reading; labelled"
+    cc: "Connected ink components; no labels"
+    cc_projection: "Components split at gaps along the line; no labels"
+    retained_word_ink: "Word ink left outside every glyph after a later refit; no labels"
   licence_files: [licences/Apache-2.0.txt, licences/voynichese-NOTICE.txt]
   # Code: a fresh repository with one commit holding the tracked tree of a chosen commit (no history), and a
   # tarball of it for Zenodo. Built by scripts/public_snapshot.py into paths.release/.

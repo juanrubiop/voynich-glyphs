@@ -6,35 +6,137 @@ Version {version} ({release_date}). Creators: {creators_text}. Licence: {licence
 
 {description}
 
-The package records where each glyph lies on the 2014 Yale digitisation of the Voynich Manuscript (Beinecke
-MS 408), down to the ink pixels, and which glyph each transliteration reads there. It covers {pages} page
-entries on {scans} scans, including foldout panels and pages without a transliteration; {pages_with_glyphs}
-of them carry glyph units (the others, such as the covers, have no writing that was segmented). It contains no images: the scans are
-public at Yale Digital Collections (https://collections.library.yale.edu/catalog/2002046), and
-`data/sources.parquet` gives the download URL and SHA-256 of each one.
+The Voynich Manuscript has been transliterated several times, but a transliteration gives the glyphs as text.
+It does not say where each glyph is on the page. This dataset links the two. Every glyph is a set of ink pixels
+on the 2014 Yale digitisation, together with the label that each of three transliterations gives it:
 
-## Files
+- ZL, by René Zandbergen and Gabriel Landini;
+- GC, by Glen Claston;
+- RF, René Zandbergen's reference transliteration.
 
-| File | Rows | Contents |
+Writing that no transliteration covers, such as marginalia, labels and folio numbers, is included with
+suggested labels. The data covers {pages} page entries on {scans} scans, foldouts included; {pages_with_glyphs}
+of them have glyphs.
+
+No images are included. The scans are free from Yale Digital Collections
+(https://collections.library.yale.edu/catalog/2002046). Recipe 3 below fetches any glyph's image directly from
+Yale's image server.
+
+## Start here
+
+**Every glyph with its letter.** Use `data/glyphs.parquet` and keep the rows of one transliteration, for
+example `method == "RF"` ({rf_glyphs} glyphs). The same ink appears up to five times, once for each way of
+cutting the word:
+
+| `method` | Rows | What it is |
 |---|---:|---|
-{files_table}
+{methods_table}
 
-Column descriptions are in `schemas/`, one JSON file per table. `BUILD.json` lists the file sources and row
-counts, and `MANIFEST.tsv` the SHA-256 of every file.
+The three readers can disagree about what a word says, so their cuts can differ. Pick one, or compare them.
+`cc` and `cc_projection` cut the ink without reading it, by connected components and by splitting those at
+gaps along the line. They have no labels.
 
-## Coordinates and masks
+**Letters in EVA.** Labels are STA codes, a detailed glyph alphabet. For example, `A1` is EVA `o` and `K1` is
+EVA `ch`. `data/sta_to_eva.csv` gives the EVA for each code, with counts showing how common each code is.
 
-All coordinates are pixels of the full-size Yale scan of the page (`data/sources.parquet`, rows with
-`source_id = S1` and `role = page_image`, joined on `folio`). The origin is the top-left corner of the
-top-left pixel; x points right and y down. Foldout panels that share a scan (for example f67r1 and f67r2) use
-the same scan's frame.
+- EVA values written as `@NNN;` are IVTFF codes for rare glyphs that have no basic EVA letter.
+- A few rare STA codes have no EVA rule; their EVA is left empty.
 
-Each unit's mask covers the region `region_x0`, `region_y0`, `region_w`, `region_h`. `rle` holds COCO-style
-uncompressed run lengths in column-major order, alternating background and ink and starting with
-background:
+**Words and lines.** Join `data/words.parquet` on `word_id`. For each word it gives:
+
+- its box and outline;
+- its line (`line_id`, e.g. `f9v.1`) and its place in the line (`order_in_line`);
+- each transliteration's reading in EVA (`zl_words`, `gc_words`, `rf_words`);
+- the page's Currier language, hand and illustration type.
+
+Inside a word, `position` gives the order of the glyphs.
+
+**Seeing a glyph.** Every coordinate is a pixel of the full-size Yale scan of the page. Yale's IIIF image server
+can return any rectangle of a scan. `data/sources.parquet` gives the server address for each page, in the rows
+with `role == "iiif_info"`. See recipe 3.
+
+**Writing outside the transliterations.** Use `data/free_glyphs.parquet` with `method == "{free_method}"`
+({free_units} glyphs). Join it to `data/free_glyph_labels.parquet` (rows with `origin == "free"`) on `folio`,
+`cand_id` and `unit_id`. Of these glyphs, {free_labelled} have a suggested label. The labels come from a vision
+model and are suggestions, kept with their votes. `verdict` can also be `not_a_glyph`, `several_glyphs`,
+`unsure` or `no_majority`.
+
+**What is missing.** `data/gaps.csv` lists the {gaps} transcribed words that have no glyphs, each with the
+reason. The two CSV files (`gaps.csv`, `sta_to_eva.csv`) are plain files; read them with
+`pandas.read_csv`, from the download or with `huggingface_hub.hf_hub_download`.
+
+## One glyph
+
+This is the first glyph of folio 9v, EVA `f` in the word `fochor`, as stored in `data/glyphs.parquet` with
+method RF:
+
+| Column | Value | Meaning |
+|---|---|---|
+| `folio` | `f9v` | Page, named as in the transliterations; foldout panels add a number, e.g. `f67r1` |
+| `word_id` | `74b05af7d5c9ddb4` | The word; join it to `data/words.parquet` |
+| `method` | `RF` | Which transliteration's cut this is (see above) |
+| `position` | `0` | Order of the glyph in the word, counted from 0 |
+| `label`, `family`, `member` | `P2`, `P`, `2` | STA code, split into family (shape class) and member |
+| `x_min`, `y_min`, `x_max`, `y_max` | `581, 487, 673, 616` | Bounding box in scan pixels; `x_max` and `y_max` are one past the last pixel |
+| `region_x0`, `region_y0`, `region_w`, `region_h` | `569, 452, 210, 176` | The word's region, which the mask covers |
+| `rle` | `[2185, 4, 169, …]` | The glyph's ink pixels in that region, as run lengths (see recipe 4) |
+| `area` | `1363` | Number of ink pixels |
+| `axis_dx`, `axis_dy`, `reading_mode` | `0.9997, -0.0247`, `line` | Reading direction used to cut the word; rings and curved text use other modes |
+| `reader_word_index` | `0` | Which of the reader's words this glyph belongs to, when one box holds several |
+| `recovered_px` | `0` | Ink pixels added from writing that the first pass missed |
+
+The other columns (`edge_ids`, `threshold`, `cost`, `alt_cut_after`, hashes and versions) record how the cut
+was made. You only need them to rebuild or audit the pipeline. The columns of every table are described in
+`schemas/`.
+
+## Recipes
+
+These use pandas, numpy, requests and Pillow, and run from the unpacked dataset folder.
+
+**1. Every glyph once, with EVA.**
 
 ```python
+import pandas as pd
+
+glyphs = pd.read_parquet("data/glyphs.parquet")
+rf = glyphs[glyphs.method == "RF"]                    # one labelled copy of each glyph
+
+eva = pd.read_csv("data/sta_to_eva.csv", keep_default_na=False).set_index("sta")["eva"]
+rf = rf.assign(eva=rf.label.map(eva))
+```
+
+**2. A page in reading order.**
+
+```python
+words = pd.read_parquet("data/words.parquet")
+words["line"] = words.line_id.str.rsplit(".", n=1).str[1].astype(int)
+
+page = (rf[rf.folio == "f9v"]
+        .merge(words[["word_id", "line", "order_in_line", "rf_words"]], on="word_id")
+        .sort_values(["line", "order_in_line", "position"]))
+```
+
+**3. The image of a glyph, from Yale.**
+
+```python
+sources = pd.read_parquet("data/sources.parquet")
+iiif = (sources[(sources.source_id == "S1") & (sources.role == "iiif_info")]
+        .set_index("folio")["url"].str.removesuffix("/info.json"))
+
+g = page.iloc[0]
+box = f"{{g.x_min:.0f}},{{g.y_min:.0f}},{{g.x_max - g.x_min:.0f}},{{g.y_max - g.y_min:.0f}}"
+url = f"{{iiif[g.folio]}}/{{box}}/full/0/default.jpg"      # open in a browser or download
+```
+
+**4. Only the glyph's ink.** The mask covers the word's region, so fetch that region and keep the masked
+pixels:
+
+```python
+import io
+
 import numpy as np
+import requests
+from PIL import Image
 
 def decode(rle, height, width):
     flat = np.zeros(height * width, bool)
@@ -45,55 +147,72 @@ def decode(rle, height, width):
         ink = not ink
     return flat.reshape((height, width), order="F")
 
-mask = decode(row["rle"], row["region_h"], row["region_w"])  # pixel (r, c) is at x = region_x0 + c, y = region_y0 + r
+region = f"{{g.region_x0}},{{g.region_y0}},{{g.region_w}},{{g.region_h}}"
+scan = Image.open(io.BytesIO(requests.get(f"{{iiif[g.folio]}}/{{region}}/full/0/default.png").content))
+mask = decode(g.rle, g.region_h, g.region_w)           # True where the glyph's ink is
+cutout = np.where(mask[..., None], np.asarray(scan.convert("RGB")), 255).astype(np.uint8)
+Image.fromarray(cutout).save("glyph.png")
 ```
 
-## Labels and methods
+**5. Writing outside the transliterations, with suggested labels.**
 
-`method` in `data/glyphs.parquet` names the segmentation: {methods}. ZL, GC and RF segment each word to
-fit that reader's glyph sequence and carry its label as an STA code (`label`, split into `family` and
-`member`). The three readers share the same ink, so the same pixels appear once per method. `cc` and
-`cc_projection` are reader-independent baselines without labels.
+```python
+free = pd.read_parquet("data/free_glyphs.parquet").query("method == '{free_method}'")
+labels = pd.read_parquet("data/free_glyph_labels.parquet").query("origin == 'free'")
+free = free.merge(labels[["folio", "cand_id", "unit_id", "suggested_eva", "verdict"]],
+                  on=["folio", "cand_id", "unit_id"], how="left")
+```
 
-For free writing, select `method = {free_method}` in `data/free_glyphs.parquet` ({free_units} units). Join
-`data/free_glyph_labels.parquet` on `folio`, `cand_id` and `unit_id` with `origin = free`: {free_judged}
-units were judged and {free_labelled} have a suggested STA label. These labels are model suggestions, kept
-with their votes, and `verdict` can be uncertain. Rows with `origin = planted` are held-out controls with a
-known answer.
+**6. Glyph frequencies by Currier language.**
 
-## Coverage
+```python
+by_language = (rf.merge(words[["word_id", "language"]], on="word_id")
+                 .groupby("language").eva.value_counts().unstack(0))
+```
 
-A reader word counts as covered when at least one glyph unit carries its identity:
+## Files
 
-| Reader | Transcribed words | Words with units | Share |
+| File | Rows | Contents |
+|---|---:|---|
+{files_table}
+
+`BUILD.json` lists where each file comes from and its row count. `MANIFEST.tsv` gives the SHA-256 of every file.
+
+## How good is it
+
+A transcribed word counts as covered when at least one glyph carries its identity:
+
+| Reader | Transcribed words | Words with glyphs | Share |
 |---|---:|---:|---:|
 {coverage}
 
-These figures are proxies for extraction completeness. They do not measure whether each glyph boundary or
-label is correct. Weak or shared strokes, close neighbours, ring texts and the f101v fold remain difficult.
+Coverage measures completeness only. It does not check that each glyph's boundaries or label are right, and
+boundaries can be wrong. A cut can shift by part of a glyph, especially around long gallows, ligatures,
+touching neighbours or faint ink. In the example above, the `f` also takes the first `o`, and the following
+cuts are shifted. Ring texts and the f101v fold are also hard. Check the cuts you rely on, for instance with
+recipe 4. The free-writing labels are model suggestions.
 
 ## How it was made
 
-The scans were registered to the Voynichese Project's word boxes, ink was separated from the page, and
-skeleton stroke graphs were extracted. Each word was then cut into glyphs along its reading direction to fit
-each reader's glyph sequence, with geometric and shape costs. A vision model located writing that the first
-pass missed. That ink was attached to words or kept as free units, and the model suggested labels for free
-units. All steps are in the code repository, which rebuilds this package from the public scans and
-transliterations; ink maps, stroke graphs and intermediate tables are left out here because the code
-recreates them.
+The scans were registered to the Voynichese Project's word boxes. Ink was separated from the page and turned
+into pen-stroke skeletons, and each word was cut into glyphs to fit each transliteration's glyph sequence.
+That part is classical image processing. A vision model then had three tasks. It judged which leftover ink is
+writing, placed word boxes where registration failed, and suggested labels for writing without a
+transliteration. The code repository rebuilds this dataset from the public sources and explains how.
 
 ## Credits
 
-- Images: Beinecke Rare Book & Manuscript Library, Yale University, MS 408 (Yale open access). When using
-  the geometry, cite the folio and the Yale image ID.
-- Transliterations: public domain (CC0) from voynich.nu (https://voynich.nu/transcr.html#links): René
-  Zandbergen and Gabriel Landini (ZL 3b), Glen Claston (GC 2a), René Zandbergen (RF 1b), and Takeshi
-  Takahashi and Jorge Stolfi (IT 2a).
-- Word boxes: the Voynichese Project enhanced transcription, Copyright (C) 2014 The Voynichese Project,
+- **Images.** Beinecke Rare Book & Manuscript Library, Yale University, MS 408 (Yale open access). When using
+  the geometry, cite the folio and the Yale image ID (`data/sources.parquet`).
+- **Transliterations.** Public domain (CC0), from voynich.nu (https://voynich.nu/transcr.html#links):
+  René Zandbergen and Gabriel Landini (ZL 3b), Glen Claston (GC 2a), René Zandbergen (RF 1b), and Takeshi
+  Takahashi and Jorge Stolfi (IT 2a). The STA-to-EVA rules come from the bitrans tool files on voynich.nu.
+- **Word boxes.** The Voynichese Project enhanced transcription, Copyright (C) 2014 The Voynichese Project,
   Apache License 2.0 (see `licences/`).
-- `data/sources.parquet` also lists, for provenance only, the 2014 multispectral images of ten pages by The
-  Lazarus Project and The Chester F. Carlson Center for Imaging Science at Rochester Institute of Technology.
+- **Multispectral images.** `data/sources.parquet` also lists, for provenance only, the 2014 multispectral
+  images of ten pages by The Lazarus Project and The Chester F. Carlson Center for Imaging Science at
+  Rochester Institute of Technology.
 
 ## Licence and citation
 
-Data: CC BY 4.0 (see `LICENSE.md`). Cite with `CITATION.cff`.
+Data: CC BY 4.0 (see `LICENSE.md`). Cite it with `CITATION.cff` or the DOI.

@@ -59,7 +59,8 @@ def _config(root, pkg, manifest_sha256):
                        "description": "D", "creators": ["Doe, Jane"], "licence": "CC-BY-4.0",
                        "keywords": ["Some Word"], "source_manifest_sha256": manifest_sha256, "files": files,
                        "coverage_table": "qa/coverage.csv", "coverage_build": "l10_reviewed",
-                       "free_method": "cc_projection", "licence_files": ["licences/NOTICE.txt"]}}
+                       "free_method": "cc_projection", "licence_files": ["licences/NOTICE.txt"],
+                       "methods": {"RF": "r", "ZL": "z", "cc": "c"}}}
     path = root / "public.yaml"
     path.write_text(yaml.safe_dump(data, sort_keys=False))
     return Config.load(path)
@@ -76,8 +77,9 @@ def test_public_package(tmp_path):
     assert front["license"] == "cc-by-4.0" and front["tags"] == ["some-word"]
     assert front["configs"][0] == {"config_name": "glyphs", "data_files": "data/glyphs.parquet", "default": True}
     assert "| ZL | 10 | 9 | 90.00% |" in card and "| `data/gaps.csv` | 2 | about data/gaps.csv |" in card
-    assert "3 page\nentries on 2 scans" in card and "2\nof them carry" in card
-    assert "(2 units)" in card and "1 have a suggested STA label" in card
+    assert "covers 3 page entries on 2 scans, foldouts included; 2\nof them have glyphs" in card
+    assert "(2 glyphs)" in card and "Of these glyphs, 1 have a suggested label" in card
+    assert "| `ZL` | 2 | z |" in card and "| `RF` | 0 | r |" in card
     citation = yaml.safe_load((out / "CITATION.cff").read_text())
     assert citation["authors"] == [{"family-names": "Doe", "given-names": "Jane"}]
     build = json.loads((out / "BUILD.json").read_text())
