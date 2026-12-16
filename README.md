@@ -11,8 +11,10 @@ and what each transliteration reads there.
 
 The Voynich Manuscript has been transliterated several times, but the transliterations list glyphs as text.
 They do not say where each glyph is on the page. This dataset links the two. Each glyph is a set of ink
-pixels on the 2014 Yale digitisation, together with the label that each of three transliterations (ZL, GC
-and RF) gives it. Writing that no transliteration covers, such as marginalia, labels and folio numbers, is
+pixels on the 2014 Yale digitisation, together with the label that each of three transliterations gives it:
+ZL (René Zandbergen and Gabriel Landini), GC (Glen Claston) and RF (René Zandbergen's reference
+transliteration, version 1b, which is the version his 2026 [word model](https://www.voynich.nu/wmod/)
+analyses). Writing that no transliteration covers, such as marginalia, labels and folio numbers, is
 included with suggested labels.
 
 The data covers all 234 page entries on 209 scans, foldouts included. At least one glyph is found for
@@ -56,11 +58,17 @@ The three readers can disagree about what a word says, so their cuts can differ.
 `cc` and `cc_projection` cut the ink without reading it, by connected components and by splitting those at
 gaps along the line. They have no labels.
 
-**Letters in EVA.** Labels are STA codes, a detailed glyph alphabet. For example, `A1` is EVA `o` and `K1` is
-EVA `ch`. `data/sta_to_eva.csv` gives the EVA for each code, with counts showing how common each code is.
+**Letters in EVA.** Labels are STA codes, a detailed glyph alphabet. One row is one STA glyph, a connected
+shape, and one STA glyph can stand for several EVA letters: `K1` is EVA `ch`, `G1` is `iin`, `U1` is `ckh` and
+`U2` is `cth`, while `A1` is just `o`. So count EVA letters through the lookup, not by counting rows.
+`data/sta_to_eva.csv` gives the EVA for each code, with counts showing how common each code is.
 
 - EVA values written as `@NNN;` are IVTFF codes for rare glyphs that have no basic EVA letter.
 - A few rare STA codes have no EVA rule; their EVA is left empty.
+
+The labels follow the transliterations' alphabet, but the true character set of the manuscript is unknown.
+The masks and the label-free cuts (`cc`, `cc_projection`) let you regroup the ink into other units, for
+example the elements of a word model.
 
 **Words and lines.** Join `data/words.parquet` on `word_id`. For each word it gives:
 
@@ -255,6 +263,10 @@ GitHub's "Cite this repository" button gives the same reference from `CITATION.c
 
 This work rests on the following sources. Please credit them when you use the data.
 
+- **voynich.nu.** René Zandbergen's website, [voynich.nu](https://www.voynich.nu), was our main reference and
+  general source of information throughout this work. It covers the manuscript and its foliation, the
+  transliterations and their history, the IVTFF file format, the EVA and STA alphabets, and Currier's
+  languages and hands.
 - **Manuscript images.** Beinecke Rare Book & Manuscript Library, Yale University, MS 408. 2014
   digitisation, [Yale Digital Collections](https://collections.library.yale.edu/catalog/2002046), under Yale's
   open-access policy. When you use the geometry, cite the folio and the Yale image ID (in `sources.parquet`).

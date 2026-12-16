@@ -12,7 +12,8 @@ on the 2014 Yale digitisation, together with the label that each of three transl
 
 - ZL, by René Zandbergen and Gabriel Landini;
 - GC, by Glen Claston;
-- RF, René Zandbergen's reference transliteration.
+- RF, René Zandbergen's reference transliteration, version 1b. This is the version that Zandbergen's 2026
+  word model (https://www.voynich.nu/wmod/) analyses.
 
 Writing that no transliteration covers, such as marginalia, labels and folio numbers, is included with
 suggested labels. The data covers {pages} page entries on {scans} scans, foldouts included; {pages_with_glyphs}
@@ -36,11 +37,17 @@ The three readers can disagree about what a word says, so their cuts can differ.
 `cc` and `cc_projection` cut the ink without reading it, by connected components and by splitting those at
 gaps along the line. They have no labels.
 
-**Letters in EVA.** Labels are STA codes, a detailed glyph alphabet. For example, `A1` is EVA `o` and `K1` is
-EVA `ch`. `data/sta_to_eva.csv` gives the EVA for each code, with counts showing how common each code is.
+**Letters in EVA.** Labels are STA codes, a detailed glyph alphabet. One row is one STA glyph, a connected
+shape, and one STA glyph can stand for several EVA letters: `K1` is EVA `ch`, `G1` is `iin`, `U1` is `ckh` and
+`U2` is `cth`, while `A1` is just `o`. So count EVA letters through the lookup, not by counting rows.
+`data/sta_to_eva.csv` gives the EVA for each code, with counts showing how common each code is.
 
 - EVA values written as `@NNN;` are IVTFF codes for rare glyphs that have no basic EVA letter.
 - A few rare STA codes have no EVA rule; their EVA is left empty.
+
+The labels follow the transliterations' alphabet, but the true character set of the manuscript is unknown.
+The masks and the label-free cuts (`cc`, `cc_projection`) let you regroup the ink into other units, for
+example the elements of a word model.
 
 **Words and lines.** Join `data/words.parquet` on `word_id`. For each word it gives:
 
@@ -202,6 +209,10 @@ transliteration. The code repository rebuilds this dataset from the public sourc
 
 ## Credits
 
+- **voynich.nu.** René Zandbergen's website (https://www.voynich.nu) was the main reference and general
+  source of information throughout this work. It covers the manuscript and its foliation, the
+  transliterations and their history, the IVTFF format, the EVA and STA alphabets, and Currier's languages
+  and hands.
 - **Images.** Beinecke Rare Book & Manuscript Library, Yale University, MS 408 (Yale open access). When using
   the geometry, cite the folio and the Yale image ID (`data/sources.parquet`).
 - **Transliterations.** Public domain (CC0), from voynich.nu (https://voynich.nu/transcr.html#links):
