@@ -1,197 +1,107 @@
-# voynich-glyphs
+# Voynich glyphs
 
-A reproducible dataset recording the writing of Beinecke MS 408 (the Voynich
-manuscript) at the level of ink, pen strokes and glyph hypotheses, built by
-scripts from checksummed source scans. Current release: 1.0.0, the whole
-manuscript (see [Release 1.0.0](#release-100)).
+Where every glyph of the Voynich Manuscript (Beinecke MS 408) lies on the page, down to the ink pixels,
+and what each transliteration reads there.
 
-No images or transcription files are distributed in this repository. Fetch
-scripts download them from their original sources and verify them against a
-checksum manifest.
+- **Demo:** https://jprubio.com
+- **Dataset (DOI):** https://doi.org/10.5281/zenodo.25249089
+- **Dataset on Hugging Face:** https://huggingface.co/datasets/juanrubiop/voynich-glyphs
 
-## Development setup
+## What it is
 
-Requires Python 3.12 or later. Dependencies are pinned in `pyproject.toml`
-and locked in `uv.lock`.
+The Voynich Manuscript has been transliterated several times, but the transliterations list glyphs as text.
+They do not say where each glyph is on the page. This dataset links the two. Each glyph is a set of ink
+pixels on the 2014 Yale digitisation, together with the label that each of three transliterations (ZL, GC
+and RF) gives it. Writing that no transliteration covers, such as marginalia, labels and folio numbers, is
+included with suggested labels.
 
-```bash
-python3 -m venv .venv
-.venv/bin/pip install uv
-.venv/bin/uv sync --extra dev            # CPU only
-.venv/bin/uv sync --extra dev --extra gpu   # adds PyTorch built for CUDA 13.2
-.venv/bin/pre-commit install
+The data covers all 234 page entries on 209 scans, foldouts included. For 99.0–99.1% of transcribed words,
+depending on the transliteration, at least one glyph unit is found. Each of the remaining 1,123 words is
+listed with the reason it has none. These coverage figures measure completeness, not whether each glyph
+boundary or label is right.
+
+No images are distributed. The scans are free to view and download from
+[Yale Digital Collections](https://collections.library.yale.edu/catalog/2002046), and every coordinate refers to
+the full-size scan of the page.
+
+## What the dataset contains
+
+| File | Rows | Contents |
+|---|---:|---|
+| `glyphs.parquet` | 924,276 | Glyphs in transcribed words: pixel mask, bounding box, reading direction and the reader's label |
+| `free_glyphs.parquet` | 9,320 | Glyphs in writing that no transliteration covers (marginalia, labels, folio numbers) |
+| `free_glyph_labels.parquet` | 5,000 | Suggested labels and votes for the free glyphs, plus held-out checks with known answers |
+| `words.parquet` | 38,454 | Word boxes and outlines with the ZL, GC and RF readings aligned to each |
+| `word_status.parquet` | 191,972 | Whether each word was segmented, and why not |
+| `sources.parquet` | 1,187 | The source files: download URL, size, format and SHA-256 |
+| `gaps.csv` | 1,123 | Transcribed words without glyph units, each with its reason |
+
+Coordinates are pixels of the full-size scan, measured from the top-left corner. Masks are stored as
+run-length codes over each word's region. Labels use the STA transliteration alphabet, with EVA alongside
+for the suggested labels. The dataset card describes each column, how to decode the masks and how to join
+the tables.
+
+Loading a table:
+
+```python
+from datasets import load_dataset
+
+glyphs = load_dataset("juanrubiop/voynich-glyphs", "glyphs", split="train")
 ```
 
-The pilot layers are classical image processing. The optional `gpu` extra
-installs PyTorch for later layers; `compute.device` in the config selects
-`auto`, `cuda` or `cpu`. Check the device with:
+The Parquet files can also be read directly with pandas or pyarrow after downloading the Zenodo archive.
 
-```bash
-.venv/bin/python -m voynich_glyphs.compute --config configs/pilot.yaml
+## How it was made
+
+The word boxes of the Voynichese Project were registered to each scan. Ink was then separated from the page,
+and each word's ink was reduced to pen-stroke skeletons. Each word was cut into glyphs to fit each
+transliteration's glyph sequence. This part is classical image processing.
+
+A vision model then had three tasks. It judged which leftover ink is writing, and placed 1,684 word boxes (4%)
+where the registration could not fit them. It also suggested labels for writing without a transliteration. These suggestions
+are kept with their votes and marked as suggestions.
+
+The code in this repository rebuilds the dataset from the public sources. Most users will not need it; see
+[docs/REPRODUCE.md](docs/REPRODUCE.md) if you do.
+
+## How to cite
+
+> Rubio, J. P. (2026). *Voynich glyphs: glyph positions and labels for Beinecke MS 408* (Version 1.0.0)
+> [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25249089
+
+```bibtex
+@dataset{rubio_2026_voynich_glyphs,
+  author    = {Rubio, Juan Pablo},
+  title     = {Voynich glyphs: glyph positions and labels for Beinecke MS 408},
+  year      = {2026},
+  version   = {1.0.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25249089},
+  url       = {https://doi.org/10.5281/zenodo.25249089}
+}
 ```
 
-## Fetching sources (milestone M0)
+GitHub's "Cite this repository" button gives the same reference from `CITATION.cff`.
 
-```bash
-.venv/bin/python -m voynich_glyphs.sources --config configs/pilot.yaml
-```
+## Sources and acknowledgements
 
-Downloads the pilot pages' S1 images (Yale IIIF), the S2 multispectral files
-(public Google Drive folder), the transcriptions (voynich.nu) and the
-voynichese word boxes into `data/raw/`, then writes the L0 manifest to
-`data/processed/l0/sources.parquet`. Requests are throttled per host, retried
-with backoff and resumed from partial files. Every file is checked against
-its SHA-256 pin in `manifest/sources.lock.json`; files without a pin are
-pinned on first download, and a mismatch stops the run. Use `--only s1,s2`
-to fetch a subset and `--manifest-only` to rebuild the manifest.
+This work rests on the following sources. Please credit them when you use the data.
 
-The fetch also pins the reference tools from voynich.nu (IVTT and bitrans C
-sources, manuals and bitrans rule files), used as test oracles in M1.
-
-## Transcription tables (milestone M1)
-
-```bash
-.venv/bin/python -m voynich_glyphs.ivtff --config configs/pilot.yaml
-```
-
-Parses the ZL, GC, RF and IT transliterations (IVTFF), converts every word to
-Eva and STA with the bitrans rule files (a Python port of bitrans), and writes
-`data/processed/transcriptions/lines.parquet` and `words.parquet` for the
-pilot pages, plus `run.json` (conversion chains, round-trip and cross-check
-results) and a QA report in `qa/transcriptions/report.md`.
-
-To run the reference tests, compile IVTT and bitrans from the pinned sources
-(needs a C compiler):
-
-```bash
-.venv/bin/python -m voynich_glyphs.ivtff.reftools --config configs/pilot.yaml
-.venv/bin/python -m pytest
-```
-
-The reference tests compare the parser with IVTT and the bitrans port with
-bitrans on the transcription files; they are skipped when the data or the
-tools are missing.
-
-## Registration and words (milestone M2)
-
-```bash
-.venv/bin/python -m voynich_glyphs.registration --config configs/pilot.yaml
-.venv/bin/python -m voynich_glyphs.words --config configs/pilot.yaml
-```
-
-L1 registers the voynichese word boxes and every S2 image of the pilot pages
-into the S1 pixel frame and writes the transforms, residuals and proxies to
-`data/processed/l1/` (overlays in `qa/registration/`). L2 snaps the
-registered boxes to ink and aligns the IT reading of each box with the ZL, GC
-and RF words of the same line, writing `data/processed/l2/words.parquet`
-(overlays and alignment exceptions in `qa/words/`). Registering S2 reads all
-raw bands and takes about 15 minutes for the ten pages.
-
-## Ink and strokes (milestone M3)
-
-```bash
-.venv/bin/python -m voynich_glyphs.ink --config configs/pilot.yaml
-.venv/bin/python -m voynich_glyphs.strokes --config configs/pilot.yaml
-```
-
-L3 writes a continuous ink-probability map for every pilot page (16-bit PNG
-in the S1 pixel frame, whole page) from S1 and, on the ten S2 pages, from
-selected S2 bands resampled through L1, plus binarised masks per word region
-at the configured thresholds (`data/processed/l3/`). L4 turns each word's
-masks into skeleton graphs (nodes, edges with centreline, width and intensity
-profiles, stroke hypotheses, persistence across a threshold sweep) in
-`data/processed/l4/`. QA reports and pictures go to `qa/ink/` and
-`qa/strokes/`.
-
-## Glyph hypotheses and reader agreement (milestone M4)
-
-```bash
-.venv/bin/python -m voynich_glyphs.glyphs --config configs/pilot.yaml
-```
-
-L5 segments each word's stroke graph into glyph units, once per reader (the
-reader's STA glyph sequence aligned by dynamic programming with width,
-cut and shape terms, re-estimated over three passes) and twice without
-readers (connected components; components split at projection minima).
-L6 compares the readers' units per glyph position (geometry, STA family and
-member). Outputs in `data/processed/l5/` and `data/processed/l6/`; sheets of
-glyph units grouped by label, agreement maps and the report in `qa/glyphs/`.
-
-## QA, release package and reproducibility (milestone M5)
-
-```bash
-.venv/bin/python -m voynich_glyphs.qa --config configs/pilot.yaml
-.venv/bin/python -m voynich_glyphs.release --config configs/pilot.yaml
-scripts/rebuild_clean.sh
-.venv/bin/python -m voynich_glyphs.release.verify --config configs/pilot.yaml --other scratch/clean-rebuild
-```
-
-`voynich_glyphs.qa` regenerates every layer's QA report and pictures from the
-stored outputs and writes `qa/index.md` (one row per page, provenance check).
-`voynich_glyphs.release` packages all layer tables, maps, schemas, config,
-checksum pins, QA and a datasheet into `data/release/` with a SHA-256
-manifest; it refuses outputs built with another config. `rebuild_clean.sh` rebuilds
-everything from a fresh clone of the committed code (reusing the pinned raw
-inputs), and `release.verify` compares that build with this one file by file.
-
-For the whole-manuscript v3 build, generate the local viewer and private package from
-the saved layer outputs.
-
-```bash
-python -m voynich_glyphs.viewer.demo --config configs/manuscript_v3.yaml --viewer configs/viewer_manuscript_v3.yaml
-python -m voynich_glyphs.release --config configs/manuscript_v3.yaml
-```
-
-Open `data/processed/manuscript_v3/demo/index.html` to inspect reviewed L10 ink and L11
-suggestions. The package and its checksum manifest are under `data/processed/manuscript_v3/release/`.
-The package datasheet describes its contents, checks and known limitations.
-
-## Release 1.0.0
-
-Version 1.0.0 publishes the whole-manuscript v4 build as data: where every glyph lies on the 2014 Yale scans
-(pixel masks, boxes and reading direction), the label each transliteration gives it, suggested labels for
-writing that no transliteration covers, the word boxes, the source list and the remaining gaps. It contains
-no images; ink maps, stroke graphs and intermediate tables are left out because the code recreates them.
-
-- Data and code archive (DOI): https://doi.org/10.5281/zenodo.25249089
-- Data on Hugging Face: https://huggingface.co/datasets/juanrubiop/voynich-glyphs
-
-```bash
-python -m voynich_glyphs.release --config configs/manuscript_v4.yaml   # verified private package (all layers)
-python -m voynich_glyphs.release.public --config configs/public.yaml   # the public subset, data/release/public/
-```
-
-`release.public` copies the selected tables byte for byte from the v4 package after checking the SHA-256 of
-its manifest (pinned in `configs/public.yaml`), and writes the dataset card, `CITATION.cff`, `BUILD.json` and
-a checksum manifest. Coverage figures in the card are proxies for extraction completeness, not accuracy.
-
-To rebuild the manuscript from scratch, fetch the inputs with `configs/manuscript.yaml` (every file is checked
-against `manifest/sources.lock.json`), then run `scripts/rebuild_manuscript_clean.sh`. With
-`ANSWERS_BUNDLE` pointing at the answers bundle from the Zenodo record it replays the saved model answers and makes no
-model calls; that rebuild reproduced all 263 tables and the v4 package byte for byte from the pinned inputs.
-
-## Repository hygiene
-
-Only publishable code, configuration, schemas and documentation are committed.
-The pre-commit hooks (and the `hygiene` CI workflow, as a backstop) block:
-
-- private working files and scratch space (`scratch/` is the place for
-  experiments, notes and temporary outputs);
-- anything under `data/`, generated QA reports, images, archives, array and
-  table outputs, and IVTFF transcription lines;
-- credentials and keys (detect-secrets, private-key detection);
-- personal information: e-mail addresses outside an allowlist, absolute home
-  directory paths, and the local machine and user identifiers;
-- commit author e-mails that are not GitHub no-reply addresses.
-
-Rules are configured under `[tool.voynich-hygiene]` in `pyproject.toml`.
-To accept a reviewed false positive on one line, add the marker
-`hygiene: allow` to that line. For secrets, update the baseline with
-`detect-secrets scan --baseline .secrets.baseline`.
+- **Manuscript images.** Beinecke Rare Book & Manuscript Library, Yale University, MS 408. 2014
+  digitisation, [Yale Digital Collections](https://collections.library.yale.edu/catalog/2002046), under Yale's
+  open-access policy. When you use the geometry, cite the folio and the Yale image ID (in `sources.parquet`).
+- **Transliterations.** ZL 3b (René Zandbergen and Gabriel Landini), GC 2a (Glen Claston), RF 1b (René
+  Zandbergen) and IT 2a (Takeshi Takahashi and Jorge Stolfi). All are public domain (CC0) and were obtained
+  from [voynich.nu](https://voynich.nu/transcr.html#links).
+- **Transliteration formats and tools.** The IVTFF file format, the EVA and STA alphabets, and the IVTT and
+  bitrans reference tools, all from [voynich.nu](https://voynich.nu). The tools serve as test references.
+- **Word boxes.** The enhanced transcription of the [Voynichese Project](http://www.voynichese.com),
+  Copyright (C) 2014 The Voynichese Project, Apache License 2.0. Its notice ships with the data.
+- **Multispectral images.** The Lazarus Project and the Chester F. Carlson Center for Imaging Science at
+  Rochester Institute of Technology made 2014 multispectral images of ten pages. They were used only for
+  quality comparisons during development and are not part of the dataset.
 
 ## Licence
 
-Code: MIT (see `LICENSE`). Derived data: CC BY 4.0; the word boxes derived from the voynichese box files keep
-their Apache-2.0 notice. Inputs: S1 scans courtesy of the Beinecke Rare Book & Manuscript Library, Yale
-University, MS 408 (Yale open access); the ZL, GC, RF and IT transliterations are public domain / CC0
-(voynich.nu).
+Data: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the word boxes keep their Apache 2.0 notice.
+Code: MIT (see `LICENSE`).

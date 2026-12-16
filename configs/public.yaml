@@ -26,6 +26,7 @@ public:
   # Where the release lives. The DOI is reserved by `scripts/publish_public.py zenodo-draft` before any upload,
   # then written here so the card and CITATION.cff carry it; null entries are left out of both.
   links:
+    demo: https://jprubio.com
     code: https://github.com/juanrubiop/voynich-glyphs
     doi: 10.5281/zenodo.25249089
     huggingface: juanrubiop/voynich-glyphs  # <owner>/<name> on huggingface.co/datasets

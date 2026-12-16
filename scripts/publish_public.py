@@ -131,6 +131,15 @@ def zenodo_upload(cfg: Config) -> None:
     session, api = _zenodo_session(record["sandbox"])
     meta = dict(zenodo_metadata(pub), prereserve_doi=True)
     session.put(f"{api}/deposit/depositions/{record['id']}", json={"metadata": meta}, timeout=60).raise_for_status()
+    # Replace files of the same name left by an earlier upload to this draft.
+    names = {path.name for path in files}
+    stored = session.get(f"{api}/deposit/depositions/{record['id']}/files", timeout=60)
+    stored.raise_for_status()
+    for item in stored.json():
+        if item["filename"] in names:
+            session.delete(f"{api}/deposit/depositions/{record['id']}/files/{item['id']}",
+                           timeout=60).raise_for_status()
+            print(f"replacing {item['filename']}")
     for path in files:
         with path.open("rb") as stream:
             session.put(f"{record['bucket']}/{path.name}", data=stream, timeout=3600).raise_for_status()
